@@ -1,0 +1,59 @@
+@implements IDisposable
+@inject IAuthStateService Auth
+@inject IStringLocalizer<AppStrings> L
+
+@* #2: ヘッダー(top-row)自体がサイドバー開閉トグル。専用の開閉ボタン(.ctc-collapse-btn)は廃止し、
+   ここをクリックすると MainLayout の CSS チェックボックス #ctc-sidebar-collapse を label 経由で切り替える。
+   折りたたみ時もアイコン(☰)は残り、ブランド名テキストのみ隠れる。 *@
+<div class="top-row ps-3 navbar navbar-dark">
+    <div class="container-fluid">
+        <label for="ctc-sidebar-collapse" class="navbar-brand ctc-brand-toggle" role="button"
+               title="@L["Nav_ToggleMenu"]" aria-label="@L["Nav_ToggleMenu"]">
+            <span class="ctc-brand-ico">☰</span>
+            <span class="ctc-brand-text">Capture2AI</span>
+        </label>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column">
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All" title="@L["Nav_Ocr"]"><span class="nav-ico">🔤</span><span class="nav-label">@L["Nav_Ocr"]</span></NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="editor-open" title="@L["Nav_EditImage"]"><span class="nav-ico">✏️</span><span class="nav-label">@L["Nav_EditImage"]</span></NavLink>
+        </div>
+
+        @if (Auth.IsSignedIn && Auth.IsAdmin)
+        {
+            <div class="nav-item px-3">
+                <NavLink class="nav-link" href="admin" title="@L["Nav_Admin"]"><span class="nav-ico">🔑</span><span class="nav-label">@L["Nav_Admin"]</span></NavLink>
+            </div>
+        }
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="settings" title="@L["Nav_Settings"]"><span class="nav-ico">⚙️</span><span class="nav-label">@L["Nav_Settings"]</span></NavLink>
+        </div>
+
+        <div class="nav-item px-3">
+            <NavLink class="nav-link" href="login" title="@(Auth.IsSignedIn ? L["Nav_Account"] : L["Nav_SignIn"])"><span class="nav-ico">@(Auth.IsSignedIn ? "👤" : "🔓")</span><span class="nav-label">@(Auth.IsSignedIn ? L["Nav_Account"] : L["Nav_SignIn"])</span></NavLink>
+        </div>
+    </nav>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        Auth.StateChanged += OnChanged;
+        // インタラクティブ回路で描画されるため、ここで認証状態を読み込む。
+        // ページ側の InitializeAsync と独立して、管理者なら「管理」タブを確実に出す。
+        await Auth.InitializeAsync();
+    }
+
+    private void OnChanged() => InvokeAsync(StateHasChanged);
+
+    public void Dispose() => Auth.StateChanged -= OnChanged;
+}

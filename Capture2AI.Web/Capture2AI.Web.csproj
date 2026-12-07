@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\Capture2AI.Backend\Capture2AI.Backend.csproj" />
+    <ProjectReference Include="..\Capture2AI.Editor.Core\Capture2AI.Editor.Core.csproj" />
+    <ProjectReference Include="..\Capture2AI.Shared\Capture2AI.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 構造化ロギング: 未処理例外・起動失敗・各サービスの警告/エラーをローリングファイルへ出力し、
+         admin 画面からダウンロードできるようにする。File シンクは Serilog.AspNetCore には含まれないため別途追加。 -->
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    <!-- メモリ最適化(本番 512MB/Swap0 コンテナ): ワークステーション GC で基準メモリを抑える
+         （サーバ GC はコア毎ヒープでメモリを多く使う）。並行 GC でレイテンシは維持。
+         社内・低同時実行のためスループット影響は軽微。スループット優先へ戻す場合は ServerGC を true に。 -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+</Project>

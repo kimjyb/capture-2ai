@@ -1,0 +1,25 @@
+# ビルドコンテキストは repo 直下だが、Web のビルドに必要なのは下記4プロジェクトのみ。
+# まず全無視 → 必要ディレクトリだけ許可 → build 成果物を再除外。
+**
+
+!Capture2AI.Web/
+!Capture2AI.Backend/
+!Capture2AI.Shared/
+!Capture2AI.Editor.Core/
+
+# ホスト（Mac/Linux 混在）の中間生成物は持ち込まない。
+**/bin/
+**/obj/
+**/.vs/
+**/*.user
+**/.DS_Store
+
+# シークレット・ローカル DB・スクリプトは絶対にイメージへ入れない。
+**/*.env
+**/ctc-prod-secrets.env
+**/set-ctc-env.cmd
+**/embedded-openai-key.txt
+**/embedded-client-config.txt
+**/*.db
+**/*.db-shm
+**/*.db-wal

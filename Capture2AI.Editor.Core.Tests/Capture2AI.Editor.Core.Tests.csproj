@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    画像エディタ コアロジックの純粋 C# 単体テスト（設計仕様 §12.1）。
+    MAUI 非依存の net10.0 なので Linux 上で dotnet test が通る。
+    検証対象: CoordinateMapper（表示↔画素の往復・aspect-fit）、CommandHistory（Apply/Revert 不変条件・
+    Push で redo クリア・上限破棄）、RectangleAnnotation（HitTest/Translate/ResizeTo/Bounds）。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Capture2AI.Editor.Core\Capture2AI.Editor.Core.csproj" />
+  </ItemGroup>
+
+</Project>

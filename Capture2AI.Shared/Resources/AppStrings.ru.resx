@@ -1,0 +1,1280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Capture" xml:space="preserve">
+    <value>Захват</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="Nav_Editor" xml:space="preserve">
+    <value>Редактор изображений</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Nav_Help" xml:space="preserve">
+    <value>Справка</value>
+  </data>
+  <data name="Nav_Account" xml:space="preserve">
+    <value>Аккаунт</value>
+  </data>
+  <data name="Nav_Ocr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="Nav_EditImage" xml:space="preserve">
+    <value>Редактировать</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>Войти</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>Открыть/закрыть меню</value>
+  </data>
+  <data name="Nav_LanguageLabel" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Home_Heading" xml:space="preserve">
+    <value>Распознавание текста с изображения</value>
+  </data>
+  <data name="Home_NeedSignIn" xml:space="preserve">
+    <value>Для использования OCR необходимо войти в систему.</value>
+  </data>
+  <data name="Home_NoOcrPermission" xml:space="preserve">
+    <value>Для этого аккаунта функция OCR недоступна (нет прав доступа).</value>
+  </data>
+  <data name="Home_PngHint" xml:space="preserve">
+    <value>Выберите изображение PNG, и текст будет распознан через сервер ({0}).</value>
+  </data>
+  <data name="Home_PasteButton" xml:space="preserve">
+    <value>📋 Вставить из буфера обмена</value>
+  </data>
+  <data name="Home_Recognizing" xml:space="preserve">
+    <value>Распознавание…</value>
+  </data>
+  <data name="Home_ResultHeading" xml:space="preserve">
+    <value>Результат распознавания</value>
+  </data>
+  <data name="Home_TooLarge10" xml:space="preserve">
+    <value>Изображение слишком большое (до 10 МБ).</value>
+  </data>
+  <data name="Home_NoTextDetected" xml:space="preserve">
+    <value>Не удалось обнаружить текст на изображении.</value>
+  </data>
+  <data name="Home_RecognizeFailed" xml:space="preserve">
+    <value>Не удалось распознать: {0}</value>
+  </data>
+  <data name="Home_Paste_NoImage" xml:space="preserve">
+    <value>В буфере обмена нет изображения. Скопируйте изображение и повторите попытку (требуется разрешение браузера).</value>
+  </data>
+  <data name="Home_Paste_Failed" xml:space="preserve">
+    <value>Не удалось прочитать данные из буфера обмена: {0}</value>
+  </data>
+  <data name="Home_CaptureButton" xml:space="preserve">
+    <value>🖥️ Снимок экрана</value>
+  </data>
+  <data name="Home_CaptureHint" xml:space="preserve">
+    <value>Выберите экран, окно или вкладку для захвата, обрежьте в редакторе, затем запустите OCR.</value>
+  </data>
+  <data name="Home_Capture_Failed" xml:space="preserve">
+    <value>Не удалось сделать снимок экрана (возможно, действие отменено или браузер не поддерживает эту функцию).</value>
+  </data>
+  <data name="EditorEntry_Title" xml:space="preserve">
+    <value>Редактировать изображение</value>
+  </data>
+  <data name="EditorEntry_Intro" xml:space="preserve">
+    <value>Выберите изображение для редактирования или вставьте его из буфера обмена, чтобы открыть редактор.</value>
+  </data>
+  <data name="EditorEntry_FileLabel" xml:space="preserve">
+    <value>Файл изображения (PNG / JPEG)</value>
+  </data>
+  <data name="EditorEntry_PasteButton" xml:space="preserve">
+    <value>🖼️ Вставить из буфера обмена</value>
+  </data>
+  <data name="EditorEntry_Loading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="EditorEntry_TooLarge15" xml:space="preserve">
+    <value>Изображение слишком большое (до 15 МБ).</value>
+  </data>
+  <data name="EditorEntry_CannotLoad" xml:space="preserve">
+    <value>Не удалось загрузить изображение.</value>
+  </data>
+  <data name="EditorEntry_LoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить изображение: {0}</value>
+  </data>
+  <data name="Login_SignedInPrefix" xml:space="preserve">
+    <value>Выполнен вход:</value>
+  </data>
+  <data name="Login_AdminSuffix" xml:space="preserve">
+    <value>(администратор)</value>
+  </data>
+  <data name="Login_SignOut" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="Login_Prompt" xml:space="preserve">
+    <value>Чтобы использовать OCR и перевод, войдите через Google.</value>
+  </data>
+  <data name="Login_GoogleSignIn" xml:space="preserve">
+    <value>Войти через Google</value>
+  </data>
+  <data name="Login_Err_Cancelled" xml:space="preserve">
+    <value>Вход был отменён.</value>
+  </data>
+  <data name="Login_Err_State" xml:space="preserve">
+    <value>Не удалось проверить вход. Повторите попытку.</value>
+  </data>
+  <data name="Login_Err_Exchange" xml:space="preserve">
+    <value>Не удалось связаться с Google.</value>
+  </data>
+  <data name="Login_Err_NotConfigured" xml:space="preserve">
+    <value>Вход через Google не настроен (обратитесь к администратору).</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="Settings_LanguageRestartNotice" xml:space="preserve">
+    <value>Язык сохранён. Изменения вступят в силу после перезапуска приложения.</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>Язык</value>
+  </data>
+  <data name="Settings_LanguageLabel" xml:space="preserve">
+    <value>Язык интерфейса приложения</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>Изменение языка интерфейса всего приложения.</value>
+  </data>
+  <data name="WebSettings_Intro" xml:space="preserve">
+    <value>Персональные настройки, например язык интерфейса приложения.</value>
+  </data>
+  <data name="WebSettings_LanguageNote" xml:space="preserve">
+    <value>Изменение языка применяется сразу и сохраняется на этом устройстве (в браузере).</value>
+  </data>
+  <data name="Capture_Title" xml:space="preserve">
+    <value>Захват</value>
+  </data>
+  <data name="Capture_Intro" xml:space="preserve">
+    <value>Выделите область экрана мышью, и ИИ распознает текст на изображении и скопирует его в буфер обмена.</value>
+  </data>
+  <data name="Capture_SignInRequired" xml:space="preserve">
+    <value>Для OCR и перевода требуется вход (без входа доступен только захват — сохранение и редактирование изображений).</value>
+  </data>
+  <data name="Capture_SigningIn" xml:space="preserve">
+    <value>Выполняется вход…</value>
+  </data>
+  <data name="Capture_SignInWithGoogle" xml:space="preserve">
+    <value>Войти через Google</value>
+  </data>
+  <data name="Capture_OcrNotEntitled" xml:space="preserve">
+    <value>Для этой учётной записи OCR и перевод недоступны (нет прав). Выйти можно на вкладке «Учётная запись».</value>
+  </data>
+  <data name="Capture_RegionButton" xml:space="preserve">
+    <value>📷 Выбрать область и захватить</value>
+  </data>
+  <data name="Capture_DelaySuffix" xml:space="preserve">
+    <value>(через {0} сек.)</value>
+  </data>
+  <data name="Capture_FullScreenTooltip" xml:space="preserve">
+    <value>Захват всего экрана (включая виртуальный экран с несколькими мониторами).</value>
+  </data>
+  <data name="Capture_FullScreenButton" xml:space="preserve">
+    <value>🖥️ Захват всего экрана</value>
+  </data>
+  <data name="Capture_WindowTooltip" xml:space="preserve">
+    <value>Появится оверлей поверх экрана. При наведении на нужное окно его рамка подсветится, а по клику оно будет захвачено (Esc / правый клик — отмена).</value>
+  </data>
+  <data name="Capture_WindowButton" xml:space="preserve">
+    <value>🪟 Захват окна</value>
+  </data>
+  <data name="Capture_DelayLabel" xml:space="preserve">
+    <value>Задержка</value>
+  </data>
+  <data name="Capture_DelayAriaLabel" xml:space="preserve">
+    <value>Задержка в секундах</value>
+  </data>
+  <data name="Capture_DelaySecondsOption" xml:space="preserve">
+    <value>{0} сек.</value>
+  </data>
+  <data name="Capture_CancelButton" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Capture_ImageCopied" xml:space="preserve">
+    <value>✅ Изображение скопировано в буфер обмена</value>
+  </data>
+  <data name="Capture_TextCopied" xml:space="preserve">
+    <value>✅ Текст скопирован в буфер обмена</value>
+  </data>
+  <data name="Capture_EditImageButton" xml:space="preserve">
+    <value>🖊️ Редактировать это изображение</value>
+  </data>
+  <data name="Capture_RecognitionResult" xml:space="preserve">
+    <value>Результат распознавания</value>
+  </data>
+  <data name="Capture_TranslationResult" xml:space="preserve">
+    <value>Результат перевода</value>
+  </data>
+  <data name="Capture_Err_AuthRestore" xml:space="preserve">
+    <value>Не удалось восстановить состояние аутентификации: {0}</value>
+  </data>
+  <data name="Capture_Err_SignIn" xml:space="preserve">
+    <value>Не удалось выполнить вход: {0}</value>
+  </data>
+  <data name="Capture_Err_Unexpected" xml:space="preserve">
+    <value>Произошла непредвиденная ошибка: {0}</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>История</value>
+  </data>
+  <data name="History_Loading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>История пока пуста.</value>
+  </data>
+  <data name="History_SearchPlaceholder" xml:space="preserve">
+    <value>🔍 Поиск по тексту и переводу…</value>
+  </data>
+  <data name="History_FilterAllTypes" xml:space="preserve">
+    <value>Все типы</value>
+  </data>
+  <data name="History_SourceCapture" xml:space="preserve">
+    <value>Захват</value>
+  </data>
+  <data name="History_SourceClipboardText" xml:space="preserve">
+    <value>Буфер обмена (текст)</value>
+  </data>
+  <data name="History_SourceClipboardImage" xml:space="preserve">
+    <value>Буфер обмена (изображение)</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="History_ClearAll" xml:space="preserve">
+    <value>Очистить всё</value>
+  </data>
+  <data name="History_FilteredCount" xml:space="preserve">
+    <value>{0} / {1} (по фильтру)</value>
+  </data>
+  <data name="History_TotalCount" xml:space="preserve">
+    <value>Всего: {0}</value>
+  </data>
+  <data name="History_NoMatch" xml:space="preserve">
+    <value>Нет записей, соответствующих условиям.</value>
+  </data>
+  <data name="History_YearGroup" xml:space="preserve">
+    <value>{0} год ({1})</value>
+  </data>
+  <data name="History_MonthGroup" xml:space="preserve">
+    <value>{0} мес. ({1})</value>
+  </data>
+  <data name="History_DayCount" xml:space="preserve">
+    <value>({0})</value>
+  </data>
+  <data name="History_ImageAlt" xml:space="preserve">
+    <value>Изображение</value>
+  </data>
+  <data name="History_ImageCopyTitle" xml:space="preserve">
+    <value>Двойной клик — скопировать изображение</value>
+  </data>
+  <data name="History_Copied" xml:space="preserve">
+    <value>Скопировано</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>Удалить</value>
+  </data>
+  <data name="History_TextCopyTitle" xml:space="preserve">
+    <value>Двойной клик — скопировать</value>
+  </data>
+  <data name="History_Translation" xml:space="preserve">
+    <value>Перевод</value>
+  </data>
+  <data name="History_SourceUnknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="History_Err_ImageNotFound" xml:space="preserve">
+    <value>Файл изображения не найден.</value>
+  </data>
+  <data name="History_Err_ImageCopyFailed" xml:space="preserve">
+    <value>Не удалось скопировать изображение в буфер обмена.</value>
+  </data>
+  <data name="History_Err_ImageCopyException" xml:space="preserve">
+    <value>Не удалось скопировать изображение: {0}</value>
+  </data>
+  <data name="History_Err_RemoveFailed" xml:space="preserve">
+    <value>Не удалось удалить запись истории: {0}</value>
+  </data>
+  <data name="History_Err_ClearFailed" xml:space="preserve">
+    <value>Не удалось очистить историю: {0}</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Справка</value>
+  </data>
+  <data name="Help_Version" xml:space="preserve">
+    <value>Версия: {0}</value>
+  </data>
+  <data name="Help_Intro" xml:space="preserve">
+    <value>Приложение захватывает экран, а ИИ (OpenAI Vision) распознаёт текст на изображении и копирует его в буфер обмена.
+    Также можно добавлять аннотации к изображениям (редактирование изображений) и управлять историей. Каждый раздел открывается и закрывается по клику на заголовок.</value>
+  </data>
+  <data name="Help_S1_Summary" xml:space="preserve">
+    <value>① Что умеет это приложение</value>
+  </data>
+  <data name="Help_S1_Capture" xml:space="preserve">
+    <value>&lt;strong&gt;Захват (3 типа)&lt;/strong&gt;: выбор области / весь экран / активное окно (весь экран и окно — только в Windows).</value>
+  </data>
+  <data name="Help_S1_Ocr" xml:space="preserve">
+    <value>&lt;strong&gt;Распознавание текста (OCR)&lt;/strong&gt;: распознаёт текст с захвата области и копирует его в буфер обмена (требуется вход).</value>
+  </data>
+  <data name="Help_S1_Translate" xml:space="preserve">
+    <value>&lt;strong&gt;Автоперевод&lt;/strong&gt;: распознанный текст можно перевести на выбранный язык (требуется вход).</value>
+  </data>
+  <data name="Help_S1_Editor" xml:space="preserve">
+    <value>&lt;strong&gt;Редактирование изображений&lt;/strong&gt;: к захваченным изображениям и изображениям из буфера обмена можно добавлять стрелки, фигуры, текст, мозаику и другие аннотации.</value>
+  </data>
+  <data name="Help_S1_ImageOnly" xml:space="preserve">
+    <value>&lt;strong&gt;Только изображения&lt;/strong&gt;: даже без входа можно сохранять захваченные изображения в буфер обмена и историю, а также редактировать их.</value>
+  </data>
+  <data name="Help_S1_History" xml:space="preserve">
+    <value>&lt;strong&gt;История буфера обмена&lt;/strong&gt;: результаты захвата и скопированные тексты и изображения сохраняются в истории, и их можно извлечь позже.</value>
+  </data>
+  <data name="Help_S1_Hotkey" xml:space="preserve">
+    <value>&lt;strong&gt;Глобальная горячая клавиша / значок в трее&lt;/strong&gt;: захват можно запустить, даже когда окно свёрнуто.</value>
+  </data>
+  <data name="Help_S2_Summary" xml:space="preserve">
+    <value>② Вход (требуется для OCR и перевода)</value>
+  </data>
+  <data name="Help_S2_SignInRequired" xml:space="preserve">
+    <value>&lt;strong&gt;Для OCR (распознавания текста) и перевода требуется вход через учётную запись Google&lt;/strong&gt;.
+            Войти можно на &lt;a href="account"&gt;странице учётной записи&lt;/a&gt; через «Войти через Google».</value>
+  </data>
+  <data name="Help_S2_ApiKeyNote" xml:space="preserve">
+    <value>API-ключ OpenAI &lt;strong&gt;настраивает администратор на стороне сервера&lt;/strong&gt;. Вводить ключ в это приложение не нужно.
+            OCR, перевод и анализ выполняются через сервер (backend).</value>
+  </data>
+  <data name="Help_S2_NoSignInCapture" xml:space="preserve">
+    <value>&lt;strong&gt;Захват (сохранение и редактирование изображений) доступен и без входа.&lt;/strong&gt; Вход нужен только для OCR, перевода и ИИ-анализа.</value>
+  </data>
+  <data name="Help_S2_AccountPage" xml:space="preserve">
+    <value>Состояние входа, сведения о пользователе и выход можно посмотреть и выполнить на &lt;a href="account"&gt;странице учётной записи&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S2_Models" xml:space="preserve">
+    <value>Доступные &lt;strong&gt;модели&lt;/strong&gt; после входа можно получить с сервера через «🔄 Получить доступные модели» на &lt;a href="settings"&gt;странице настроек&lt;/a&gt; и выбрать. По умолчанию используется &lt;code&gt;{0}&lt;/code&gt;.</value>
+  </data>
+  <data name="Help_S3_Summary" xml:space="preserve">
+    <value>③ Как пользоваться захватом</value>
+  </data>
+  <data name="Help_S3_Buttons" xml:space="preserve">
+    <value>На &lt;a href=""&gt;странице захвата&lt;/a&gt; есть следующие кнопки (весь экран и окно отображаются только в Windows).</value>
+  </data>
+  <data name="Help_S3_Region" xml:space="preserve">
+    <value>&lt;strong&gt;📷 Выбрать область и захватить&lt;/strong&gt;: выберите область мышью.
+                Если выполнен вход и включён автоматический OCR, распознанный текст автоматически попадёт в буфер обмена.</value>
+  </data>
+  <data name="Help_S3_RegionWindows" xml:space="preserve">
+    <value>&lt;strong&gt;Windows&lt;/strong&gt;: запускается выделение области в Ножницах (приложение автоматически сворачивается).</value>
+  </data>
+  <data name="Help_S3_RegionMac" xml:space="preserve">
+    <value>&lt;strong&gt;macOS&lt;/strong&gt;: появляется стандартный курсор выделения области.</value>
+  </data>
+  <data name="Help_S3_FullScreen" xml:space="preserve">
+    <value>&lt;strong&gt;🖥️ Захват всего экрана&lt;/strong&gt; (Windows): снимает весь экран, включая несколько мониторов. &lt;strong&gt;OCR не выполняется, сохраняется только изображение&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S3_Window" xml:space="preserve">
+    <value>&lt;strong&gt;🪟 Захват окна&lt;/strong&gt; (Windows): автоматически определяет рамку активного (переднего) окна и снимает его. &lt;strong&gt;OCR не выполняется, сохраняется только изображение&lt;/strong&gt;.
+                Надёжнее всего вывести нужное окно на передний план перед нажатием (или сделать это во время задержки).</value>
+  </data>
+  <data name="Help_S3_Flow" xml:space="preserve">
+    <value>Порядок действий (область + OCR): &lt;strong&gt;выбор → распознавание текста (через сервер) → копирование в буфер обмена → сохранение в историю&lt;/strong&gt;. Если включён автоперевод, выполняется и перевод.</value>
+  </data>
+  <data name="Help_S3_WinNote" xml:space="preserve">
+    <value>&lt;strong&gt;Примечание для Windows (выбор области):&lt;/strong&gt; требуется настройка Ножниц «Автоматически копировать вырезанную область в буфер обмена» (по умолчанию включена).
+            Если она выключена, результат не будет получен, и по тайм-ауту (около 15 секунд) операция будет считаться отменённой.</value>
+  </data>
+  <data name="Help_S4_Summary" xml:space="preserve">
+    <value>④ Редактирование изображений</value>
+  </data>
+  <data name="Help_S4_Intro" xml:space="preserve">
+    <value>На &lt;a href="editor"&gt;странице редактирования изображений&lt;/a&gt; можно добавлять аннотации к захваченным изображениям и изображениям из буфера обмена.</value>
+  </data>
+  <data name="Help_S4_Tools" xml:space="preserve">
+    <value>Инструменты: выбор / прямоугольник / эллипс / линия / &lt;strong&gt;стрелка&lt;/strong&gt; / от руки / маркер / текст / эмодзи / нумерация шагов / выделение / мозаика / обрезка.</value>
+  </data>
+  <data name="Help_S4_UndoRedo" xml:space="preserve">
+    <value>Поддерживаются отмена и повтор, масштабирование, инструмент «рука» (перемещение при увеличении).</value>
+  </data>
+  <data name="Help_S4_CopyAi" xml:space="preserve">
+    <value>Результат редактирования — в буфер обмена через &lt;strong&gt;📋 Копировать&lt;/strong&gt;. Через &lt;strong&gt;🤖 ИИ&lt;/strong&gt; можно выполнить OCR и подробный анализ (требуется вход).</value>
+  </data>
+  <data name="Help_S4_OpenClipboard" xml:space="preserve">
+    <value>Изображение из буфера обмена можно открыть напрямую через «Редактировать изображение из буфера обмена» на экране захвата или из пустого состояния на странице редактирования.</value>
+  </data>
+  <data name="Help_S4_AutoOpen" xml:space="preserve">
+    <value>Если в &lt;a href="settings"&gt;настройках&lt;/a&gt; включить «Автоматически открывать редактор изображений после захвата», редактор откроется сразу после захвата.</value>
+  </data>
+  <data name="Help_S5_Summary" xml:space="preserve">
+    <value>⑤ Горячие клавиши (глобальные) и захват с задержкой</value>
+  </data>
+  <data name="Help_S5_Global" xml:space="preserve">
+    <value>&lt;strong&gt;Глобальная горячая клавиша&lt;/strong&gt;: на &lt;a href="settings"&gt;странице настроек&lt;/a&gt; кликните по полю «Горячая клавиша захвата»
+            и нажмите сочетание модификатора (Ctrl / Alt / Shift / Win / Cmd) и обычной клавиши, чтобы зарегистрировать его.
+            &lt;strong&gt;Даже когда приложение свёрнуто или неактивно&lt;/strong&gt; этой клавишей можно запустить захват (выбор области).</value>
+  </data>
+  <data name="Help_S5_Delay" xml:space="preserve">
+    <value>&lt;strong&gt;Захват с задержкой&lt;/strong&gt;: в поле «Задержка» на странице захвата можно задать от 0 до {0} секунд.
+            Используется, когда перед началом нужна подготовка, например чтобы снять открытое меню (во время ожидания можно отменить).</value>
+  </data>
+  <data name="Help_S6_Summary" xml:space="preserve">
+    <value>⑥ Автоперевод</value>
+  </data>
+  <data name="Help_S6_Enable" xml:space="preserve">
+    <value>На &lt;a href="settings"&gt;странице настроек&lt;/a&gt; включите «Автоматически переводить после распознавания» и выберите «Язык перевода» (требуется вход).</value>
+  </data>
+  <data name="Help_S6_Both" xml:space="preserve">
+    <value>При OCR захвата области, помимо распознанного оригинала, отображается и сохраняется в историю также перевод.</value>
+  </data>
+  <data name="Help_S6_ClipboardOriginal" xml:space="preserve">
+    <value>В буфер обмена копируется &lt;strong&gt;распознанный оригинал&lt;/strong&gt; (перевод можно скопировать двойным кликом с экрана или из истории).</value>
+  </data>
+  <data name="Help_S7_Summary" xml:space="preserve">
+    <value>⑦ Только изображения (вход не требуется)</value>
+  </data>
+  <data name="Help_S7_Intro" xml:space="preserve">
+    <value>В любом из следующих случаев распознавание текста не выполняется, и в буфер обмена и историю сохраняется &lt;strong&gt;только изображение&lt;/strong&gt; (вход не требуется).</value>
+  </data>
+  <data name="Help_S7_OffOcr" xml:space="preserve">
+    <value>Когда в &lt;a href="settings"&gt;настройках&lt;/a&gt; &lt;strong&gt;выключено&lt;/strong&gt; «Автоматически выполнять OCR после захвата…».</value>
+  </data>
+  <data name="Help_S7_NoSignIn" xml:space="preserve">
+    <value>При захвате области без входа (OCR пропускается).</value>
+  </data>
+  <data name="Help_S7_FullWindow" xml:space="preserve">
+    <value>Захват всего экрана и захват окна (они всегда сохраняют только изображение).</value>
+  </data>
+  <data name="Help_S7_NoSend" xml:space="preserve">
+    <value>Так как данные не отправляются на сервер, плата не взимается. Удобно, когда нужно вставить изображение как есть в другое приложение.</value>
+  </data>
+  <data name="Help_S8_Summary" xml:space="preserve">
+    <value>⑧ Мониторинг буфера обмена и история</value>
+  </data>
+  <data name="Help_S8_Monitor" xml:space="preserve">
+    <value>&lt;strong&gt;Мониторинг буфера обмена&lt;/strong&gt;: если на &lt;a href="settings"&gt;странице настроек&lt;/a&gt; включить «Автоматически записывать содержимое буфера обмена в историю»,
+            то &lt;strong&gt;текст и изображения&lt;/strong&gt;, скопированные в других приложениях во время работы приложения, также автоматически записываются в историю.</value>
+  </data>
+  <data name="Help_S8_HistoryPage" xml:space="preserve">
+    <value>Что можно делать на &lt;strong&gt;странице истории&lt;/strong&gt;:</value>
+  </data>
+  <data name="Help_S8_Group" xml:space="preserve">
+    <value>Группировка по годам / месяцам / дням (текущий день открывается автоматически).</value>
+  </data>
+  <data name="Help_S8_TextCopy" xml:space="preserve">
+    <value>Копирование текста и перевода &lt;strong&gt;двойным кликом&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S8_ImageCopy" xml:space="preserve">
+    <value>Копирование изображения по &lt;strong&gt;двойному клику на миниатюре&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S8_Delete" xml:space="preserve">
+    <value>«Удалить» для каждой записи или «Очистить всё».</value>
+  </data>
+  <data name="Help_S8_Badge" xml:space="preserve">
+    <value>Тип записи отображается значком: захват / буфер обмена (текст) / буфер обмена (изображение).</value>
+  </data>
+  <data name="Help_S9_Summary" xml:space="preserve">
+    <value>⑨ Значок в трее (область уведомлений / строка меню)</value>
+  </data>
+  <data name="Help_S9_Tray" xml:space="preserve">
+    <value>В Windows значок отображается в области уведомлений, в macOS — в строке меню.
+            Из меню значка можно выполнить &lt;strong&gt;захват, историю, настройки, показ окна и выход&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S9_Persist" xml:space="preserve">
+    <value>Даже если свернуть или закрыть окно, приложение продолжает работать в фоне, и захват можно сразу запустить горячей клавишей или из значка в трее.
+            При клике на значок окно восстанавливается на переднем плане.</value>
+  </data>
+  <data name="Help_S10_Summary" xml:space="preserve">
+    <value>⑩ Список настроек</value>
+  </data>
+  <data name="Help_S10_ColItem" xml:space="preserve">
+    <value>Параметр</value>
+  </data>
+  <data name="Help_S10_ColDesc" xml:space="preserve">
+    <value>Описание</value>
+  </data>
+  <data name="Help_S10_Model" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Help_S10_ModelDesc" xml:space="preserve">
+    <value>Модель, используемая для OCR и перевода. После входа выберите из списка, разрешённого сервером, через «Получить».</value>
+  </data>
+  <data name="Help_S10_Prompt" xml:space="preserve">
+    <value>Дополнительный запрос при OCR</value>
+  </data>
+  <data name="Help_S10_PromptDesc" xml:space="preserve">
+    <value>Дополнение к инструкции распознавания (например, «цифры в полуширинном виде»). Можно оставить пустым.</value>
+  </data>
+  <data name="Help_S10_AutoOcr" xml:space="preserve">
+    <value>Автоматический OCR</value>
+  </data>
+  <data name="Help_S10_AutoOcrDesc" xml:space="preserve">
+    <value>При выключении сохраняется только изображение (вход не требуется). Действует только для захвата области.</value>
+  </data>
+  <data name="Help_S10_AutoTranslate" xml:space="preserve">
+    <value>Автоперевод</value>
+  </data>
+  <data name="Help_S10_AutoTranslateDesc" xml:space="preserve">
+    <value>После распознавания создаётся также перевод. Выберите язык перевода (требуется вход).</value>
+  </data>
+  <data name="Help_S10_Monitor" xml:space="preserve">
+    <value>Мониторинг буфера обмена</value>
+  </data>
+  <data name="Help_S10_MonitorDesc" xml:space="preserve">
+    <value>Автоматически записывает скопированный текст и изображения в историю.</value>
+  </data>
+  <data name="Help_S10_AutoEditor" xml:space="preserve">
+    <value>Автозапуск редактора изображений после захвата</value>
+  </data>
+  <data name="Help_S10_AutoEditorDesc" xml:space="preserve">
+    <value>Открывает редактор сразу после захвата (по умолчанию выключено).</value>
+  </data>
+  <data name="Help_S10_Hotkey" xml:space="preserve">
+    <value>Горячая клавиша</value>
+  </data>
+  <data name="Help_S10_HotkeyDesc" xml:space="preserve">
+    <value>Глобальная клавиша захвата, действующая даже при свёрнутом окне.</value>
+  </data>
+  <data name="Help_S10_Delay" xml:space="preserve">
+    <value>Задержка (страница захвата)</value>
+  </data>
+  <data name="Help_S10_DelayDesc" xml:space="preserve">
+    <value>Время ожидания до начала захвата в секундах (от 0 до {0}).</value>
+  </data>
+  <data name="Help_S10_AccountNote" xml:space="preserve">
+    <value>※ Вход, выход и сведения о пользователе выполняются на &lt;a href="account"&gt;странице учётной записи&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S11_Summary" xml:space="preserve">
+    <value>⑪ Безопасность и конфиденциальность</value>
+  </data>
+  <data name="Help_S11_ApiKey" xml:space="preserve">
+    <value>&lt;strong&gt;API-ключ&lt;/strong&gt;: ключ OpenAI администратор безопасно хранит на стороне сервера. В этом приложении (на устройстве) он не сохраняется.</value>
+  </data>
+  <data name="Help_S11_SignIn" xml:space="preserve">
+    <value>&lt;strong&gt;Вход&lt;/strong&gt;: личность подтверждается через учётную запись Google. OCR и перевод выполняются через сервер только для разрешённых учётных записей.</value>
+  </data>
+  <data name="Help_S11_ImageSend" xml:space="preserve">
+    <value>&lt;strong&gt;Отправка изображений&lt;/strong&gt;: при выполнении OCR или ИИ-анализа целевое изображение для распознавания отправляется через сервер в OpenAI.
+                Будьте осторожны с конфиденциальной информацией (в режиме «только изображения» отправка не происходит).</value>
+  </data>
+  <data name="Help_S11_Injection" xml:space="preserve">
+    <value>&lt;strong&gt;Устойчивость к инструкциям&lt;/strong&gt;: даже если на изображении содержится текст, «похожий на инструкции», приняты меры, чтобы переносить его как данные, однако полностью это предотвратить невозможно. Результат распознавания отображается на экране, поэтому в важных случаях проверяйте содержимое перед вставкой.</value>
+  </data>
+  <data name="Help_S12_Summary" xml:space="preserve">
+    <value>⑫ Если что-то не работает</value>
+  </data>
+  <data name="Help_S12_SignInNeeded" xml:space="preserve">
+    <value>&lt;strong&gt;Появляется «Требуется вход»&lt;/strong&gt;: войдите через Google на &lt;a href="account"&gt;странице учётной записи&lt;/a&gt;. Это обязательно для OCR и перевода.</value>
+  </data>
+  <data name="Help_S12_NoPermission" xml:space="preserve">
+    <value>&lt;strong&gt;Появляется «Нет прав»&lt;/strong&gt;: этой учётной записи не разрешено использовать OCR и перевод. Обратитесь к администратору.</value>
+  </data>
+  <data name="Help_S12_NoModels" xml:space="preserve">
+    <value>&lt;strong&gt;Не удаётся получить список моделей&lt;/strong&gt;: проверьте, выполнен ли вход. Без входа получить список нельзя.</value>
+  </data>
+  <data name="Help_S12_WinClip" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Вырезанная область не применяется / происходит тайм-аут&lt;/strong&gt;: включите в Ножницах «Автоматически копировать вырезанную область в буфер обмена».</value>
+  </data>
+  <data name="Help_S12_WinDpi" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Захват всего экрана или окна смещается / не выполняется&lt;/strong&gt;: возможно, это известное ограничение при высоком DPI (увеличенном масштабе) или конфигурации с несколькими мониторами. Попробуйте также захват области.</value>
+  </data>
+  <data name="Help_S12_WinSmartScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Предупреждение о неподписанном приложении (SmartScreen)&lt;/strong&gt;: распространяемая версия не подписана, поэтому при первом запуске выберите «Подробнее → Выполнить».</value>
+  </data>
+  <data name="Help_S12_MacScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(macOS) Не удаётся снять экран&lt;/strong&gt;: в Системных настройках → Конфиденциальность и безопасность → Запись экрана разрешите приложение и перезапустите его.</value>
+  </data>
+  <data name="Account_Title" xml:space="preserve">
+    <value>Учётная запись</value>
+  </data>
+  <data name="Account_SignedInTitle" xml:space="preserve">
+    <value>Выполнен вход</value>
+  </data>
+  <data name="Account_AdminSuffix" xml:space="preserve">
+    <value>(администратор)</value>
+  </data>
+  <data name="Account_OcrUsageLabel" xml:space="preserve">
+    <value>Доступ к OCR и переводу: </value>
+  </data>
+  <data name="Account_OcrAvailable" xml:space="preserve">
+    <value>Доступно</value>
+  </data>
+  <data name="Account_OcrNoPermission" xml:space="preserve">
+    <value>Нет прав</value>
+  </data>
+  <data name="Account_SignOutButton" xml:space="preserve">
+    <value>Выйти</value>
+  </data>
+  <data name="Account_SignInTitle" xml:space="preserve">
+    <value>Вход</value>
+  </data>
+  <data name="Account_SignInDescription" xml:space="preserve">
+    <value>Чтобы использовать OCR и перевод, войдите через Google. Захват (сохранение и редактирование изображений) доступен и без входа.</value>
+  </data>
+  <data name="Account_SigningIn" xml:space="preserve">
+    <value>Выполняется вход…</value>
+  </data>
+  <data name="Account_SignInWithGoogle" xml:space="preserve">
+    <value>Войти через Google</value>
+  </data>
+  <data name="Account_Err_RestoreFailed" xml:space="preserve">
+    <value>Не удалось восстановить состояние аутентификации: {0}</value>
+  </data>
+  <data name="Account_Err_SignInFailed" xml:space="preserve">
+    <value>Не удалось выполнить вход: {0}</value>
+  </data>
+  <data name="Settings_ModelSection" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Pre" xml:space="preserve">
+    <value>API-ключ OpenAI </value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Strong" xml:space="preserve">
+    <value>настраивает администратор на стороне сервера</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Post" xml:space="preserve">
+    <value> (в это приложение его вводить не нужно). OCR, перевод и анализ выполняются через backend, и для их использования требуется вход.</value>
+  </data>
+  <data name="Settings_ModelLabel" xml:space="preserve">
+    <value>Модель</value>
+  </data>
+  <data name="Settings_ModelDefaultHint" xml:space="preserve">
+    <value>По умолчанию: {0}. Можно выбрать из моделей, разрешённых сервером.</value>
+  </data>
+  <data name="Settings_ModelFetching" xml:space="preserve">
+    <value>Получение…</value>
+  </data>
+  <data name="Settings_ModelFetchButton" xml:space="preserve">
+    <value>🔄 Получить доступные модели</value>
+  </data>
+  <data name="Settings_ModelFetchHint" xml:space="preserve">
+    <value>Если нажать после входа, можно выбрать из списка моделей, разрешённых сервером.</value>
+  </data>
+  <data name="Settings_OcrSection" xml:space="preserve">
+    <value>OCR и перевод</value>
+  </data>
+  <data name="Settings_AdditionalPromptLabel" xml:space="preserve">
+    <value>Дополнительный запрос для ИИ при OCR</value>
+  </data>
+  <data name="Settings_AdditionalPromptPlaceholder" xml:space="preserve">
+    <value>Например: не разрушайте таблицы, выводите цифры в полуширинном виде</value>
+  </data>
+  <data name="Settings_AdditionalPromptHint" xml:space="preserve">
+    <value>Добавляется к инструкции распознавания. Можно оставить пустым.</value>
+  </data>
+  <data name="Settings_AutoOcrLabel" xml:space="preserve">
+    <value>Автоматически выполнять OCR (распознавание текста) после захвата</value>
+  </data>
+  <data name="Settings_AutoOcrHint" xml:space="preserve">
+    <value>При выключении захваченная область сохраняется как изображение в буфер обмена и историю (вход не требуется).</value>
+  </data>
+  <data name="Settings_AutoTranslateLabel" xml:space="preserve">
+    <value>Автоматически переводить после распознавания</value>
+  </data>
+  <data name="Settings_TargetLanguageLabel" xml:space="preserve">
+    <value>Язык перевода</value>
+  </data>
+  <data name="Settings_StartupSection" xml:space="preserve">
+    <value>Автозапуск</value>
+  </data>
+  <data name="Settings_StartupLabel" xml:space="preserve">
+    <value>Запускать автоматически при запуске Windows</value>
+  </data>
+  <data name="Settings_StartupHint" xml:space="preserve">
+    <value>Запускается автоматически при входе в Windows. При сворачивании продолжает работать в системном трее.</value>
+  </data>
+  <data name="Settings_CaptureSection" xml:space="preserve">
+    <value>Захват и редактирование</value>
+  </data>
+  <data name="Settings_ClipboardMonitorLabel" xml:space="preserve">
+    <value>Автоматически записывать содержимое буфера обмена в историю</value>
+  </data>
+  <data name="Settings_ClipboardMonitorHint" xml:space="preserve">
+    <value>Изменения применяются сразу после сохранения.</value>
+  </data>
+  <data name="Settings_ClipboardMonitorMacNote" xml:space="preserve">
+    <value>(в macOS запись ведётся только пока приложение активно)</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorLabel" xml:space="preserve">
+    <value>Автоматически открывать редактор изображений после захвата</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorHint" xml:space="preserve">
+    <value>При включении редактор изображений откроется сразу после захвата области (по умолчанию: выключено).</value>
+  </data>
+  <data name="Settings_HotkeyLabel" xml:space="preserve">
+    <value>Горячая клавиша захвата (глобальная)</value>
+  </data>
+  <data name="Settings_HotkeyPlaceholder" xml:space="preserve">
+    <value>Кликните здесь и нажмите сочетание клавиш</value>
+  </data>
+  <data name="Settings_HotkeyClear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Сочетайте Ctrl / Alt / Shift / {0} с обычной клавишей. Действует даже когда приложение свёрнуто.</value>
+  </data>
+  <data name="Settings_AutoSaveHint" xml:space="preserve">
+    <value>Изменения сохраняются автоматически</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>✅ Сохранено</value>
+  </data>
+  <data name="Settings_Err_SignInRequired" xml:space="preserve">
+    <value>Для получения списка моделей требуется вход (войдите на экране захвата).</value>
+  </data>
+  <data name="Settings_Err_ModelFetchFailed" xml:space="preserve">
+    <value>Не удалось получить список моделей: {0}</value>
+  </data>
+  <data name="Settings_Err_HotkeyRegisterFailed" xml:space="preserve">
+    <value>Не удалось зарегистрировать эту горячую клавишу (возможно, она используется другим приложением или сочетание недопустимо).</value>
+  </data>
+  <data name="Settings_Err_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить: {0}</value>
+  </data>
+  <data name="Settings_Err_KeyNotUsable" xml:space="preserve">
+    <value>Эту клавишу нельзя использовать в качестве горячей.</value>
+  </data>
+  <data name="Settings_Err_ModifierRequired" xml:space="preserve">
+    <value>Сочетайте с клавишей-модификатором, например Ctrl / Alt / Shift.</value>
+  </data>
+  <data name="Settings_AutoSaveCapture" xml:space="preserve">
+    <value>Автоматически сохранять снимки экрана</value>
+  </data>
+  <data name="Settings_AutoSaveCapture_Hint" xml:space="preserve">
+    <value>При каждом снимке экрана файл изображения сохраняется в указанную папку. Отредактированные изображения не сохраняются (используйте «Сохранить как» на экране редактора изображений).</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Label" xml:space="preserve">
+    <value>Папка для сохранения</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Placeholder" xml:space="preserve">
+    <value>Путь к папке</value>
+  </data>
+  <data name="Settings_Browse" xml:space="preserve">
+    <value>Обзор…</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Label" xml:space="preserve">
+    <value>Формат сохранения</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Png" xml:space="preserve">
+    <value>PNG (без потерь, высокое качество)</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Jpeg" xml:space="preserve">
+    <value>JPEG (компактный)</value>
+  </data>
+  <data name="Settings_Err_FolderNotFound" xml:space="preserve">
+    <value>Указанная папка не найдена.</value>
+  </data>
+  <data name="Settings_Err_FolderRequired" xml:space="preserve">
+    <value>Укажите папку для сохранения.</value>
+  </data>
+  <data name="TargetLang_en" xml:space="preserve">
+    <value>Английский</value>
+  </data>
+  <data name="TargetLang_ja" xml:space="preserve">
+    <value>Японский</value>
+  </data>
+  <data name="TargetLang_zh-Hans" xml:space="preserve">
+    <value>Китайский (упрощённый)</value>
+  </data>
+  <data name="TargetLang_ko" xml:space="preserve">
+    <value>Корейский</value>
+  </data>
+  <data name="TargetLang_th" xml:space="preserve">
+    <value>Тайский</value>
+  </data>
+  <data name="TargetLang_vi" xml:space="preserve">
+    <value>Вьетнамский</value>
+  </data>
+  <data name="TargetLang_id" xml:space="preserve">
+    <value>Индонезийский</value>
+  </data>
+  <data name="TargetLang_ru" xml:space="preserve">
+    <value>Русский</value>
+  </data>
+  <data name="TargetLang_zh-Hant-TW" xml:space="preserve">
+    <value>Китайский (традиционный, Тайвань)</value>
+  </data>
+  <data name="Admin_PageTitle" xml:space="preserve">
+    <value>Администрирование</value>
+  </data>
+  <data name="Admin_Checking" xml:space="preserve">
+    <value>Проверка…</value>
+  </data>
+  <data name="Admin_Heading" xml:space="preserve">
+    <value>Панель администратора</value>
+  </data>
+  <data name="Admin_OpenAiKeyTitle" xml:space="preserve">
+    <value>API-ключ OpenAI</value>
+  </data>
+  <data name="Admin_OpenAiKeyDesc" xml:space="preserve">
+    <value>Хранится на сервере в зашифрованном виде. После сохранения повторно не отображается (показывается только статус «настроено»).</value>
+  </data>
+  <data name="Admin_Configured" xml:space="preserve">
+    <value>Настроено</value>
+  </data>
+  <data name="Admin_Saving" xml:space="preserve">
+    <value>Сохранение…</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>Сохранить</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Пользователи</value>
+  </data>
+  <data name="Admin_Loading" xml:space="preserve">
+    <value>Загрузка…</value>
+  </data>
+  <data name="Admin_ColEmail" xml:space="preserve">
+    <value>Эл. почта</value>
+  </data>
+  <data name="Admin_ColName" xml:space="preserve">
+    <value>Имя</value>
+  </data>
+  <data name="Admin_ColAdmin" xml:space="preserve">
+    <value>Администратор</value>
+  </data>
+  <data name="Admin_RevokeAdmin" xml:space="preserve">
+    <value>Снять права администратора</value>
+  </data>
+  <data name="Admin_MakeAdmin" xml:space="preserve">
+    <value>Назначить администратором</value>
+  </data>
+  <data name="Admin_Err_LoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить: {0}</value>
+  </data>
+  <data name="Admin_Err_EnterKey" xml:space="preserve">
+    <value>Введите ключ.</value>
+  </data>
+  <data name="Admin_Saved" xml:space="preserve">
+    <value>Сохранено</value>
+  </data>
+  <data name="Admin_Err_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить: {0}</value>
+  </data>
+  <data name="Admin_Err_UpdateFailed" xml:space="preserve">
+    <value>Не удалось обновить: {0}</value>
+  </data>
+  <data name="Editor_Title" xml:space="preserve">
+    <value>Редактор изображений</value>
+  </data>
+  <data name="Editor_NoImage_Before" xml:space="preserve">
+    <value>Нет изображения для редактирования.</value>
+  </data>
+  <data name="Editor_NoImage_CaptureLink" xml:space="preserve">
+    <value>Экран захвата</value>
+  </data>
+  <data name="Editor_NoImage_After" xml:space="preserve">
+    <value>сделайте захват и нажмите «Редактировать», либо отредактируйте изображение из буфера обмена напрямую.</value>
+  </data>
+  <data name="Editor_EditClipboard" xml:space="preserve">
+    <value>📋🖊️ Редактировать изображение из буфера</value>
+  </data>
+  <data name="Editor_EditClipboard_Title" xml:space="preserve">
+    <value>Открыть изображение из буфера обмена в редакторе</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>↶ Отменить</value>
+  </data>
+  <data name="Editor_Undo_Title" xml:space="preserve">
+    <value>Отменить (⌘Z / Ctrl+Z)</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>↷ Повторить</value>
+  </data>
+  <data name="Editor_Redo_Title" xml:space="preserve">
+    <value>Повторить (⌘Y / Ctrl+Y)</value>
+  </data>
+  <data name="Editor_ClearAll" xml:space="preserve">
+    <value>Очистить всё</value>
+  </data>
+  <data name="Editor_ZoomOut" xml:space="preserve">
+    <value>Уменьшить</value>
+  </data>
+  <data name="Editor_ZoomIn" xml:space="preserve">
+    <value>Увеличить</value>
+  </data>
+  <data name="Editor_ZoomFit" xml:space="preserve">
+    <value>По размеру окна</value>
+  </data>
+  <data name="Editor_Hand" xml:space="preserve">
+    <value>✋ Рука</value>
+  </data>
+  <data name="Editor_Hand_Title" xml:space="preserve">
+    <value>Инструмент «рука» (перемещение). Доступен при увеличенном масштабе. Удерживая пробел, можно временно перемещать изображение.</value>
+  </data>
+  <data name="Editor_Ai_Menu" xml:space="preserve">
+    <value>🤖 AI ▾</value>
+  </data>
+  <data name="Editor_Ai_SignInRequired_Title" xml:space="preserve">
+    <value>Для OCR и анализа требуется вход (экран захвата)</value>
+  </data>
+  <data name="Editor_Ai_SendToOcr" xml:space="preserve">
+    <value>🔤 Отправить в OCR</value>
+  </data>
+  <data name="Editor_Ai_Analyze" xml:space="preserve">
+    <value>🧠 Подробный анализ AI (копировать md)</value>
+  </data>
+  <data name="Editor_Copy" xml:space="preserve">
+    <value>📋 Копировать</value>
+  </data>
+  <data name="Editor_PasteImage" xml:space="preserve">
+    <value>🖼️ Вставить изображение</value>
+  </data>
+  <data name="Editor_PasteImage_Title" xml:space="preserve">
+    <value>Наложить изображение из буфера обмена как слой</value>
+  </data>
+  <data name="Editor_Close" xml:space="preserve">
+    <value>Закрыть</value>
+  </data>
+  <data name="Editor_Layer_Editing" xml:space="preserve">
+    <value>🖼️ Редактирование слоя изображения</value>
+  </data>
+  <data name="Editor_Layer_Transform" xml:space="preserve">
+    <value>↔ Перемещение и размер</value>
+  </data>
+  <data name="Editor_Layer_Erase" xml:space="preserve">
+    <value>🧽 Ластик</value>
+  </data>
+  <data name="Editor_Layer_EraseSize" xml:space="preserve">
+    <value>Размер ластика</value>
+  </data>
+  <data name="Editor_Layer_Commit" xml:space="preserve">
+    <value>✅ Применить</value>
+  </data>
+  <data name="Editor_Cancel" xml:space="preserve">
+    <value>Отмена</value>
+  </data>
+  <data name="Editor_Select_Hint" xml:space="preserve">
+    <value>Щёлкните по аннотации, чтобы выбрать → перетащите для перемещения.</value>
+  </data>
+  <data name="Editor_Select_Hint_Selected" xml:space="preserve">
+    <value>(выбрано: клавиша Delete для удаления)</value>
+  </data>
+  <data name="Editor_Rotation" xml:space="preserve">
+    <value>Поворот</value>
+  </data>
+  <data name="Editor_Rotate_Left90" xml:space="preserve">
+    <value>Влево на 90°</value>
+  </data>
+  <data name="Editor_Rotate_Right90" xml:space="preserve">
+    <value>Вправо на 90°</value>
+  </data>
+  <data name="Editor_Rotate_Reset" xml:space="preserve">
+    <value>Сбросить на 0°</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>Цвет</value>
+  </data>
+  <data name="Editor_Width" xml:space="preserve">
+    <value>Толщина</value>
+  </data>
+  <data name="Editor_Fill" xml:space="preserve">
+    <value>Заливка</value>
+  </data>
+  <data name="Editor_Arrow_Head" xml:space="preserve">
+    <value>Наконечник</value>
+  </data>
+  <data name="Editor_Arrow_EndOnly" xml:space="preserve">
+    <value>Только конец</value>
+  </data>
+  <data name="Editor_Arrow_StartOnly" xml:space="preserve">
+    <value>Только начало</value>
+  </data>
+  <data name="Editor_Arrow_Both" xml:space="preserve">
+    <value>Оба конца</value>
+  </data>
+  <data name="Editor_Arrow_Tip" xml:space="preserve">
+    <value>Окончание</value>
+  </data>
+  <data name="Editor_Arrow_Triangle30" xml:space="preserve">
+    <value>Треугольник (30°)</value>
+  </data>
+  <data name="Editor_Arrow_Triangle45" xml:space="preserve">
+    <value>Треугольник (45°)</value>
+  </data>
+  <data name="Editor_Arrow_FilledCircle" xml:space="preserve">
+    <value>● Чёрный круг</value>
+  </data>
+  <data name="Editor_Arrow_OpenCircle" xml:space="preserve">
+    <value>○ Белый круг</value>
+  </data>
+  <data name="Editor_Arrow_Square" xml:space="preserve">
+    <value>■ Квадрат</value>
+  </data>
+  <data name="Editor_Text_Color" xml:space="preserve">
+    <value>Цвет текста</value>
+  </data>
+  <data name="Editor_Text_Size" xml:space="preserve">
+    <value>Размер текста</value>
+  </data>
+  <data name="Editor_Highlight_Color" xml:space="preserve">
+    <value>Цвет маркера</value>
+  </data>
+  <data name="Editor_Highlight_Rainbow_Title" xml:space="preserve">
+    <value>Радужный (радужный маркер OneNote)</value>
+  </data>
+  <data name="Editor_Opacity" xml:space="preserve">
+    <value>Прозрачность</value>
+  </data>
+  <data name="Editor_Step_Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Editor_Step_BgColor" xml:space="preserve">
+    <value>Цвет фона</value>
+  </data>
+  <data name="Editor_Mosaic_Granularity" xml:space="preserve">
+    <value>Зернистость</value>
+  </data>
+  <data name="Editor_Emoji_Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Editor_Crop_Apply" xml:space="preserve">
+    <value>✂️ Применить обрезку</value>
+  </data>
+  <data name="Editor_Tool_Select" xml:space="preserve">
+    <value>Выбор и перемещение</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>Прямоугольник</value>
+  </data>
+  <data name="Editor_Tool_Ellipse" xml:space="preserve">
+    <value>Эллипс</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>Стрелка</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>Линия</value>
+  </data>
+  <data name="Editor_Tool_Freehand" xml:space="preserve">
+    <value>Произвольная линия</value>
+  </data>
+  <data name="Editor_Tool_FreehandHighlight" xml:space="preserve">
+    <value>Маркер (от руки)</value>
+  </data>
+  <data name="Editor_Tool_Highlight" xml:space="preserve">
+    <value>Подсветка (прямоугольник)</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>Текст</value>
+  </data>
+  <data name="Editor_Tool_Emoji" xml:space="preserve">
+    <value>Эмодзи</value>
+  </data>
+  <data name="Editor_Tool_Step" xml:space="preserve">
+    <value>Нумерация шагов</value>
+  </data>
+  <data name="Editor_Tool_Mosaic" xml:space="preserve">
+    <value>Мозаика</value>
+  </data>
+  <data name="Editor_Tool_Crop" xml:space="preserve">
+    <value>Обрезка</value>
+  </data>
+  <data name="Editor_Err_InitFailed" xml:space="preserve">
+    <value>Не удалось инициализировать редактор: {0}</value>
+  </data>
+  <data name="Editor_Err_NoClipboardImage" xml:space="preserve">
+    <value>В буфере обмена нет изображения. Скопируйте изображение и повторите попытку.</value>
+  </data>
+  <data name="Editor_Err_ClipboardLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить изображение из буфера обмена: {0}</value>
+  </data>
+  <data name="Editor_Err_CropTooSmall" xml:space="preserve">
+    <value>Область обрезки слишком мала.</value>
+  </data>
+  <data name="Editor_Status_Cropped" xml:space="preserve">
+    <value>✅ Изображение обрезано</value>
+  </data>
+  <data name="Editor_Err_CropFailed" xml:space="preserve">
+    <value>Не удалось выполнить обрезку: {0}</value>
+  </data>
+  <data name="Editor_Err_ExportFailed" xml:space="preserve">
+    <value>Не удалось экспортировать изображение.</value>
+  </data>
+  <data name="Editor_Status_Copied" xml:space="preserve">
+    <value>✅ Скопировано в буфер обмена</value>
+  </data>
+  <data name="Editor_Err_CopyFailed" xml:space="preserve">
+    <value>Не удалось скопировать в буфер обмена.</value>
+  </data>
+  <data name="Editor_Err_CopyFailedEx" xml:space="preserve">
+    <value>Не удалось скопировать: {0}</value>
+  </data>
+  <data name="Editor_Err_OcrHandoffFailed" xml:space="preserve">
+    <value>Не удалось передать в OCR: {0}</value>
+  </data>
+  <data name="Editor_Err_AiSignInRequired" xml:space="preserve">
+    <value>Для AI-анализа требуется вход (войдите на экране захвата).</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzing" xml:space="preserve">
+    <value>AI анализирует изображение…</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzed" xml:space="preserve">
+    <value>✅ Результат анализа (Markdown) скопирован в буфер обмена</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailed" xml:space="preserve">
+    <value>Не удалось выполнить анализ.</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailedEx" xml:space="preserve">
+    <value>Не удалось выполнить AI-анализ: {0}</value>
+  </data>
+  <data name="Editor_Err_LayerAddFailed" xml:space="preserve">
+    <value>Не удалось добавить слой изображения: {0}</value>
+  </data>
+  <data name="Editor_Status_ImagePasted" xml:space="preserve">
+    <value>✅ Изображение вставлено</value>
+  </data>
+  <data name="Editor_Err_LayerCommitFailed" xml:space="preserve">
+    <value>Не удалось применить слой: {0}</value>
+  </data>
+  <data name="Editor_Web_NoImage_OpenLink" xml:space="preserve">
+    <value>Открыть изображение</value>
+  </data>
+  <data name="Editor_Web_NoImage_After" xml:space="preserve">
+    <value>выберите файл или вставьте из буфера обмена.</value>
+  </data>
+  <data name="Admin_LogsTitle" xml:space="preserve">
+    <value>Журналы</value>
+  </data>
+  <data name="Admin_LogsDesc" xml:space="preserve">
+    <value>Просмотр и загрузка файлов журналов сервера.</value>
+  </data>
+  <data name="Admin_LogsColFile" xml:space="preserve">
+    <value>Имя файла</value>
+  </data>
+  <data name="Admin_LogsColSize" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Admin_LogsColModified" xml:space="preserve">
+    <value>Изменён</value>
+  </data>
+  <data name="Admin_LogsDownload" xml:space="preserve">
+    <value>Скачать</value>
+  </data>
+  <data name="Admin_LogsRefresh" xml:space="preserve">
+    <value>Обновить</value>
+  </data>
+  <data name="Admin_LogsEmpty" xml:space="preserve">
+    <value>Нет файлов журналов.</value>
+  </data>
+  <data name="Admin_Err_LogsLoadFailed" xml:space="preserve">
+    <value>Не удалось загрузить журналы: {0}</value>
+  </data>
+  <data name="Editor_Text_Font" xml:space="preserve">
+    <value>Шрифт</value>
+  </data>
+  <data name="Editor_Font_Gothic" xml:space="preserve">
+    <value>Гротеск (без засечек)</value>
+  </data>
+  <data name="Editor_Font_Mincho" xml:space="preserve">
+    <value>Минчо (с засечками)</value>
+  </data>
+  <data name="Editor_Font_Serif" xml:space="preserve">
+    <value>Антиква (латиница)</value>
+  </data>
+  <data name="Editor_Font_Mono" xml:space="preserve">
+    <value>Моноширинный</value>
+  </data>
+  <data name="Editor_Font_Hand" xml:space="preserve">
+    <value>Рукописный</value>
+  </data>
+  <data name="Editor_Font_Impact" xml:space="preserve">
+    <value>Impact</value>
+  </data>
+  <data name="Editor_Text_Bg" xml:space="preserve">
+    <value>Фон</value>
+  </data>
+  <data name="Editor_BringToFront" xml:space="preserve">
+    <value>На передний план</value>
+  </data>
+  <data name="Editor_BringToFront_Title" xml:space="preserve">
+    <value>Переместить выбранный объект на передний план</value>
+  </data>
+  <data name="Editor_SaveAs" xml:space="preserve">
+    <value>💾 Сохранить как</value>
+  </data>
+  <data name="Editor_SaveAs_Title" xml:space="preserve">
+    <value>Сохранить изображение, указав имя файла и папку</value>
+  </data>
+  <data name="Editor_SaveAs_Png" xml:space="preserve">
+    <value>Сохранить как PNG</value>
+  </data>
+  <data name="Editor_SaveAs_Jpeg" xml:space="preserve">
+    <value>Сохранить как JPEG</value>
+  </data>
+  <data name="Editor_Status_Saved" xml:space="preserve">
+    <value>Сохранено</value>
+  </data>
+  <data name="Editor_Err_SaveFailed" xml:space="preserve">
+    <value>Не удалось сохранить: {0}</value>
+  </data>
+</root>

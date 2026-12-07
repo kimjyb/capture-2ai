@@ -1,0 +1,197 @@
+@page "/"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@attribute [Authorize]
+@inject IAuthStateService Auth
+@inject AuthenticationStateProvider AuthState
+@inject IOcrBackend Backend
+@inject WebEditorImageStore Store
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+@inject IImageClipboardService ImageClipboard
+@inject IStringLocalizer<AppStrings> L
+
+<PageTitle>@L["Nav_Ocr"]</PageTitle>
+<h1>@L["Home_Heading"]</h1>
+
+@if (!Auth.IsSignedIn)
+{
+    <div class="alert alert-warning">@L["Home_NeedSignIn"] <a href="login">@L["Nav_SignIn"]</a></div>
+}
+else if (Auth.Entitlements?.OcrEnabled != true)
+{
+    <div class="alert alert-warning">@L["Home_NoOcrPermission"]</div>
+}
+else
+{
+    <p class="text-muted">@(string.Format(L["Home_PngHint"], Auth.CurrentUser?.Email))</p>
+    <InputFile OnChange="OnFileSelected" accept="image/png" class="form-control" style="max-width:480px;" disabled="@busy" />
+
+    @* タスク1: 編集ページと同じ「クリップボードから貼り付け」。貼り付けた画像をその場で OCR する。 *@
+    <button class="btn btn-outline-secondary mt-2" @onclick="PasteFromClipboard" disabled="@busy">
+        @L["Home_PasteButton"]
+    </button>
+
+    @* B案: スクリーンキャプチャ → エディタでトリミング → OCR。任意矩形選択はブラウザ単体で不可のためエディタへ委譲する。 *@
+    <button class="btn btn-outline-secondary mt-2 ms-2" @onclick="CaptureScreen" disabled="@busy">
+        @L["Home_CaptureButton"]
+    </button>
+    <p class="text-muted small mt-1 mb-0">@L["Home_CaptureHint"]</p>
+
+    @if (busy)
+    {
+        <div class="alert alert-info mt-3">@L["Home_Recognizing"]</div>
+    }
+    @if (error is not null)
+    {
+        <div class="alert alert-danger mt-3">@error</div>
+    }
+    @if (resultText is not null)
+    {
+        <h5 class="mt-3">@L["Home_ResultHeading"]</h5>
+        <pre class="border rounded p-3 bg-light" style="white-space: pre-wrap;">@resultText</pre>
+    }
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "ocr")]
+    public string? OcrToken { get; set; }
+
+    private bool busy;
+    private string? error;
+    private string? resultText;
+    private const string Model = "gpt-4o-mini";
+    private const long MaxBytes = 10 * 1024 * 1024;
+    // キャプチャ画像はエディタ入力として扱う（EditorEntry と同じ 15MB 上限）。OCR の 10MB 制限はトリミング後に適用される。
+    private const long CaptureMaxBytes = 15 * 1024 * 1024;
+
+    private string? currentSub;
+
+    protected override async Task OnInitializedAsync()
+    {
+        currentSub = (await AuthState.GetAuthenticationStateAsync()).User.FindFirst("ctc_sub")?.Value;
+        await Auth.InitializeAsync();
+        // エディタの「OCRに送る」で受け渡された編集後画像（URL ?ocr= のトークン）があれば、その場で OCR を実行する。
+        var pendingOcr = Store.Take(OcrToken, currentSub);
+        if (pendingOcr is not null)
+            _ = RunOcrAsync(pendingOcr); // fire-and-forget: 初期描画をブロックせずスピナーを出す（#3）
+    }
+
+    private async Task OnFileSelected(InputFileChangeEventArgs e)
+    {
+        error = null;
+        resultText = null;
+        var file = e.File;
+        if (file is null)
+            return;
+        if (file.Size > MaxBytes)
+        {
+            error = L["Home_TooLarge10"];
+            return;
+        }
+        byte[] png;
+        using (var ms = new MemoryStream())
+        {
+            await using (var stream = file.OpenReadStream(MaxBytes))
+            {
+                await stream.CopyToAsync(ms);
+            }
+            png = ms.ToArray();
+        }
+        await RunOcrAsync(png);
+    }
+
+    // クリップボードの画像（JS interop 経由で PNG 化済み）を取り出して、その場で OCR にかける。
+    private async Task PasteFromClipboard()
+    {
+        error = null;
+        resultText = null;
+        try
+        {
+            var png = await ImageClipboard.GetImageAsync();
+            if (png is null || png.Length == 0)
+            {
+                error = L["Home_Paste_NoImage"];
+                return;
+            }
+            if (png.Length > MaxBytes)
+            {
+                error = L["Home_TooLarge10"];
+                return;
+            }
+            await RunOcrAsync(png);
+        }
+        catch (Exception ex)
+        {
+            error = string.Format(L["Home_Paste_Failed"], ex.Message);
+        }
+    }
+
+    // B案: 画面をキャプチャ → エディタ(/editor)へ渡してトリミング → エディタの「OCRに送る」で本ページへ戻り OCR。
+    // 範囲指定はブラウザ単体では不可（getDisplayMedia は画面/ウィンドウ/タブ単位）のため、矩形指定はエディタに委ねる。
+    private async Task CaptureScreen()
+    {
+        error = null;
+        resultText = null;
+        busy = true;
+        await InvokeAsync(StateHasChanged); // ブラウザの共有ピッカー表示中は二重操作を抑止する
+        try
+        {
+            // getDisplayMedia で 1 フレームを PNG base64 で取得する。キャンセル/許可拒否/未対応は空/null。
+            var b64 = await JS.InvokeAsync<string?>("c2aiEditorClip.captureScreenPng");
+            if (string.IsNullOrEmpty(b64))
+            {
+                error = L["Home_Capture_Failed"];
+                return;
+            }
+            var png = Convert.FromBase64String(b64);
+            if (png.Length > CaptureMaxBytes)
+            {
+                error = L["EditorEntry_TooLarge15"];
+                return;
+            }
+            // 画面間受け渡しは WebEditorImageStore（Singleton, take-once, 所有者紐付け）にトークンで格納し、URL で運ぶ。
+            var token = Store.Put(png, currentSub);
+            Nav.NavigateTo($"/editor?img={token}");
+        }
+        catch (Exception)
+        {
+            error = L["Home_Capture_Failed"];
+        }
+        finally
+        {
+            busy = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    // ファイル選択／クリップボード／エディタからの受け渡し画像に対して OCR を実行する共通処理。
+    private async Task RunOcrAsync(byte[] png)
+    {
+        error = null;
+        resultText = null;
+        busy = true;
+        await InvokeAsync(StateHasChanged); // fire-and-forget 経路でも「認識中…」を即描画する
+        try
+        {
+            resultText = await Backend.ExtractTextAsync(png, Model);
+            if (string.IsNullOrWhiteSpace(resultText))
+            {
+                resultText = null;
+                error = L["Home_NoTextDetected"];
+            }
+        }
+        catch (OcrException ex)
+        {
+            error = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            error = string.Format(L["Home_RecognizeFailed"], ex.Message);
+        }
+        finally
+        {
+            busy = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+}

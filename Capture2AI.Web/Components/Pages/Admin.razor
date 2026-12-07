@@ -1,0 +1,242 @@
+@page "/admin"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@attribute [Authorize]
+@inject IAuthStateService Auth
+@inject BackendAdminClient AdminApi
+@inject LogFileService Logs
+@inject NavigationManager Nav
+@inject IStringLocalizer<AppStrings> L
+
+<PageTitle>@L["Admin_PageTitle"]</PageTitle>
+
+@if (!ready)
+{
+    @* 認可確定までは何も出さない。非管理者は OnInitializedAsync で URL ごと弾く（リダイレクト）。 *@
+    <p class="text-muted">@L["Admin_Checking"]</p>
+}
+else
+{
+    <h1>@L["Admin_Heading"]</h1>
+    <div class="card mb-4" style="max-width:640px;">
+        <div class="card-body">
+            <h5 class="card-title">@L["Admin_OpenAiKeyTitle"]</h5>
+            <p class="text-muted small mb-2">
+                @L["Admin_OpenAiKeyDesc"]
+            </p>
+            @if (keyConfigured)
+            {
+                <span class="badge bg-success mb-2">@L["Admin_Configured"]</span>
+            }
+            <input type="password" class="form-control mb-2" @bind="keyInput" placeholder="sk-..." autocomplete="new-password" />
+            <button class="btn btn-primary" @onclick="SaveKey" disabled="@savingKey">@(savingKey ? L["Admin_Saving"] : L["Admin_Save"])</button>
+            @if (keyMsg is not null)
+            {
+                <span class="ms-2 text-success">@keyMsg</span>
+            }
+        </div>
+    </div>
+
+    <h5>@L["Admin_Users"]</h5>
+    @if (users is null)
+    {
+        <p>@L["Admin_Loading"]</p>
+    }
+    else
+    {
+        <table class="table table-sm align-middle" style="max-width:760px;">
+            <thead>
+                <tr><th>@L["Admin_ColEmail"]</th><th>@L["Admin_ColName"]</th><th>@L["Admin_ColAdmin"]</th><th></th></tr>
+            </thead>
+            <tbody>
+                @foreach (var u in users)
+                {
+                    <tr>
+                        <td>@u.Email</td>
+                        <td>@u.Name</td>
+                        <td>@(u.IsAdmin ? "✔" : "")</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-secondary" @onclick="() => ToggleAdmin(u)">
+                                @(u.IsAdmin ? L["Admin_RevokeAdmin"] : L["Admin_MakeAdmin"])
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    @if (error is not null)
+    {
+        <div class="alert alert-danger">@error</div>
+    }
+
+    <hr class="my-4" />
+    <div class="d-flex align-items-center gap-2 mb-2">
+        <h5 class="mb-0">@L["Admin_LogsTitle"]</h5>
+        <button class="btn btn-sm btn-outline-secondary" @onclick="RefreshLogsAsync">@L["Admin_LogsRefresh"]</button>
+    </div>
+    <p class="text-muted small mb-2">@L["Admin_LogsDesc"]</p>
+    @if (logsError is not null)
+    {
+        <div class="alert alert-danger">@logsError</div>
+    }
+    else if (logFiles is null || logFiles.Count == 0)
+    {
+        <p class="text-muted">@L["Admin_LogsEmpty"]</p>
+    }
+    else
+    {
+        <table class="table table-sm align-middle" style="max-width:760px;">
+            <thead>
+                <tr>
+                    <th>@L["Admin_LogsColFile"]</th>
+                    <th class="text-end">@L["Admin_LogsColSize"]</th>
+                    <th>@L["Admin_LogsColModified"]</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var f in logFiles)
+                {
+                    <tr>
+                        <td><code>@f.Name</code></td>
+                        <td class="text-end">@FormatSize(f.SizeBytes)</td>
+                        <td>@f.ModifiedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            @* ダウンロードは Cookie 認証つきの /admin/logs/download エンドポイントが配信（DB で admin を都度確認）。 *@
+                            <a class="btn btn-sm btn-outline-primary"
+                               href="@($"admin/logs/download?file={Uri.EscapeDataString(f.Name)}")"
+                               data-enhance-nav="false">
+                                @L["Admin_LogsDownload"]
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    private bool ready;
+    private bool forbidden;
+    private string? error;
+    private IReadOnlyList<AdminUserDto>? users;
+    private bool keyConfigured;
+    private string keyInput = "";
+    private bool savingKey;
+    private string? keyMsg;
+    private const string OpenAiKeyName = "AI:OpenAiApiKey";
+    private IReadOnlyList<LogFileEntry>? logFiles;
+    private string? logsError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await Auth.InitializeAsync();
+        }
+        catch
+        {
+            // 認証初期化が予期せず失敗しても回路を巻き込まない。安全側＝ログインへ退避。
+            Nav.NavigateTo("login", replace: true);
+            return;
+        }
+        // 非管理者は /admin URL ごと弾く: 未サインイン→ログイン、サインイン済み非管理者→ホーム。
+        if (!Auth.IsSignedIn) { Nav.NavigateTo("login", replace: true); return; }
+        if (!Auth.IsAdmin) { Nav.NavigateTo("", replace: true); return; }
+        await LoadAsync();
+        if (forbidden) { Nav.NavigateTo("", replace: true); return; } // サーバ側 403（降格直後等）も弾く
+        logFiles = Logs.List();
+        ready = true;
+    }
+
+    // サーバ側でログディレクトリを直接列挙（毎回 backend で admin 認可を再確認し、降格後の操作を弾く）。
+    private async Task RefreshLogsAsync()
+    {
+        try
+        {
+            logsError = null;
+            await AdminApi.ListConfigKeysAsync();
+            logFiles = Logs.List();
+        }
+        catch (BackendApiException ex) when (ex.Code == "forbidden")
+        {
+            Nav.NavigateTo("", replace: true);
+        }
+        catch (Exception ex)
+        {
+            logsError = string.Format(L["Admin_Err_LogsLoadFailed"], ex.Message);
+        }
+    }
+
+    private static string FormatSize(long bytes)
+    {
+        if (bytes < 1024) return $"{bytes} B";
+        double kb = bytes / 1024.0;
+        if (kb < 1024) return $"{kb:0.#} KB";
+        return $"{kb / 1024.0:0.#} MB";
+    }
+
+    private async Task LoadAsync()
+    {
+        error = null;
+        try
+        {
+            users = (await AdminApi.ListUsersAsync()).Users;
+            keyConfigured = (await AdminApi.ListConfigKeysAsync()).Keys.Contains(OpenAiKeyName);
+        }
+        catch (BackendApiException ex) when (ex.Code == "forbidden")
+        {
+            forbidden = true;
+        }
+        catch (Exception ex)
+        {
+            error = string.Format(L["Admin_Err_LoadFailed"], ex.Message);
+        }
+    }
+
+    private async Task SaveKey()
+    {
+        keyMsg = null;
+        error = null;
+        if (string.IsNullOrWhiteSpace(keyInput))
+        {
+            error = L["Admin_Err_EnterKey"];
+            return;
+        }
+        savingKey = true;
+        try
+        {
+            await AdminApi.SetConfigAsync(OpenAiKeyName, keyInput.Trim());
+            keyInput = "";
+            keyConfigured = true;
+            keyMsg = L["Admin_Saved"];
+        }
+        catch (Exception ex)
+        {
+            error = string.Format(L["Admin_Err_SaveFailed"], ex.Message);
+        }
+        finally
+        {
+            savingKey = false;
+        }
+    }
+
+    private async Task ToggleAdmin(AdminUserDto u)
+    {
+        error = null;
+        try
+        {
+            await AdminApi.SetAdminAsync(u.Sub, !u.IsAdmin);
+            await LoadAsync();
+        }
+        catch (BackendApiException ex)
+        {
+            error = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            error = string.Format(L["Admin_Err_UpdateFailed"], ex.Message);
+        }
+    }
+}

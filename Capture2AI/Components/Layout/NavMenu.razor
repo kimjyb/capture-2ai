@@ -1,0 +1,106 @@
+@inject IStringLocalizer<AppStrings> L
+@inject SettingsService Settings
+
+@* ヘッダー自体がサイドバー開閉トグル（label 経由で #ctc-sidebar-collapse を操作）。 *@
+<div class="sidebar-top-row">
+    <label for="ctc-sidebar-collapse" class="ctc-brand-toggle" role="button"
+           title="@L["Nav_ToggleMenu"]" aria-label="@L["Nav_ToggleMenu"]">
+        <span class="ctc-brand-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="4" y1="12" x2="20" y2="12" />
+                <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+        </span>
+        <span class="ctc-brand-text">Capture2AI</span>
+    </label>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column sidebar-nav-list">
+        <div class="nav-item">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All" title="@L["Nav_Capture"]">
+                <span class="nav-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+                        <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                        <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
+                        <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+                        <rect x="8" y="8" width="8" height="8" rx="1.5" />
+                    </svg>
+                </span>
+                <span class="nav-label">@L["Nav_Capture"]</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="history" title="@L["Nav_History"]">
+                <span class="nav-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                        <path d="M12 7v5l3 2" />
+                    </svg>
+                </span>
+                <span class="nav-label">@L["Nav_History"]</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="editor" title="@L["Nav_Editor"]">
+                <span class="nav-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9" />
+                        <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+                    </svg>
+                </span>
+                <span class="nav-label">@L["Nav_Editor"]</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="live-analysis" title="@L["Nav_LiveAnalysis"]">
+                <span class="nav-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 3v18h18" />
+                        <path d="M7 14l4-4 3 3 5-6" />
+                    </svg>
+                </span>
+                <span class="nav-label">@L["Nav_LiveAnalysis"]</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="settings" title="@L["Nav_Settings"]">
+                <span class="nav-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3" />
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+                    </svg>
+                </span>
+                <span class="nav-label">@L["Nav_Settings"]</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="help" title="@L["Nav_Help"]">
+                <span class="nav-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                </span>
+                <span class="nav-label">@L["Nav_Help"]</span>
+            </NavLink>
+        </div>
+    </nav>
+
+    <div class="sidebar-footer" title="@Settings.DesktopAiProvider.DisplayName()">
+        <span class="sidebar-status-dot" aria-hidden="true"></span>
+        <span class="sidebar-footer-text">@Settings.DesktopAiProvider.DisplayName()</span>
+        <span class="sidebar-footer-ver">@BuildInfo.BuildLabel</span>
+    </div>
+</div>

@@ -1,0 +1,336 @@
+@page "/help"
+@inject IStringLocalizer<AppStrings> L
+
+<div class="help-shell">
+    @* ヘッダー: タイトル・バージョン・インライン検索 *@
+    <header class="help-header">
+        <div class="help-header-main">
+            <h1 class="help-title">@L["Help_Title"]</h1>
+            <p class="help-subtitle">@L["Help_Intro"]</p>
+        </div>
+        <div class="help-header-controls">
+            <span class="help-version-pill">
+                <span class="help-version-dot" aria-hidden="true"></span>
+                @string.Format(L["Help_Version"], BuildInfo.BuildLabel)
+            </span>
+            <div class="help-search-wrap">
+                <svg class="help-search-ico" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="20" y1="20" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="search" class="form-control form-control-sm help-search-input"
+                       placeholder="@L["Help_SearchPlaceholder"]"
+                       @bind="searchQuery" @bind:event="oninput" />
+            </div>
+        </div>
+    </header>
+
+    @* クイックスタート概要 3カード *@
+    <section class="help-highlights-grid">
+        <div class="help-highlight-card">
+            <div class="help-hl-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2" /><path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                    <path d="M20 16v2a2 2 0 0 1-2 2h-2" /><path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+                    <rect x="8" y="8" width="8" height="8" rx="1.5" />
+                </svg>
+            </div>
+            <div>
+                <h2 class="help-hl-title">@L["Help_Highlight_CaptureTitle"]</h2>
+                <p class="help-hl-desc">@L["Help_Highlight_CaptureDesc"]</p>
+            </div>
+        </div>
+
+        <div class="help-highlight-card">
+            <div class="help-hl-ico help-hl-ico-accent" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 7V4h16v3" /><path d="M9 20h6" /><path d="M12 4v16" />
+                </svg>
+            </div>
+            <div>
+                <h2 class="help-hl-title">@L["Help_Highlight_OcrTitle"]</h2>
+                <p class="help-hl-desc">@L["Help_Highlight_OcrDesc"]</p>
+            </div>
+        </div>
+
+        <div class="help-highlight-card">
+            <div class="help-hl-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z" />
+                </svg>
+            </div>
+            <div>
+                <h2 class="help-hl-title">@L["Help_Highlight_StudioTitle"]</h2>
+                <p class="help-hl-desc">@L["Help_Highlight_StudioDesc"]</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="help-workspace">
+        @* 左: 固定目次 *@
+        <aside class="help-toc" aria-label="@L["Help_TocTitle"]">
+            <div class="help-toc-title">@L["Help_TocTitle"]</div>
+            <nav class="help-toc-list">
+                @foreach (var sec in VisibleSections)
+                {
+                    <button type="button" class="help-toc-link @(focusedSection == sec.Id ? "active" : "")"
+                            @onclick="() => SelectSection(sec.Id)">
+                        @sec.Summary
+                    </button>
+                }
+            </nav>
+        </aside>
+
+        @* 右: アコーディオンガイドカード群 *@
+        <div class="help-sections">
+            @if (!VisibleSections.Any())
+            {
+                <div class="help-empty-box">@L["Help_NoMatch"]</div>
+            }
+
+            @if (IsVisible("s1"))
+            {
+                <details id="help-s1" open="@IsOpen("s1", defaultOpen: true)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S1_Summary"]</summary>
+                    <div class="help-card-body">
+                        <ul>
+                            <li>@((MarkupString)L["Help_S1_Capture"].Value)</li>
+                            <li>@((MarkupString)L["Help_S1_Ocr"].Value)</li>
+                            <li>@((MarkupString)L["Help_S1_Translate"].Value)</li>
+                            <li>@((MarkupString)L["Help_S1_Editor"].Value)</li>
+                            <li>@((MarkupString)L["Help_S1_ImageOnly"].Value)</li>
+                            <li>@((MarkupString)L["Help_S1_History"].Value)</li>
+                            <li>@((MarkupString)L["Help_S1_Hotkey"].Value)</li>
+                        </ul>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s2"))
+            {
+                <details id="help-s2" open="@IsOpen("s2", defaultOpen: true)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S2_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@L["AiProvider_ConnectionHelp"] <a href="settings">@L["Nav_Settings"]</a></p>
+                        <ul>
+                            <li>@((MarkupString)L["Help_S2_NoSignInCapture"].Value)</li>
+                            <li>@L["AiProvider_ModelHelp"]</li>
+                        </ul>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s3"))
+            {
+                <details id="help-s3" open="@IsOpen("s3", defaultOpen: true)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S3_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@((MarkupString)L["Help_S3_Buttons"].Value)</p>
+                        <ul>
+                            <li>@((MarkupString)L["Help_S3_Region"].Value)
+                                <ul>
+                                    <li>@((MarkupString)L["Help_S3_RegionWindows"].Value)</li>
+                                    <li>@((MarkupString)L["Help_S3_RegionMac"].Value)</li>
+                                </ul>
+                            </li>
+                            <li>@((MarkupString)L["Help_S3_FullScreen"].Value)</li>
+                            <li>@((MarkupString)L["Help_S3_Window"].Value)</li>
+                        </ul>
+                        <p>@((MarkupString)L["Help_S3_Flow"].Value)</p>
+                        <div class="help-callout-warn">@((MarkupString)L["Help_S3_WinNote"].Value)</div>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s4"))
+            {
+                <details id="help-s4" open="@IsOpen("s4", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S4_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@((MarkupString)L["Help_S4_Intro"].Value)</p>
+                        <ul>
+                            <li>@((MarkupString)L["Help_S4_Tools"].Value)</li>
+                            <li>@((MarkupString)L["Help_S4_UndoRedo"].Value)</li>
+                            <li>@((MarkupString)L["Help_S4_CopyAi"].Value)</li>
+                            <li>@((MarkupString)L["Help_S4_OpenClipboard"].Value)</li>
+                            <li>@((MarkupString)L["Help_S4_AutoOpen"].Value)</li>
+                        </ul>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s5"))
+            {
+                <details id="help-s5" open="@IsOpen("s5", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S5_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@((MarkupString)L["Help_S5_Global"].Value)</p>
+                        <p>@((MarkupString)string.Format(L["Help_S5_Delay"].Value, SettingsService.MaxCaptureDelaySeconds))</p>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s6"))
+            {
+                <details id="help-s6" open="@IsOpen("s6", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S6_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@((MarkupString)L["Help_S6_Enable"].Value)</p>
+                        <ul>
+                            <li>@L["Help_S6_Both"]</li>
+                            <li>@((MarkupString)L["Help_S6_ClipboardOriginal"].Value)</li>
+                        </ul>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s7"))
+            {
+                <details id="help-s7" open="@IsOpen("s7", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S7_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@((MarkupString)L["Help_S7_Intro"].Value)</p>
+                        <ul>
+                            <li>@((MarkupString)L["Help_S7_OffOcr"].Value)</li>
+                            <li>@L["Help_S7_NoSignIn"]</li>
+                            <li>@L["Help_S7_FullWindow"]</li>
+                        </ul>
+                        <p>@L["Help_S7_NoSend"]</p>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s8"))
+            {
+                <details id="help-s8" open="@IsOpen("s8", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S8_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@((MarkupString)L["Help_S8_Monitor"].Value)</p>
+                        <p>@((MarkupString)L["Help_S8_HistoryPage"].Value)</p>
+                        <ul>
+                            <li>@L["Help_S8_Group"]</li>
+                            <li>@((MarkupString)L["Help_S8_TextCopy"].Value)</li>
+                            <li>@((MarkupString)L["Help_S8_ImageCopy"].Value)</li>
+                            <li>@L["Help_S8_Delete"]</li>
+                            <li>@L["Help_S8_Badge"]</li>
+                        </ul>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s9"))
+            {
+                <details id="help-s9" open="@IsOpen("s9", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S9_Summary"]</summary>
+                    <div class="help-card-body">
+                        <p>@((MarkupString)L["Help_S9_Tray"].Value)</p>
+                        <p>@L["Help_S9_Persist"]</p>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s10"))
+            {
+                <details id="help-s10" open="@IsOpen("s10", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S10_Summary"]</summary>
+                    <div class="help-card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-bordered align-middle mb-0">
+                                <thead>
+                                    <tr><th>@L["Help_S10_ColItem"]</th><th>@L["Help_S10_ColDesc"]</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>@L["Help_S10_Model"]</td><td>@L["Help_S10_ModelDesc"]</td></tr>
+                                    <tr><td>@L["Help_S10_Prompt"]</td><td>@L["Help_S10_PromptDesc"]</td></tr>
+                                    <tr><td>@L["Help_S10_AutoOcr"]</td><td>@L["Help_S10_AutoOcrDesc"]</td></tr>
+                                    <tr><td>@L["Help_S10_AutoTranslate"]</td><td>@L["Help_S10_AutoTranslateDesc"]</td></tr>
+                                    <tr><td>@L["Help_S10_Monitor"]</td><td>@L["Help_S10_MonitorDesc"]</td></tr>
+                                    <tr><td>@L["Help_S10_AutoEditor"]</td><td>@L["Help_S10_AutoEditorDesc"]</td></tr>
+                                    <tr><td>@L["Help_S10_Hotkey"]</td><td>@L["Help_S10_HotkeyDesc"]</td></tr>
+                                    <tr><td>@L["Help_S10_Delay"]</td><td>@string.Format(L["Help_S10_DelayDesc"], SettingsService.MaxCaptureDelaySeconds)</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s11"))
+            {
+                <details id="help-s11" open="@IsOpen("s11", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S11_Summary"]</summary>
+                    <div class="help-card-body">
+                        <ul>
+                            <li>@L["AiProvider_ImageSend"]</li>
+                            <li>@((MarkupString)L["Help_S11_Injection"].Value)</li>
+                        </ul>
+                    </div>
+                </details>
+            }
+
+            @if (IsVisible("s12"))
+            {
+                <details id="help-s12" open="@IsOpen("s12", defaultOpen: false)" class="help-card">
+                    <summary class="help-card-summary">@L["Help_S12_Summary"]</summary>
+                    <div class="help-card-body">
+                        <ul>
+                            <li>@L["AiProvider_ConnectionHelp"] <a href="settings">@L["Nav_Settings"]</a></li>
+                            <li>@((MarkupString)L["Help_S12_WinClip"].Value)</li>
+                            <li>@((MarkupString)L["Help_S12_WinDpi"].Value)</li>
+                            <li>@((MarkupString)L["Help_S12_WinSmartScreen"].Value)</li>
+                            <li>@((MarkupString)L["Help_S12_MacScreen"].Value)</li>
+                        </ul>
+                    </div>
+                </details>
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private sealed record HelpSectionMeta(string Id, string Summary, string Keywords);
+
+    private string searchQuery = "";
+    private string? focusedSection = "s1";
+
+    private IReadOnlyList<HelpSectionMeta> AllSections =>
+    [
+        new("s1", L["Help_S1_Summary"], $"{L["Help_S1_Summary"]} {L["Help_S1_Capture"]} {L["Help_S1_Ocr"]} {L["Help_S1_Translate"]} {L["Help_S1_Editor"]} {L["Help_S1_History"]} {L["Help_S1_Hotkey"]}"),
+        new("s2", L["Help_S2_Summary"], $"{L["Help_S2_Summary"]} {L["AiProvider_ConnectionHelp"]} {L["Help_S2_NoSignInCapture"]}"),
+        new("s3", L["Help_S3_Summary"], $"{L["Help_S3_Summary"]} {L["Help_S3_Region"]} {L["Help_S3_FullScreen"]} {L["Help_S3_Window"]} {L["Help_S3_WinNote"]}"),
+        new("s4", L["Help_S4_Summary"], $"{L["Help_S4_Summary"]} {L["Help_S4_Tools"]} {L["Help_S4_UndoRedo"]} {L["Help_S4_CopyAi"]}"),
+        new("s5", L["Help_S5_Summary"], $"{L["Help_S5_Summary"]} {L["Help_S5_Global"]} {L["Help_S5_Delay"]}"),
+        new("s6", L["Help_S6_Summary"], $"{L["Help_S6_Summary"]} {L["Help_S6_Enable"]} {L["Help_S6_Both"]}"),
+        new("s7", L["Help_S7_Summary"], $"{L["Help_S7_Summary"]} {L["Help_S7_Intro"]} {L["Help_S7_OffOcr"]}"),
+        new("s8", L["Help_S8_Summary"], $"{L["Help_S8_Summary"]} {L["Help_S8_Monitor"]} {L["Help_S8_HistoryPage"]}"),
+        new("s9", L["Help_S9_Summary"], $"{L["Help_S9_Summary"]} {L["Help_S9_Tray"]} {L["Help_S9_Persist"]}"),
+        new("s10", L["Help_S10_Summary"], $"{L["Help_S10_Summary"]} {L["Help_S10_Model"]} {L["Help_S10_Prompt"]} {L["Help_S10_Hotkey"]}"),
+        new("s11", L["Help_S11_Summary"], $"{L["Help_S11_Summary"]} {L["AiProvider_ImageSend"]} {L["Help_S11_Injection"]}"),
+        new("s12", L["Help_S12_Summary"], $"{L["Help_S12_Summary"]} {L["Help_S12_WinClip"]} {L["Help_S12_WinDpi"]} {L["Help_S12_MacScreen"]}"),
+    ];
+
+    private IEnumerable<HelpSectionMeta> VisibleSections
+    {
+        get
+        {
+            var term = searchQuery?.Trim();
+            if (string.IsNullOrEmpty(term))
+                return AllSections;
+            return AllSections.Where(s => s.Keywords.Contains(term, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+
+    private bool IsVisible(string id) => VisibleSections.Any(s => s.Id == id);
+
+    private bool IsOpen(string id, bool defaultOpen)
+    {
+        if (!string.IsNullOrWhiteSpace(searchQuery))
+            return true;
+        if (focusedSection == id)
+            return true;
+        return defaultOpen;
+    }
+
+    private void SelectSection(string id) => focusedSection = id;
+}

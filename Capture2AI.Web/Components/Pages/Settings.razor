@@ -1,0 +1,43 @@
+@page "/settings"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@attribute [Authorize]
+@inject IStringLocalizer<AppStrings> L
+@inject NavigationManager Nav
+
+<PageTitle>@L["Settings_Title"]</PageTitle>
+<h1>@L["Settings_Title"]</h1>
+
+<p class="text-muted">@L["WebSettings_Intro"]</p>
+
+<div class="card" style="max-width:560px;">
+    <div class="card-body">
+        <h2 class="h5">@L["Settings_LanguageSection"]</h2>
+        <div class="mb-2">
+            <label class="form-label" for="ui-language">@L["Settings_LanguageLabel"]</label>
+            <select id="ui-language" class="form-select" @onchange="OnLanguageChanged" style="max-width:320px;">
+                @foreach (var lang in AppLanguages.Supported)
+                {
+                    <option value="@lang.Code" selected="@(lang.Code == currentCulture)">@lang.Label</option>
+                }
+            </select>
+            <div class="form-text">@L["Settings_LanguageHelp"]</div>
+            <div class="form-text">@L["WebSettings_LanguageNote"]</div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string currentCulture = AppLanguages.DefaultCulture;
+
+    protected override void OnInitialized()
+        => currentCulture = AppLanguages.Normalize(System.Globalization.CultureInfo.CurrentUICulture.Name);
+
+    private void OnLanguageChanged(ChangeEventArgs e)
+    {
+        var code = AppLanguages.Normalize(e.Value?.ToString());
+        // 変更を即時反映するためクッキー保存後この設定ページへ戻る（Blazor Server は全再読込が要る）。
+        Nav.NavigateTo(
+            $"/Culture/Set?culture={Uri.EscapeDataString(code)}&redirectUri={Uri.EscapeDataString("/settings")}",
+            forceLoad: true);
+    }
+}

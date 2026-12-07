@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Capture2AI.Editor.Core/Capture2AI.Editor.Core.csproj" />
+  <Project Path="Capture2AI.Editor.Core.Tests/Capture2AI.Editor.Core.Tests.csproj" />
+  <Project Path="Capture2AI.Shared/Capture2AI.Shared.csproj" />
+  <Project Path="Capture2AI.Shared.Tests/Capture2AI.Shared.Tests.csproj" />
+  <Project Path="Capture2AI.Backend/Capture2AI.Backend.csproj" />
+  <Project Path="Capture2AI.Backend.Tests/Capture2AI.Backend.Tests.csproj" />
+  <Project Path="Capture2AI.Web/Capture2AI.Web.csproj" />
+</Solution>

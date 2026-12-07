@@ -1,0 +1,493 @@
+/* ==========================================================================
+   Capture2AI Desktop — 4-Theme Token System & Base Styles
+   Themes: indigo-teal (default), studio-slate, fluent-light, dark-studio
+   ========================================================================== */
+
+:root {
+    --ctc-font-sans: 'Segoe UI Variable', 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Meiryo', system-ui, -apple-system, sans-serif;
+    --ctc-font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+
+    /* Default Theme: Indigo & Teal */
+    --ctc-bg: #f8fafc;
+    --ctc-surface: #ffffff;
+    --ctc-surface-2: #f8fafc;
+    --ctc-surface-3: #eef2f7;
+    --ctc-surface-hover: #f1f5f9;
+    --ctc-border: #e2e8f0;
+    --ctc-border-strong: #cbd5e1;
+    --ctc-divider: #f1f5f9;
+
+    --ctc-text: #0f172a;
+    --ctc-text-secondary: #334155;
+    --ctc-text-muted: #64748b;
+
+    --ctc-primary: #4f46e5;
+    --ctc-primary-hover: #4338ca;
+    --ctc-primary-tint: #eef2ff;
+    --ctc-primary-tint-hover: #e0e7ff;
+    --ctc-primary-tint-border: #c7d2fe;
+    --ctc-primary-text-on-tint: #3730a3;
+    --ctc-primary-ring: rgba(79, 70, 229, 0.24);
+    --ctc-primary-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+
+    --ctc-accent: #0d9488;
+    --ctc-accent-tint: #f0fdfa;
+    --ctc-accent-tint-hover: #ccfbf1;
+    --ctc-accent-border: #99f6e4;
+    --ctc-accent-text: #0f766e;
+
+    --ctc-success: #16a34a;
+    --ctc-success-hover: #15803d;
+    --ctc-success-tint: #ecfdf5;
+    --ctc-success-border: #bbf7d0;
+    --ctc-success-text: #15803d;
+
+    --ctc-warn: #d97706;
+    --ctc-warn-tint: #fffbeb;
+    --ctc-warn-border: #fde68a;
+    --ctc-warn-text: #92400e;
+
+    --ctc-danger: #dc2626;
+    --ctc-danger-hover: #b91c1c;
+    --ctc-danger-tint: #fef2f2;
+    --ctc-danger-tint-hover: #fee2e2;
+    --ctc-danger-border: #fecaca;
+    --ctc-danger-text: #b91c1c;
+
+    --ctc-info-tint: #eff6ff;
+    --ctc-info-border: #bfdbfe;
+    --ctc-info-text: #1e40af;
+
+    --ctc-sidebar-bg: linear-gradient(180deg, #13152a 0%, #1b1840 100%);
+    --ctc-sidebar-border: rgba(255, 255, 255, 0.08);
+    --ctc-sidebar-header-bg: rgba(0, 0, 0, 0.2);
+    --ctc-sidebar-brand: #ffffff;
+    --ctc-sidebar-text: #cbd5e1;
+    --ctc-sidebar-text-muted: #94a3b8;
+    --ctc-sidebar-hover-bg: rgba(255, 255, 255, 0.08);
+    --ctc-sidebar-hover-text: #ffffff;
+    --ctc-sidebar-active-bg: #4f46e5;
+    --ctc-sidebar-active-text: #ffffff;
+    --ctc-sidebar-active-border: transparent;
+    --ctc-sidebar-dot: #14b8a6;
+
+    --ctc-canvas-bg: #f8fafc;
+    --ctc-canvas-dot: #cbd5e1;
+    --ctc-code-bg: #0f172a;
+    --ctc-code-text: #e2e8f0;
+    --ctc-input-bg: #ffffff;
+    --ctc-input-text: #0f172a;
+    --ctc-input-border: #cbd5e1;
+    --ctc-switch-off: #cbd5e1;
+    --ctc-tab-inactive: #dfe6ef;
+    --ctc-tab-inactive-hover: #e8eef6;
+    --ctc-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --ctc-shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+}
+
+/* Theme 2: Studio Slate (Deep Slate Sidebar + Royal Blue) */
+.ctc-app-shell[data-theme="studio-slate"] {
+    --ctc-primary: #2563eb;
+    --ctc-primary-hover: #1d4ed8;
+    --ctc-primary-tint: #eff6ff;
+    --ctc-primary-tint-hover: #dbeafe;
+    --ctc-primary-tint-border: #bfdbfe;
+    --ctc-primary-text-on-tint: #1d4ed8;
+    --ctc-primary-ring: rgba(37, 99, 235, 0.24);
+    --ctc-primary-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+
+    --ctc-accent: #0369a1;
+    --ctc-accent-tint: #e0f2fe;
+    --ctc-accent-tint-hover: #bae6fd;
+    --ctc-accent-border: #bae6fd;
+    --ctc-accent-text: #075985;
+
+    --ctc-sidebar-bg: #0f172a;
+    --ctc-sidebar-border: #1e293b;
+    --ctc-sidebar-header-bg: rgba(0, 0, 0, 0.18);
+    --ctc-sidebar-active-bg: #2563eb;
+    --ctc-sidebar-dot: #22c55e;
+}
+
+/* Theme 3: Fluent Light (Windows 11 / Linear Light Sidebar) */
+.ctc-app-shell[data-theme="fluent-light"] {
+    --ctc-primary: #2563eb;
+    --ctc-primary-hover: #1d4ed8;
+    --ctc-primary-tint: #eff6ff;
+    --ctc-primary-tint-hover: #dbeafe;
+    --ctc-primary-tint-border: #bfdbfe;
+    --ctc-primary-text-on-tint: #1d4ed8;
+    --ctc-primary-ring: rgba(37, 99, 235, 0.24);
+    --ctc-primary-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+
+    --ctc-accent: #0369a1;
+    --ctc-accent-tint: #e0f2fe;
+    --ctc-accent-tint-hover: #bae6fd;
+    --ctc-accent-border: #bae6fd;
+    --ctc-accent-text: #075985;
+
+    --ctc-sidebar-bg: #f1f5f9;
+    --ctc-sidebar-border: #e2e8f0;
+    --ctc-sidebar-header-bg: rgba(255, 255, 255, 0.55);
+    --ctc-sidebar-brand: #0f172a;
+    --ctc-sidebar-text: #475569;
+    --ctc-sidebar-text-muted: #64748b;
+    --ctc-sidebar-hover-bg: #e2e8f0;
+    --ctc-sidebar-hover-text: #0f172a;
+    --ctc-sidebar-active-bg: #dbeafe;
+    --ctc-sidebar-active-text: #1d4ed8;
+    --ctc-sidebar-active-border: #bfdbfe;
+    --ctc-sidebar-dot: #16a34a;
+}
+
+/* Theme 4: Dark Studio (Full Low-Fatigue Dark Mode) */
+.ctc-app-shell[data-theme="dark-studio"] {
+    color-scheme: dark;
+    --ctc-bg: #0b1120;
+    --ctc-surface: #1e293b;
+    --ctc-surface-2: #151e2e;
+    --ctc-surface-3: #172033;
+    --ctc-surface-hover: #263449;
+    --ctc-border: #334155;
+    --ctc-border-strong: #475569;
+    --ctc-divider: #263449;
+
+    --ctc-text: #f8fafc;
+    --ctc-text-secondary: #cbd5e1;
+    --ctc-text-muted: #94a3b8;
+
+    --ctc-primary: #3b82f6;
+    --ctc-primary-hover: #2563eb;
+    --ctc-primary-tint: rgba(59, 130, 246, 0.16);
+    --ctc-primary-tint-hover: rgba(59, 130, 246, 0.25);
+    --ctc-primary-tint-border: rgba(96, 165, 250, 0.35);
+    --ctc-primary-text-on-tint: #93c5fd;
+    --ctc-primary-ring: rgba(59, 130, 246, 0.35);
+    --ctc-primary-shadow: 0 2px 10px rgba(37, 99, 235, 0.35);
+
+    --ctc-accent: #2dd4bf;
+    --ctc-accent-tint: rgba(45, 212, 191, 0.14);
+    --ctc-accent-tint-hover: rgba(45, 212, 191, 0.22);
+    --ctc-accent-border: rgba(45, 212, 191, 0.32);
+    --ctc-accent-text: #5eead4;
+
+    --ctc-success: #22c55e;
+    --ctc-success-hover: #16a34a;
+    --ctc-success-tint: rgba(34, 197, 94, 0.14);
+    --ctc-success-border: rgba(34, 197, 94, 0.34);
+    --ctc-success-text: #86efac;
+
+    --ctc-warn: #f59e0b;
+    --ctc-warn-tint: rgba(245, 158, 11, 0.14);
+    --ctc-warn-border: rgba(245, 158, 11, 0.35);
+    --ctc-warn-text: #fcd34d;
+
+    --ctc-danger: #ef4444;
+    --ctc-danger-hover: #dc2626;
+    --ctc-danger-tint: rgba(239, 68, 68, 0.14);
+    --ctc-danger-tint-hover: rgba(239, 68, 68, 0.24);
+    --ctc-danger-border: rgba(239, 68, 68, 0.36);
+    --ctc-danger-text: #fca5a5;
+
+    --ctc-info-tint: rgba(56, 189, 248, 0.14);
+    --ctc-info-border: rgba(56, 189, 248, 0.32);
+    --ctc-info-text: #7dd3fc;
+
+    --ctc-sidebar-bg: #111827;
+    --ctc-sidebar-border: #1f2937;
+    --ctc-sidebar-header-bg: rgba(0, 0, 0, 0.24);
+    --ctc-sidebar-brand: #f8fafc;
+    --ctc-sidebar-text: #cbd5e1;
+    --ctc-sidebar-text-muted: #94a3b8;
+    --ctc-sidebar-hover-bg: rgba(255, 255, 255, 0.07);
+    --ctc-sidebar-hover-text: #ffffff;
+    --ctc-sidebar-active-bg: #2563eb;
+    --ctc-sidebar-active-text: #ffffff;
+    --ctc-sidebar-active-border: transparent;
+    --ctc-sidebar-dot: #22c55e;
+
+    --ctc-canvas-bg: #0b1120;
+    --ctc-canvas-dot: #1e293b;
+    --ctc-code-bg: #090e1a;
+    --ctc-code-text: #e2e8f0;
+    --ctc-input-bg: #0f172a;
+    --ctc-input-text: #f8fafc;
+    --ctc-input-border: #334155;
+    --ctc-switch-off: #475569;
+    --ctc-tab-inactive: #111827;
+    --ctc-tab-inactive-hover: #1f2937;
+    --ctc-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+    --ctc-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+:root:has(.ctc-app-shell[data-theme="dark-studio"]) {
+    color-scheme: dark;
+    background-color: #0b1120;
+}
+
+html, body {
+    font-family: var(--ctc-font-sans);
+    background-color: var(--ctc-bg);
+    color: var(--ctc-text);
+    margin: 0;
+    padding: 0;
+}
+
+.ctc-app-shell {
+    min-height: 100vh;
+    background-color: var(--ctc-bg);
+    color: var(--ctc-text);
+    transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ctc-app-shell a,
+.ctc-app-shell .btn-link {
+    color: var(--ctc-primary);
+}
+
+.ctc-app-shell a:hover,
+.ctc-app-shell .btn-link:hover {
+    color: var(--ctc-primary-hover);
+}
+
+/* Bootstrap theme-aware overrides */
+.ctc-app-shell .btn-primary {
+    color: #ffffff;
+    background-color: var(--ctc-primary);
+    border-color: var(--ctc-primary);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.ctc-app-shell .btn-primary:hover:not(:disabled),
+.ctc-app-shell .btn-primary:active:not(:disabled) {
+    color: #ffffff;
+    background-color: var(--ctc-primary-hover);
+    border-color: var(--ctc-primary-hover);
+}
+
+.ctc-app-shell .btn-outline-primary {
+    color: var(--ctc-primary-text-on-tint);
+    border-color: var(--ctc-primary-tint-border);
+    background-color: var(--ctc-surface);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.ctc-app-shell .btn-outline-primary:hover:not(:disabled) {
+    color: var(--ctc-primary-text-on-tint);
+    background-color: var(--ctc-primary-tint);
+    border-color: var(--ctc-primary);
+}
+
+.ctc-app-shell .btn-outline-secondary {
+    color: var(--ctc-text-secondary);
+    border-color: var(--ctc-border-strong);
+    background-color: var(--ctc-surface);
+    border-radius: 9px;
+    font-weight: 500;
+}
+
+.ctc-app-shell .btn-outline-secondary:hover:not(:disabled) {
+    color: var(--ctc-text);
+    background-color: var(--ctc-surface-hover);
+    border-color: var(--ctc-text-muted);
+}
+
+.ctc-app-shell .btn-outline-danger {
+    color: var(--ctc-danger-text);
+    border-color: var(--ctc-danger-border);
+    background-color: var(--ctc-danger-tint);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.ctc-app-shell .btn-outline-danger:hover:not(:disabled) {
+    color: var(--ctc-danger-text);
+    background-color: var(--ctc-danger-tint-hover);
+    border-color: var(--ctc-danger);
+}
+
+.ctc-app-shell .btn-danger {
+    background-color: var(--ctc-danger);
+    border-color: var(--ctc-danger);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.ctc-app-shell .btn-success {
+    background-color: var(--ctc-success);
+    border-color: var(--ctc-success);
+    border-radius: 9px;
+    font-weight: 600;
+}
+
+.ctc-app-shell .form-control,
+.ctc-app-shell .form-select {
+    background-color: var(--ctc-input-bg);
+    color: var(--ctc-input-text);
+    border-color: var(--ctc-input-border);
+    border-radius: 9px;
+}
+
+.ctc-app-shell .form-control::placeholder {
+    color: var(--ctc-text-muted);
+}
+
+.ctc-app-shell .input-group-text {
+    background-color: var(--ctc-surface-3);
+    color: var(--ctc-text-secondary);
+    border-color: var(--ctc-input-border);
+}
+
+.ctc-app-shell .text-muted {
+    color: var(--ctc-text-muted) !important;
+}
+
+.ctc-app-shell .bg-light {
+    background-color: var(--ctc-surface-2) !important;
+    color: var(--ctc-text);
+}
+
+.ctc-app-shell .border {
+    border-color: var(--ctc-border) !important;
+}
+
+.ctc-app-shell .card {
+    background-color: var(--ctc-surface);
+    border-color: var(--ctc-border);
+    color: var(--ctc-text);
+}
+
+.ctc-app-shell .alert-success {
+    background-color: var(--ctc-success-tint);
+    border-color: var(--ctc-success-border);
+    color: var(--ctc-success-text);
+    border-radius: 10px;
+}
+
+.ctc-app-shell .alert-warning {
+    background-color: var(--ctc-warn-tint);
+    border-color: var(--ctc-warn-border);
+    color: var(--ctc-warn-text);
+    border-radius: 10px;
+}
+
+.ctc-app-shell .alert-danger {
+    background-color: var(--ctc-danger-tint);
+    border-color: var(--ctc-danger-border);
+    color: var(--ctc-danger-text);
+    border-radius: 10px;
+}
+
+.ctc-app-shell .alert-info {
+    background-color: var(--ctc-info-tint);
+    border-color: var(--ctc-info-border);
+    color: var(--ctc-info-text);
+    border-radius: 10px;
+}
+
+.ctc-app-shell .table {
+    color: var(--ctc-text);
+    border-color: var(--ctc-border);
+}
+
+.ctc-app-shell .table > :not(caption) > * > * {
+    background-color: transparent;
+    color: var(--ctc-text);
+    border-color: var(--ctc-border);
+}
+
+.ctc-app-shell .table thead th {
+    background-color: var(--ctc-surface-3);
+    color: var(--ctc-text-secondary);
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.2rem var(--ctc-primary-ring);
+    border-color: var(--ctc-primary);
+}
+
+.content {
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+}
+
+h1:focus {
+    outline: none;
+}
+
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid #e50000;
+}
+
+.validation-message {
+    color: #e50000;
+}
+
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.blazor-error-boundary {
+    background: #b32121;
+    padding: 1rem 1.25rem;
+    color: white;
+    border-radius: 10px;
+}
+
+.blazor-error-boundary::after {
+    content: "An error has occurred.";
+}
+
+.status-bar-safe-area {
+    display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+    .status-bar-safe-area {
+        display: flex;
+        position: sticky;
+        top: 0;
+        height: env(safe-area-inset-top);
+        background-color: var(--ctc-surface-2);
+        width: 100%;
+        z-index: 1;
+    }
+
+    .flex-column, .navbar-brand {
+        padding-left: env(safe-area-inset-left);
+    }
+}
+
+/* 履歴サムネイル・コピーハイライト（共通補助） */
+.history-copied {
+    outline: 2px solid var(--ctc-success);
+    outline-offset: 1px;
+}

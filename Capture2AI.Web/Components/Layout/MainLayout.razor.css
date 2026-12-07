@@ -1,0 +1,159 @@
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    /* Bug(#2): 広いエディタ内容で main が縮まず .page がページ全体で横にあふれる
+       （横スクロールバーが .page に出る）のを防ぐ。min-width:0 で flex item を実幅まで縮め、
+       横オーバーフローはエディタ内(.editor-canvas-wrap)のスクロールで処理させる。 */
+    min-width: 0;
+}
+
+.sidebar {
+    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+}
+
+/* 未認証時のログイン専用表示（サイドバー無し）。 */
+.login-only {
+    min-height: 100vh;
+    padding-top: 1.5rem;
+}
+
+/* 左ナビの折りたたみ（#2/#5）。静的レイアウトでも JS 不要で動く CSS チェックボックス方式。
+   トグルは NavMenu のヘッダー(.ctc-brand-toggle)が label で操作する（専用ハンドルは廃止）。 */
+.ctc-sidebar-cb {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.top-row {
+    background-color: #f7f7f7;
+    border-bottom: 1px solid #d6d5d5;
+    justify-content: flex-end;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+}
+
+    .top-row ::deep a, .top-row ::deep .btn-link {
+        white-space: nowrap;
+        margin-left: 1.5rem;
+        text-decoration: none;
+    }
+
+    .top-row ::deep a:hover, .top-row ::deep .btn-link:hover {
+        text-decoration: underline;
+    }
+
+    .top-row ::deep a:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+@media (max-width: 640.98px) {
+    .top-row {
+        justify-content: space-between;
+    }
+
+    .top-row ::deep a, .top-row ::deep .btn-link {
+        margin-left: 0;
+    }
+}
+
+@media (min-width: 641px) {
+    .page {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 250px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        transition: width 0.2s ease;
+    }
+
+    /* 折りたたみ時（#5/#3）: 幅0ではなくアイコンのみのミニレール(3.5rem)。ラベルは隠してアイコンを中央寄せ。 */
+    .ctc-sidebar-cb:checked ~ .page .sidebar {
+        width: 3.5rem;
+        min-width: 3.5rem;
+        overflow: hidden;
+    }
+
+        .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .nav-label {
+            display: none;
+        }
+
+        /* 折りたたみ時はブランド名テキストのみ隠し、トグル用アイコン(☰)はミニレールに残す。 */
+        .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .ctc-brand-text {
+            display: none;
+        }
+
+        .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .ctc-brand-toggle {
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* 折りたたみ時は言語切替セレクトを隠してアイコンのみ残す（ミニレール幅に収める）。 */
+        .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .ctc-lang-select {
+            display: none;
+        }
+
+        .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .nav-item {
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .nav-link {
+            justify-content: center;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        /* 折りたたみ時はアイコンとラベルの間隔を消し、アイコンを中央に。 */
+        .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .nav-ico {
+            margin: 0 auto;
+        }
+
+    .top-row {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .top-row.auth ::deep a:first-child {
+        flex: 1;
+        text-align: right;
+        width: 0;
+    }
+
+    .top-row, article {
+        padding-left: 2rem !important;
+        padding-right: 1.5rem !important;
+    }
+}
+
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    box-sizing: border-box;
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }

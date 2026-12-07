@@ -1,0 +1,171 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+    <PropertyGroup>
+        <!-- デスクトップ専用アプリ: Windows（主ターゲット）と Mac Catalyst（将来対応） -->
+        <TargetFrameworks Condition="$([MSBuild]::IsOSPlatform('windows'))">net10.0-windows10.0.19041.0</TargetFrameworks>
+        <TargetFrameworks Condition="!$([MSBuild]::IsOSPlatform('windows'))">net10.0-maccatalyst</TargetFrameworks>
+
+        <!-- Note for MacCatalyst:
+            The default runtime is maccatalyst-x64, except in Release config, in which case the default is maccatalyst-x64;maccatalyst-arm64.
+            When specifying both architectures, use the plural <RuntimeIdentifiers> instead of the singular <RuntimeIdentifier>.
+            The Mac App Store will NOT accept apps with ONLY maccatalyst-arm64 indicated;
+            either BOTH runtimes must be indicated or ONLY macatalyst-x64. -->
+        <!-- For example: <RuntimeIdentifiers>maccatalyst-x64;maccatalyst-arm64</RuntimeIdentifiers> -->
+
+        <OutputType>Exe</OutputType>
+        <RootNamespace>Capture2AI</RootNamespace>
+        <UseMaui>true</UseMaui>
+        <SingleProject>true</SingleProject>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <EnableDefaultCssItems>false</EnableDefaultCssItems>
+        <Nullable>enable</Nullable>
+
+        <!-- Enable XAML source generation for faster build times and improved performance.
+             This generates C# code from XAML at compile time instead of runtime inflation.
+             To disable, remove this line.
+             For individual files, you can override by setting Inflator metadata:
+               <MauiXaml Update="MyPage.xaml" Inflator="Default" /> (reverts to defaults: Runtime for Debug, XamlC for Release)
+               <MauiXaml Update="MyPage.xaml" Inflator="Runtime" /> (force runtime inflation) -->
+        <MauiXamlInflator>SourceGen</MauiXamlInflator>
+
+        <!-- Display name -->
+        <ApplicationTitle>Capture2AI</ApplicationTitle>
+
+        <!-- App Identifier -->
+        <ApplicationId>com.kimjyb.capture2ai</ApplicationId>
+
+        <!-- Versions -->
+        <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+        <ApplicationVersion>1</ApplicationVersion>
+
+        <!-- To develop, package, and publish an app to the Microsoft Store, see: https://aka.ms/MauiTemplateUnpackaged -->
+        <WindowsPackageType>None</WindowsPackageType>
+
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">15.0</SupportedOSPlatformVersion>
+        <SupportedOSPlatformVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</SupportedOSPlatformVersion>
+        <TargetPlatformMinVersion Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows'">10.0.17763.0</TargetPlatformMinVersion>
+        <PackageIcon>c2t.png</PackageIcon>
+    </PropertyGroup>
+
+    <!-- screencapture 実行のためサンドボックス無効のEntitlementsをDebug/Release共通で適用する -->
+    <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'maccatalyst'">
+        <CodesignEntitlements>Platforms/MacCatalyst/Entitlements.plist</CodesignEntitlements>
+        <!-- 手元のXcode(26.5)がMacCatalyst SDKの要求(26.3)より新しく、厳密一致チェックで失敗するため無効化。
+             SDKに対応したXcodeへ更新するか workload を更新した場合はこの行を削除してよい。 -->
+        <ValidateXcodeVersion>false</ValidateXcodeVersion>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- App Icon (C2C ブランドアイコン。1024px PNG をソースに全プラットフォーム生成) -->
+        <MauiIcon Include="Resources\AppIcon\c2c.png" />
+
+        <!-- Splash Screen -->
+        <MauiSplashScreen Include="Resources\Splash\splash.svg" Color="#512BD4" BaseSize="128,128" />
+
+        <!-- Images -->
+        <MauiImage Include="Resources\Images\*" />
+        <MauiImage Update="Resources\Images\dotnet_bot.svg" BaseSize="168,208" />
+
+        <!-- Custom Fonts -->
+        <MauiFont Include="Resources\Fonts\*" />
+
+        <!-- Raw Assets (also remove the "Resources\Raw" prefix) -->
+        <MauiAsset Include="Resources\Raw\**" LogicalName="%(RecursiveDir)%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
+        <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Maui" Version="$(MauiVersion)" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
+        <!-- 構造化ロギング: 本番(Release)でも未処理例外・各サービスの警告/エラーをローカルのログファイルへ残す。
+             Serilog.AspNetCore は ASP.NET 依存を引くため使わず、ILoggingBuilder 連携の Extensions.Logging のみ採用。 -->
+        <PackageReference Include="Serilog.Extensions.Logging" Version="10.0.0" />
+        <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+        <!-- i18n: IStringLocalizer / AddLocalization（共有 RCL の AppStrings.resx を参照）。Web は ASP.NET 共有フレームワークに含むため不要。 -->
+        <PackageReference Include="Microsoft.Extensions.Localization" Version="10.0.0" />
+    </ItemGroup>
+
+    <!-- 画像エディタ（項目1 / 決定2-A）のUI非依存コアロジック。
+         純粋 net10.0 ライブラリを ProjectReference で参照する（設計仕様 §1.1）。 -->
+    <ItemGroup>
+        <ProjectReference Include="..\Capture2AI.Editor.Core\Capture2AI.Editor.Core.csproj" />
+        <ProjectReference Include="..\Capture2AI.Shared\Capture2AI.Shared.csproj" />
+    </ItemGroup>
+
+    <!-- Windows ポータブル exe の publish 用。-p:RuntimeIdentifierOverride=win-x64 を RuntimeIdentifier へ反映する。
+         （Windows App SDK Issue #3337 の回避策。Mac ビルドや通常の F5 実行には影響しない） -->
+    <PropertyGroup Condition="$([MSBuild]::GetTargetPlatformIdentifier('$(TargetFramework)')) == 'windows' and '$(RuntimeIdentifierOverride)' != ''">
+        <RuntimeIdentifier>$(RuntimeIdentifierOverride)</RuntimeIdentifier>
+    </PropertyGroup>
+
+    <!-- 単一ファイル publish 時のみ作動（通常ビルド・F5・Mac には無影響）。
+         Blazor の scoped CSS バンドル（$(TargetName).styles.css）は .razor.css から
+         生成される静的アセットで、single-file の同梱対象（ResolvedFileToPublish）に
+         入らないため、自己展開後の wwwroot から欠落する。結果コンポーネント別スタイルが
+         効かず画面が無スタイル表示になる。ここで obj の生成済みバンドルを明示的に
+         同梱対象へ追加し、exe に内包されるようにする。
+         参考: _ComputeFilesToBundle は @(ResolvedFileToPublish) 全件をバンドルする
+         （Microsoft.NET.Publish.targets）。 -->
+    <Target Name="_IncludeScopedCssInSingleFile"
+            BeforeTargets="_ComputeFilesToBundle"
+            Condition="'$(PublishSingleFile)' == 'true'">
+        <PropertyGroup>
+            <_ScopedCssBundleFile>$(IntermediateOutputPath)scopedcss\bundle\$(TargetName).styles.css</_ScopedCssBundleFile>
+            <_ScopedCssRelativePath>wwwroot\$(TargetName).styles.css</_ScopedCssRelativePath>
+        </PropertyGroup>
+        <ItemGroup Condition="Exists('$(_ScopedCssBundleFile)')">
+            <!-- 既存の同名エントリ（ExcludeFromSingleFile 付き等）があれば重複回避のため除去 -->
+            <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)"
+                                   Condition="'%(ResolvedFileToPublish.RelativePath)' == '$(_ScopedCssRelativePath)'" />
+            <ResolvedFileToPublish Include="$(_ScopedCssBundleFile)">
+                <RelativePath>$(_ScopedCssRelativePath)</RelativePath>
+                <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+                <ExcludeFromSingleFile>false</ExcludeFromSingleFile>
+            </ResolvedFileToPublish>
+        </ItemGroup>
+        <Message Importance="high" Condition="Exists('$(_ScopedCssBundleFile)')"
+                 Text="[single-file] Bundling scoped CSS: $(_ScopedCssRelativePath)" />
+        <Warning Condition="!Exists('$(_ScopedCssBundleFile)')"
+                 Text="[single-file] Scoped CSS bundle not found at $(_ScopedCssBundleFile); component styles may be missing." />
+    </Target>
+
+    <!-- BuildInfo.g.cs は RID 非依存の obj 直下に生成する。 -->
+    <ItemGroup>
+        <Compile Include="$(BaseIntermediateOutputPath)BuildInfo.g.cs" />
+    </ItemGroup>
+
+    <PropertyGroup>
+        <CoreCompileDependsOn>_GenerateBuildInfo;$(CoreCompileDependsOn)</CoreCompileDependsOn>
+    </PropertyGroup>
+
+    <!-- ビルド日（ローカルビルドマシンの日付 yyyy-MM-dd）を BuildInfo.g.cs として生成し、
+         ウィンドウタイトル・ヘッダー・ヘルプにバージョンとして表示する。
+         RID 非依存の固定パス（obj 直下 = BaseIntermediateOutputPath）へ出力して
+         Compile に静的に含める。WriteOnlyWhenDifferent=true で日付が変わらない限り再書き込みせず、
+         不要な再コンパイルを避ける（配布ビルドは obj をクリーンするので必ずその日の日付になる）。 -->
+    <Target Name="_GenerateBuildInfo">
+        <PropertyGroup>
+            <_BuildDate>$([System.DateTime]::Now.ToString('yyyy-MM-dd'))</_BuildDate>
+            <_BuildInfoOut>$(BaseIntermediateOutputPath)BuildInfo.g.cs</_BuildInfoOut>
+        </PropertyGroup>
+        <ItemGroup>
+            <_BuildInfoLines Include="// &lt;auto-generated /&gt;" />
+            <_BuildInfoLines Include="// Generated at build time from the local machine date. Do not edit." />
+            <_BuildInfoLines Include="#nullable enable" />
+            <_BuildInfoLines Include="namespace Capture2AI%3B" />
+            <_BuildInfoLines Include="internal static class BuildInfo" />
+            <_BuildInfoLines Include="{" />
+            <_BuildInfoLines Include="    // ビルド日（yyyy-MM-dd）" />
+            <_BuildInfoLines Include="    public const string BuildDate = &quot;$(_BuildDate)&quot;%3B" />
+            <_BuildInfoLines Include="    // タイトル等に表示するビルドラベル" />
+            <_BuildInfoLines Include="    public const string BuildLabel = &quot;Build $(_BuildDate)&quot;%3B" />
+            <_BuildInfoLines Include="}" />
+        </ItemGroup>
+        <WriteLinesToFile File="$(_BuildInfoOut)" Lines="@(_BuildInfoLines)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+        <ItemGroup>
+            <FileWrites Include="$(_BuildInfoOut)" />
+        </ItemGroup>
+        <Message Importance="high" Text="[build-info] BuildDate=$(_BuildDate) -> $(_BuildInfoOut)" />
+    </Target>
+
+</Project>

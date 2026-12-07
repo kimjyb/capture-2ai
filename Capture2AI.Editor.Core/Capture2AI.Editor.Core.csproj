@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    画像エディタ（項目1 / 決定2-A）のUI非依存なコアロジック。
+    MAUI に依存しない純粋 net10.0 クラスライブラリとして切り出すことで、
+    Linux 上でも dotnet test による単体検証を可能にする（設計仕様 §1.1 / §12.1）。
+    MAUI プロジェクト（Capture2AI.csproj）から ProjectReference で参照する。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Capture2AI.Editor.Core</RootNamespace>
+    <AssemblyName>Capture2AI.Editor.Core</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>

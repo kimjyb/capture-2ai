@@ -1,0 +1,35 @@
+# ローカル開発用 compose（backend は Web に統合済み＝単一サービス）。
+#
+#   docker compose up --build        # ビルド + 起動
+#   → http://localhost:5083 を開き「Google でサインイン」を押すとそのままログインできる。
+#
+# 仕組み: Web が起動時に一時 RSA 鍵で dev 用 ID トークンと JWKS を 1 組生成し（CTC_DEV_AUTOLOGIN=true）、
+# 自身の /auth/google をループバックで検証する。実 OpenAI キー・実 Google サインインは不要
+# （OCR/翻訳は OPENAI_MOCK でモック応答）。DB は SQLite（コンテナ内 ephemeral）。
+#
+# 実 Google / 実 OpenAI で動かす場合は CTC_DEV_AUTOLOGIN を外し、Auth__Google__* と OPENAI_API_KEY、
+# PostgreSQL の DATABASE_URL を与える（本番構成は skills/capture-2ai/SKILL.md §10 参照）。
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Capture2AI.Web/Dockerfile
+    image: ctc-web:dev
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: "8080"
+      CTC_DEV_AUTOLOGIN: "true"                 # dev ワンクリック・サインイン（実 Google 不要）
+      OPENAI_MOCK: "true"                       # OCR/翻訳をモック（実キー不要）
+      JWT_SECRET: dev-jwt-secret-0123456789-abcdefghij   # HS256 は 32 バイト以上が必要
+      Backend__BaseUrl: ""                      # 空 = 自プロセスをループバック（実リッスンアドレスを補完）
+      # ALLOWED_DOMAINS 未設定 = 署名済み全ユーザーが entitled（dev 簡便）
+      # DATABASE_URL 未設定 = SQLite（sqlite:///./ctc_local.db, コンテナ内 ephemeral）
+    ports:
+      - "5083:8080"
+    volumes:
+      # ログ永続化: 既定のログ出力先 /app/logs を名前付きボリュームに載せ、コンテナ再作成後も残す。
+      # admin 画面のログDLが過去ログも参照できる。別パスにしたい場合は Logging__File__Directory で上書き。
+      - ctc_web_logs:/app/logs
+
+volumes:
+  ctc_web_logs:

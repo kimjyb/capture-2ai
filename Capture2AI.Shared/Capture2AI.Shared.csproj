@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <!--
+    画像エディタUI／サービス抽象の共有ライブラリ（ADR-0002 / 段階2）。
+    MAUI(デスクトップ)版と Web(Blazor Server)版の両方から参照する Razor Class Library。
+    プラットフォーム差は本ライブラリ内の抽象インターフェース（Abstractions/）を介して
+    各ホスト（MAUI / Web）が実装を注入する。MAUI 固有 API には依存しない。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Capture2AI.Shared</RootNamespace>
+    <AssemblyName>Capture2AI.Shared</AssemblyName>
+    <!-- 中立リソース(AppStrings.resx)は日本語。これにより ja は中立を使い（サテライト不要）、
+         未翻訳キーも日本語へフォールバックする。 -->
+    <NeutralLanguage>ja</NeutralLanguage>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <SupportedPlatform Include="browser" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" Version="10.0.9" />
+    <!-- 共有サービスへ ILogger<T> を注入できるよう抽象のみ参照（Serilog 等の実装は各ホストが供給）。
+         バージョンは Components.Web の推移的依存(10.0.9)に合わせる（ダウングレード NU1605 回避）。 -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.9" />
+    <!-- 随時分析（Live Analysis）のローカル DB（SQLite）。Backend と同一バージョンで統一し
+         SQLitePCLRaw 3.0.3 で GHSA-2m69-gcr7-jv3q / NU1903 を回避する。 -->
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="10.0.0" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+  </ItemGroup>
+
+  <!-- UI 非依存のエディタコアロジック（既存・Linux で test 可能な純粋 net10.0 ライブラリ）。 -->
+  <ItemGroup>
+    <ProjectReference Include="..\Capture2AI.Editor.Core\Capture2AI.Editor.Core.csproj" />
+  </ItemGroup>
+
+</Project>

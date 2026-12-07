@@ -1,0 +1,71 @@
+@page "/login"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@inject IAuthStateService Auth
+@inject IStringLocalizer<AppStrings> L
+@inject NavigationManager Nav
+
+<PageTitle>@L["Nav_SignIn"]</PageTitle>
+<h1>@L["Nav_SignIn"]</h1>
+
+@if (Auth.IsSignedIn)
+{
+    <p>@L["Login_SignedInPrefix"] <strong>@Auth.CurrentUser?.Email</strong>@(Auth.IsAdmin ? L["Login_AdminSuffix"] : "")</p>
+    <form method="post" action="/signout" class="d-inline">
+        <AntiforgeryToken />
+        <button type="submit" class="btn btn-outline-secondary">@L["Login_SignOut"]</button>
+    </form>
+}
+else
+{
+    <p>@L["Login_Prompt"]</p>
+    <a class="btn btn-primary" href="/signin-google" data-enhance-nav="false">@L["Login_GoogleSignIn"]</a>
+    @if (message is not null)
+    {
+        <div class="alert alert-warning mt-3">@message</div>
+    }
+}
+
+@* 言語切替は未サインイン時のみ表示する。サインイン後（アカウント表示）は設定画面に同機能があるため出さない。
+   未サインインでは認証必須の設定画面へ到達できないため、ここを唯一の言語切替として残す。 *@
+@if (!Auth.IsSignedIn)
+{
+    <div class="d-flex align-items-center gap-2 mt-4" style="max-width:320px;">
+        <span title="@L["Nav_LanguageLabel"]">🌐</span>
+        <select class="form-select form-select-sm" @onchange="OnLanguageChanged" aria-label="@L["Nav_LanguageLabel"]">
+            @foreach (var lang in AppLanguages.Supported)
+            {
+                <option value="@lang.Code" selected="@(lang.Code == currentCulture)">@lang.Label</option>
+            }
+        </select>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery] public string? Error { get; set; }
+
+    private string? message;
+    private string currentCulture = AppLanguages.DefaultCulture;
+
+    protected override async Task OnInitializedAsync()
+    {
+        currentCulture = AppLanguages.Normalize(System.Globalization.CultureInfo.CurrentUICulture.Name);
+        await Auth.InitializeAsync();
+        message = Error switch
+        {
+            "cancelled" => L["Login_Err_Cancelled"].Value,
+            "state" => L["Login_Err_State"].Value,
+            "exchange" => L["Login_Err_Exchange"].Value,
+            "not_configured" => L["Login_Err_NotConfigured"].Value,
+            _ => null,
+        };
+    }
+
+    private void OnLanguageChanged(ChangeEventArgs e)
+    {
+        var code = AppLanguages.Normalize(e.Value?.ToString());
+        var current = new Uri(Nav.Uri).PathAndQuery;
+        Nav.NavigateTo(
+            $"/Culture/Set?culture={Uri.EscapeDataString(code)}&redirectUri={Uri.EscapeDataString(current)}",
+            forceLoad: true);
+    }
+}

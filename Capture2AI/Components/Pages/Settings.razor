@@ -1,0 +1,1408 @@
+@page "/settings"
+@implements IDisposable
+@inject SettingsService AppSettings
+@inject IGlobalHotkeyService Hotkey
+@inject IOcrBackend Backend
+@inject CodexOcrBackend Codex
+@inject AntigravityOcrBackend Antigravity
+@inject ClaudeCodeOcrBackend ClaudeCode
+@inject LocalLlmOcrBackend LocalLlm
+@inject OpenAiApiOcrBackend OpenAiApi
+@inject AnthropicApiOcrBackend AnthropicApi
+@inject GeminiApiOcrBackend GeminiApi
+@inject IClipboardMonitor ClipboardMonitorService
+@inject IStartupLauncher Startup
+@inject IFolderPicker FolderPicker
+@inject IStringLocalizer<AppStrings> L
+
+<div class="settings-shell">
+
+    @* ヘッダー: タイトル・現在構成のクイックサマリー・常時視認できる保存トースト *@
+    <header class="settings-header">
+        <div class="settings-header-main">
+            <h1 class="settings-title">@L["Settings_Title"]</h1>
+            <p class="settings-subtitle">@L["Settings_Subtitle"]</p>
+            <div class="settings-summary-pills">
+                <span class="summary-pill summary-pill-accent">🤖 @aiProvider.DisplayName()</span>
+                <span class="summary-pill">
+                    @(string.IsNullOrWhiteSpace(model) ? DefaultModelOptionLabel : model)
+                </span>
+                @if (!string.IsNullOrWhiteSpace(reasoningEffort))
+                {
+                    <span class="summary-pill">🧠 @reasoningEffort</span>
+                }
+                <span class="summary-pill @(autoOcr ? "summary-pill-on" : "")">
+                    OCR: @(autoOcr ? L["Settings_Status_On"] : L["Settings_Status_Off"])
+                </span>
+                @if (!string.IsNullOrWhiteSpace(captureHotkey))
+                {
+                    <span class="summary-pill">⌨️ @captureHotkey</span>
+                }
+            </div>
+        </div>
+        <div class="settings-save-status">
+            @if (saved)
+            {
+                <span class="save-badge save-badge-saved" role="status">@L["Settings_Saved"]</span>
+            }
+            else
+            {
+                <span class="save-badge">@L["Settings_AutoSaveHint"]</span>
+            }
+        </div>
+    </header>
+
+    <div class="settings-workspace">
+
+        @* カテゴリナビ（広い画面は左レール、狭い画面は上部ピルタブ） *@
+        <nav class="settings-nav" aria-label="@L["Settings_Title"]">
+            <button type="button" class="nav-tab-btn @(activeTab == SettingsTab.Ai ? "active" : "")"
+                    @onclick="() => activeTab = SettingsTab.Ai">
+                <span class="nav-tab-icon">🤖</span>
+                <span class="nav-tab-text">
+                    <span class="nav-tab-title">@L["Settings_Tab_Ai"]</span>
+                    <span class="nav-tab-desc">@L["Settings_Tab_Ai_Desc"]</span>
+                </span>
+            </button>
+
+            <button type="button" class="nav-tab-btn @(activeTab == SettingsTab.Ocr ? "active" : "")"
+                    @onclick="() => activeTab = SettingsTab.Ocr">
+                <span class="nav-tab-icon">🔤</span>
+                <span class="nav-tab-text">
+                    <span class="nav-tab-title">@L["Settings_Tab_Ocr"]</span>
+                    <span class="nav-tab-desc">@L["Settings_Tab_Ocr_Desc"]</span>
+                </span>
+            </button>
+
+            <button type="button" class="nav-tab-btn @(activeTab == SettingsTab.Capture ? "active" : "")"
+                    @onclick="() => activeTab = SettingsTab.Capture">
+                <span class="nav-tab-icon">📷</span>
+                <span class="nav-tab-text">
+                    <span class="nav-tab-title">@L["Settings_Tab_Capture"]</span>
+                    <span class="nav-tab-desc">@L["Settings_Tab_Capture_Desc"]</span>
+                </span>
+            </button>
+
+            <button type="button" class="nav-tab-btn @(activeTab == SettingsTab.General ? "active" : "")"
+                    @onclick="() => activeTab = SettingsTab.General">
+                <span class="nav-tab-icon">⚙️</span>
+                <span class="nav-tab-text">
+                    <span class="nav-tab-title">@L["Settings_Tab_General"]</span>
+                    <span class="nav-tab-desc">@L["Settings_Tab_General_Desc"]</span>
+                </span>
+            </button>
+        </nav>
+
+        @* 右パネル: 選択中カテゴリの設定カード群 *@
+        <section class="settings-panel">
+
+            @if (activeTab == SettingsTab.Ai)
+            {
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["AiProvider_Label"]</h2>
+                        <p class="settings-card-desc">@L["AiProvider_ConnectionHelp"]</p>
+                    </div>
+
+                    <div class="provider-grid" role="radiogroup" aria-label="@L["AiProvider_Label"]">
+                        @foreach (var p in AiProviders.All)
+                        {
+                            var isSelected = aiProvider == p;
+                            <button type="button"
+                                    class="provider-card @(isSelected ? "selected" : "")"
+                                    role="radio"
+                                    aria-checked="@isSelected.ToString().ToLowerInvariant()"
+                                    disabled="@(modelsLoading || connectionBusy)"
+                                    @onclick="() => SelectProviderAsync(p)">
+                                <div class="provider-card-top">
+                                    <span class="provider-icon">@ProviderIcon(p)</span>
+                                    <span class="provider-check">@(isSelected ? "✓" : "")</span>
+                                </div>
+                                <div class="provider-name">@p.DisplayName()</div>
+                                <div class="provider-desc">@ProviderDescription(p)</div>
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_ConnectionSection"]</h2>
+                        <p class="settings-card-desc">@ProviderConnectionGuide(aiProvider)</p>
+                    </div>
+
+                    @if (aiProvider == AiProvider.LocalLlm)
+                    {
+                        <div class="field-group">
+                            <label class="field-label" for="local-llm-url">@L["LocalLlm_BaseUrlLabel"]</label>
+                            <input id="local-llm-url" class="form-control" @bind="localLlmBaseUrl" @bind:after="SaveLocalLlmConfigAsync"
+                                   placeholder="http://localhost:11434/v1" disabled="@connectionBusy" />
+                            <div class="preset-chips">
+                                <button type="button" class="chip-btn @(localLlmBaseUrl == "http://localhost:11434/v1" ? "active" : "")"
+                                        disabled="@connectionBusy"
+                                        @onclick='() => ApplyLocalPresetAsync("http://localhost:11434/v1")'>Ollama (:11434)</button>
+                                <button type="button" class="chip-btn @(localLlmBaseUrl == "http://localhost:1234/v1" ? "active" : "")"
+                                        disabled="@connectionBusy"
+                                        @onclick='() => ApplyLocalPresetAsync("http://localhost:1234/v1")'>LM Studio (:1234)</button>
+                                <button type="button" class="chip-btn @(localLlmBaseUrl == "http://localhost:8080/v1" ? "active" : "")"
+                                        disabled="@connectionBusy"
+                                        @onclick='() => ApplyLocalPresetAsync("http://localhost:8080/v1")'>llama.cpp (:8080)</button>
+                            </div>
+                            <div class="field-hint">@L["LocalLlm_BaseUrlHint"]</div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="local-llm-key">@L["LocalLlm_ApiKeyLabel"]</label>
+                            <div class="input-group">
+                                <input id="local-llm-key" type="@(showLocalApiKey ? "text" : "password")" class="form-control"
+                                       @bind="localLlmApiKey" @bind:after="SaveLocalLlmConfigAsync"
+                                       placeholder="@L["LocalLlm_ApiKeyPlaceholder"]" disabled="@connectionBusy" />
+                                <button type="button" class="btn btn-outline-secondary" @onclick="() => showLocalApiKey = !showLocalApiKey">
+                                    @(showLocalApiKey ? L["Settings_HideApiKey"] : L["Settings_ShowApiKey"])
+                                </button>
+                            </div>
+                        </div>
+                    }
+                    else if (aiProvider.IsApiKeyProvider())
+                    {
+                        <div class="field-group">
+                            <label class="field-label" for="cloud-api-key">@L["ApiKey_KeyLabel"]</label>
+                            <div class="input-group">
+                                <input id="cloud-api-key" type="@(showCloudApiKey ? "text" : "password")" class="form-control"
+                                       @bind="ActiveCloudApiKey" @bind:after="SaveCloudApiConfigAsync"
+                                       placeholder="@ActiveCloudApiKeyPlaceholder" disabled="@connectionBusy" />
+                                <button type="button" class="btn btn-outline-secondary" @onclick="() => showCloudApiKey = !showCloudApiKey">
+                                    @(showCloudApiKey ? L["Settings_HideApiKey"] : L["Settings_ShowApiKey"])
+                                </button>
+                            </div>
+                            <div class="field-hint">@L["ApiKey_SecureStoreHint"]</div>
+                        </div>
+
+                        <div class="field-group">
+                            <label class="field-label" for="cloud-api-url">@L["LocalLlm_BaseUrlLabel"]</label>
+                            <input id="cloud-api-url" class="form-control" @bind="ActiveCloudApiBaseUrl" @bind:after="SaveCloudApiConfigAsync"
+                                   placeholder="@ActiveCloudApiDefaultUrl" disabled="@connectionBusy" />
+                            @if (aiProvider == AiProvider.OpenAiApi)
+                            {
+                                <div class="preset-chips">
+                                    <button type="button" class="chip-btn @(openAiApiBaseUrl == "https://api.openai.com/v1" ? "active" : "")"
+                                            disabled="@connectionBusy"
+                                            @onclick='() => ApplyCloudBaseUrlPresetAsync("https://api.openai.com/v1")'>OpenAI</button>
+                                    <button type="button" class="chip-btn @(openAiApiBaseUrl == "https://openrouter.ai/api/v1" ? "active" : "")"
+                                            disabled="@connectionBusy"
+                                            @onclick='() => ApplyCloudBaseUrlPresetAsync("https://openrouter.ai/api/v1")'>OpenRouter</button>
+                                    <button type="button" class="chip-btn @(openAiApiBaseUrl == "https://api.groq.com/openai/v1" ? "active" : "")"
+                                            disabled="@connectionBusy"
+                                            @onclick='() => ApplyCloudBaseUrlPresetAsync("https://api.groq.com/openai/v1")'>Groq</button>
+                                    <button type="button" class="chip-btn @(openAiApiBaseUrl == "https://api.x.ai/v1" ? "active" : "")"
+                                            disabled="@connectionBusy"
+                                            @onclick='() => ApplyCloudBaseUrlPresetAsync("https://api.x.ai/v1")'>xAI (Grok)</button>
+                                </div>
+                            }
+                            <div class="field-hint">@L["ApiKey_BaseUrlHint"]</div>
+                        </div>
+
+                        @if (AppSettings.UsingPlaintextFallback)
+                        {
+                            <div class="status-banner status-banner-warn" role="status">@L["ApiKey_PlaintextFallbackNotice"]</div>
+                        }
+                    }
+
+                    <div class="connection-actions">
+                        @if (aiProvider == AiProvider.Codex)
+                        {
+                            @if (connectionOk)
+                            {
+                                <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="SignOutCodexAsync" disabled="@connectionBusy">
+                                    @L["Account_SignOutButton"]
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" class="btn btn-primary btn-sm" @onclick="SignInCodexAsync" disabled="@connectionBusy">
+                                    @(signingIn ? L["Account_SigningIn"] : L["Codex_SignIn"])
+                                </button>
+                                @if (signingIn)
+                                {
+                                    <button type="button" class="btn btn-outline-secondary btn-sm" @onclick="CancelConnectionCheck">
+                                        @L["Capture_CancelButton"]
+                                    </button>
+                                }
+                            }
+                        }
+
+                        <button type="button"
+                                class="btn @(aiProvider == AiProvider.Codex ? "btn-outline-secondary" : "btn-primary") btn-sm"
+                                @onclick="TestConnectionAsync"
+                                disabled="@connectionBusy">
+                            @(connectionChecking ? L["Settings_CheckingConnection"] : L["Codex_CheckConnection"])
+                        </button>
+
+                        @if (ProviderInstallLink(aiProvider) is { } docLink)
+                        {
+                            <a class="connection-doc-link"
+                               href="@docLink.Url"
+                               @onclick="() => OpenUrlAsync(docLink.Url)"
+                               @onclick:preventDefault>
+                                @docLink.Label ↗
+                            </a>
+                        }
+                    </div>
+
+                    @if (connectionOkMessage is not null)
+                    {
+                        <div class="status-banner status-banner-ok" role="status">✓ @connectionOkMessage</div>
+                    }
+                    @if (connectionErrorMessage is not null)
+                    {
+                        <div class="status-banner status-banner-err" role="alert">@connectionErrorMessage</div>
+                    }
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_ModelSection"]</h2>
+                        <p class="settings-card-desc">@L["AiProvider_ModelHelp"]</p>
+                    </div>
+
+                    <div class="field-group">
+                        <label class="field-label" for="model">@L["Settings_ModelLabel"]</label>
+                        <div class="model-select-row">
+                            <select id="model" class="form-select" @bind="model" @bind:after="SaveModel" disabled="@modelsLoading">
+                                <option value="">@DefaultModelOptionLabel</option>
+                                @if (!string.IsNullOrEmpty(model) && !availableModels.Any(item => item.Id == model))
+                                {
+                                    <option value="@model">@model</option>
+                                }
+                                @foreach (var m in availableModels)
+                                {
+                                    <option value="@m.Id">@m.Label</option>
+                                }
+                            </select>
+                            <button class="btn btn-outline-secondary text-nowrap" type="button" @onclick="FetchModelsAsync" disabled="@modelsLoading">
+                                @(modelsLoading ? L["Settings_ModelFetching"] : L["Settings_ModelFetchButton"])
+                            </button>
+                        </div>
+                    </div>
+
+                    @if (aiProvider != AiProvider.Codex)
+                    {
+                        <div class="field-group">
+                            <label class="field-label" for="custom-model">@L["AiProvider_CustomModelLabel"]</label>
+                            <input id="custom-model" class="form-control" @bind="model" @bind:after="SaveModel"
+                                   placeholder="@L["AiProvider_CustomModelPlaceholder"]" disabled="@modelsLoading" />
+                        </div>
+                    }
+
+                    @if (modelsError is not null)
+                    {
+                        <div class="status-banner status-banner-err" role="alert">@modelsError</div>
+                    }
+
+                    <div class="effort-section">
+                        <span class="field-label">@L["Settings_ReasoningEffortLabel"]</span>
+
+                        @if (IsEffortExplicitlyUnsupported)
+                        {
+                            <div class="field-hint mt-0">@L["Settings_ReasoningEffortUnsupported"]</div>
+                        }
+                        else
+                        {
+                            var effortOptions = ActiveEffortOptions;
+                            var defaultLabel = string.IsNullOrWhiteSpace(SelectedModelInfo?.DefaultReasoningEffort)
+                                ? L["Settings_ReasoningEffortDefault"].Value
+                                : string.Format(L["Settings_ReasoningEffortDefaultWithValue"].Value, SelectedModelInfo!.DefaultReasoningEffort);
+
+                            <div class="effort-pills" role="radiogroup" aria-label="@L["Settings_ReasoningEffortLabel"]">
+                                <button type="button"
+                                        class="effort-pill @(string.IsNullOrEmpty(reasoningEffort) ? "active" : "")"
+                                        role="radio"
+                                        aria-checked="@string.IsNullOrEmpty(reasoningEffort).ToString().ToLowerInvariant()"
+                                        @onclick='() => SelectReasoningEffort("")'>
+                                    @defaultLabel
+                                </button>
+                                @foreach (var opt in effortOptions)
+                                {
+                                    var isSelectedEffort = string.Equals(reasoningEffort, opt.Value, StringComparison.OrdinalIgnoreCase);
+                                    <button type="button"
+                                            class="effort-pill @(isSelectedEffort ? "active" : "")"
+                                            role="radio"
+                                            aria-checked="@isSelectedEffort.ToString().ToLowerInvariant()"
+                                            title="@opt.Description"
+                                            @onclick="() => SelectReasoningEffort(opt.Value)">
+                                        @opt.Value
+                                    </button>
+                                }
+                            </div>
+
+                            @if (SelectedEffortOption?.Description is { Length: > 0 } effortDesc)
+                            {
+                                <div class="field-hint">@effortDesc</div>
+                            }
+                            else
+                            {
+                                <div class="field-hint">@L["Settings_ReasoningEffortHint"]</div>
+                            }
+
+                            @if (IsEffortMismatchedWithModel)
+                            {
+                                <div class="status-banner status-banner-warn" role="alert">
+                                    @string.Format(L["Settings_ReasoningEffortMismatch"].Value, reasoningEffort)
+                                </div>
+                            }
+
+                            @if (aiProvider == AiProvider.LocalLlm)
+                            {
+                                <div class="mt-2">
+                                    <input id="custom-effort" class="form-control form-control-sm"
+                                           @bind="reasoningEffort" @bind:after="SaveReasoningEffort"
+                                           placeholder="@L["Settings_ReasoningEffortCustomPlaceholder"]" />
+                                </div>
+                            }
+                        }
+                    </div>
+                </div>
+            }
+            else if (activeTab == SettingsTab.Ocr)
+            {
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_OcrSection"]</h2>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-copy">
+                            <label class="toggle-label" for="auto-ocr">@L["Settings_AutoOcrLabel"]</label>
+                            <div class="toggle-hint">@L["Settings_AutoOcrHint"]</div>
+                        </div>
+                        <input id="auto-ocr" type="checkbox" role="switch" class="stc-switch"
+                               @bind="autoOcr" @bind:after="SaveSettings" />
+                    </div>
+
+                    @if (autoOcr)
+                    {
+                        <div class="nested-panel">
+                            <div class="toggle-row toggle-row-compact">
+                                <div class="toggle-copy">
+                                    <label class="toggle-label" for="auto-translate">@L["Settings_AutoTranslateLabel"]</label>
+                                </div>
+                                <input id="auto-translate" type="checkbox" role="switch" class="stc-switch"
+                                       @bind="autoTranslate" @bind:after="SaveSettings" />
+                            </div>
+
+                            @if (autoTranslate)
+                            {
+                                <div class="field-group mt-3 mb-0">
+                                    <label class="field-label" for="target-language">@L["Settings_TargetLanguageLabel"]</label>
+                                    <select id="target-language" class="form-select" style="max-width: 320px;"
+                                            @bind="targetLanguage" @bind:after="SaveSettings">
+                                        @foreach (var lang in SettingsService.SupportedLanguages)
+                                        {
+                                            <option value="@lang.Code">@L[$"TargetLang_{lang.Code}"]</option>
+                                        }
+                                    </select>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_AdditionalPromptLabel"]</h2>
+                        <p class="settings-card-desc">@L["Settings_AdditionalPromptHint"]</p>
+                    </div>
+
+                    <div class="field-group mb-2">
+                        <textarea id="additional-prompt" class="form-control prompt-textarea" rows="4"
+                                  @bind="additionalPrompt" @bind:after="SaveSettings"
+                                  placeholder="@L["Settings_AdditionalPromptPlaceholder"]"></textarea>
+                    </div>
+
+                    <div class="preset-section">
+                        <span class="preset-label">@L["Settings_PromptPresetsLabel"]</span>
+                        <div class="preset-chips">
+                            <button type="button" class="chip-btn" @onclick='() => AppendPromptPreset(L["Settings_PromptPreset_Table"].Value)'>
+                                + @L["Settings_PromptPreset_Table"]
+                            </button>
+                            <button type="button" class="chip-btn" @onclick='() => AppendPromptPreset(L["Settings_PromptPreset_HalfWidth"].Value)'>
+                                + @L["Settings_PromptPreset_HalfWidth"]
+                            </button>
+                            <button type="button" class="chip-btn" @onclick='() => AppendPromptPreset(L["Settings_PromptPreset_Code"].Value)'>
+                                + @L["Settings_PromptPreset_Code"]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            }
+            else if (activeTab == SettingsTab.Capture)
+            {
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_HotkeyLabel"]</h2>
+                        <p class="settings-card-desc">@L["Settings_HotkeyRecordHint"]</p>
+                    </div>
+
+                    <div class="hotkey-preview-bar">
+                        @if (string.IsNullOrWhiteSpace(captureHotkey))
+                        {
+                            <span class="hotkey-empty">@L["Settings_HotkeyNotSet"]</span>
+                        }
+                        else
+                        {
+                            var parts = captureHotkey.Split('+', StringSplitOptions.RemoveEmptyEntries);
+                            @for (var i = 0; i < parts.Length; i++)
+                            {
+                                @if (i > 0)
+                                {
+                                    <span class="hotkey-plus">+</span>
+                                }
+                                <kbd class="hotkey-cap">@parts[i]</kbd>
+                            }
+                        }
+                    </div>
+
+                    <div class="field-group mb-0">
+                        <div class="input-group">
+                            <input id="hotkey" class="form-control" readonly value="@captureHotkey"
+                                   placeholder="@L["Settings_HotkeyPlaceholder"]"
+                                   @onkeydown="OnHotkeyKeyDown" @onkeydown:preventDefault="true"
+                                   @onkeyup="OnHotkeyKeyUp" />
+                            @if (OperatingSystem.IsWindows())
+                            {
+                                <button class="btn btn-outline-secondary" type="button" @onclick="SetPrintScreenHotkey">Print Screen</button>
+                            }
+                            <button class="btn btn-outline-secondary" type="button" @onclick="ClearHotkey">@L["Settings_HotkeyClear"]</button>
+                        </div>
+                        <div class="field-hint">
+                            @string.Format(L["Settings_HotkeyHint"], metaLabel)
+                            @if (OperatingSystem.IsWindows())
+                            {
+                                <span> @L["Settings_HotkeyPrintScreenHint"]</span>
+                            }
+                        </div>
+                        @if (hotkeyHint is not null)
+                        {
+                            <div class="status-banner status-banner-warn" role="alert">@hotkeyHint</div>
+                        }
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_CaptureSection"]</h2>
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-copy">
+                            <label class="toggle-label" for="clipboard-monitor">@L["Settings_ClipboardMonitorLabel"]</label>
+                            <div class="toggle-hint">@L["Settings_ClipboardMonitorHint"]@(macPlatform ? L["Settings_ClipboardMonitorMacNote"] : "")</div>
+                        </div>
+                        <input id="clipboard-monitor" type="checkbox" role="switch" class="stc-switch"
+                               @bind="clipboardMonitor" @bind:after="SaveClipboardMonitor" />
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-copy">
+                            <label class="toggle-label" for="auto-launch-editor">@L["Settings_AutoLaunchEditorLabel"]</label>
+                            <div class="toggle-hint">@L["Settings_AutoLaunchEditorHint"]</div>
+                        </div>
+                        <input id="auto-launch-editor" type="checkbox" role="switch" class="stc-switch"
+                               @bind="autoLaunchEditor" @bind:after="SaveSettings" />
+                    </div>
+
+                    <div class="toggle-row">
+                        <div class="toggle-copy">
+                            <label class="toggle-label" for="auto-save-capture">@L["Settings_AutoSaveCapture"]</label>
+                            <div class="toggle-hint">@L["Settings_AutoSaveCapture_Hint"]</div>
+                        </div>
+                        <input id="auto-save-capture" type="checkbox" role="switch" class="stc-switch"
+                               @bind="autoSaveCapture" @bind:after="SaveAutoSaveCapture" />
+                    </div>
+
+                    @if (autoSaveCapture)
+                    {
+                        <div class="nested-panel">
+                            <div class="field-group">
+                                <label class="field-label" for="auto-save-folder">@L["Settings_AutoSaveCaptureFolder_Label"]</label>
+                                <div class="input-group">
+                                    <input id="auto-save-folder" class="form-control" @bind="autoSaveCaptureFolder" @bind:after="SaveAutoSaveCapture"
+                                           placeholder="@L["Settings_AutoSaveCaptureFolder_Placeholder"]" />
+                                    @if (FolderPicker.IsSupported)
+                                    {
+                                        <button class="btn btn-outline-secondary" type="button" @onclick="BrowseAutoSaveFolder">@L["Settings_Browse"]</button>
+                                    }
+                                </div>
+                                @if (autoSaveCaptureError is not null)
+                                {
+                                    <div class="status-banner status-banner-err" role="alert">@autoSaveCaptureError</div>
+                                }
+                            </div>
+
+                            <div class="field-group mb-0">
+                                <span class="field-label">@L["Settings_AutoSaveCaptureFormat_Label"]</span>
+                                <div class="format-segment" role="radiogroup" aria-label="@L["Settings_AutoSaveCaptureFormat_Label"]">
+                                    <button type="button" class="segment-btn @(autoSaveCaptureFormat == ImageSaveFormat.Png ? "active" : "")"
+                                            @onclick="() => SelectSaveFormat(ImageSaveFormat.Png)">
+                                        @L["Settings_AutoSaveCaptureFormat_Png"]
+                                    </button>
+                                    <button type="button" class="segment-btn @(autoSaveCaptureFormat == ImageSaveFormat.Jpeg ? "active" : "")"
+                                            @onclick="() => SelectSaveFormat(ImageSaveFormat.Jpeg)">
+                                        @L["Settings_AutoSaveCaptureFormat_Jpeg"]
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else if (activeTab == SettingsTab.General)
+            {
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_ThemeSection"]</h2>
+                        <p class="settings-card-desc">@L["Settings_ThemeHelp"]</p>
+                    </div>
+
+                    <div class="theme-grid" role="radiogroup" aria-label="@L["Settings_ThemeSection"]">
+                        @foreach (var theme in AppThemes.Supported)
+                        {
+                            var isSelected = uiTheme == theme;
+                            <button type="button"
+                                    class="theme-card @(isSelected ? "selected" : "")"
+                                    role="radio"
+                                    aria-checked="@isSelected.ToString().ToLowerInvariant()"
+                                    @onclick="() => SelectTheme(theme)">
+                                <div class="theme-preview theme-preview-@theme" aria-hidden="true">
+                                    <div class="tp-sidebar">
+                                        <span class="tp-brand"></span>
+                                        <span class="tp-nav tp-nav-active"></span>
+                                        <span class="tp-nav"></span>
+                                        <span class="tp-nav"></span>
+                                    </div>
+                                    <div class="tp-main">
+                                        <div class="tp-head">
+                                            <span class="tp-title"></span>
+                                            <span class="tp-accent-pill"></span>
+                                        </div>
+                                        <div class="tp-card">
+                                            <span class="tp-btn"></span>
+                                            <span class="tp-line"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="theme-card-head">
+                                    <span class="theme-name">@ThemeDisplayName(theme)</span>
+                                    <span class="provider-check">@(isSelected ? "✓" : "")</span>
+                                </div>
+                                <div class="theme-desc">@ThemeDescription(theme)</div>
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">🌐 @L["Settings_LanguageSection"]</h2>
+                        <p class="settings-card-desc">@L["Settings_LanguageHelp"]</p>
+                    </div>
+
+                    <div class="field-group mb-0">
+                        <label class="field-label" for="ui-language">@L["Settings_LanguageLabel"]</label>
+                        <select id="ui-language" class="form-select" style="max-width: 320px;"
+                                @bind="uiLanguage" @bind:after="OnLanguageChanged">
+                            @foreach (var lang in AppLanguages.Supported)
+                            {
+                                <option value="@lang.Code">@lang.Label</option>
+                            }
+                        </select>
+                        @if (languageRestartNotice)
+                        {
+                            <div class="status-banner status-banner-info" role="status">@L["Settings_LanguageRestartNotice"]</div>
+                        }
+                    </div>
+                </div>
+
+                @if (startupSupported)
+                {
+                    <div class="settings-card">
+                        <div class="settings-card-head">
+                            <h2 class="settings-card-title">🚀 @L["Settings_StartupSection"]</h2>
+                        </div>
+
+                        <div class="toggle-row toggle-row-compact">
+                            <div class="toggle-copy">
+                                <label class="toggle-label" for="startup">@L["Settings_StartupLabel"]</label>
+                                <div class="toggle-hint">@L["Settings_StartupHint"]</div>
+                            </div>
+                            <input id="startup" type="checkbox" role="switch" class="stc-switch"
+                                   @bind="startupEnabled" @bind:after="SaveStartup" />
+                        </div>
+                    </div>
+                }
+
+                <div class="settings-card">
+                    <div class="settings-card-head">
+                        <h2 class="settings-card-title">@L["Settings_OverviewSection"]</h2>
+                    </div>
+                    <dl class="overview-grid">
+                        <div class="overview-item">
+                            <dt>@L["AiProvider_Label"]</dt>
+                            <dd>@aiProvider.DisplayName()</dd>
+                        </div>
+                        <div class="overview-item">
+                            <dt>@L["Settings_ModelLabel"]</dt>
+                            <dd>@(string.IsNullOrWhiteSpace(model) ? L["AiProvider_DefaultModel"].Value : model)</dd>
+                        </div>
+                        <div class="overview-item">
+                            <dt>@L["Settings_ReasoningEffortLabel"]</dt>
+                            <dd>@(string.IsNullOrWhiteSpace(reasoningEffort) ? L["Settings_ReasoningEffortDefault"].Value : reasoningEffort)</dd>
+                        </div>
+                        <div class="overview-item">
+                            <dt>@L["Settings_AutoOcrLabel"]</dt>
+                            <dd>@(autoOcr ? L["Settings_Status_On"] : L["Settings_Status_Off"])</dd>
+                        </div>
+                        <div class="overview-item">
+                            <dt>@L["Settings_HotkeyLabel"]</dt>
+                            <dd>@(string.IsNullOrWhiteSpace(captureHotkey) ? L["Settings_HotkeyNotSet"].Value : captureHotkey)</dd>
+                        </div>
+                        <div class="overview-item">
+                            <dt>@L["Settings_ThemeLabel"]</dt>
+                            <dd>@ThemeDisplayName(uiTheme)</dd>
+                        </div>
+                    </dl>
+                </div>
+            }
+
+        </section>
+    </div>
+</div>
+
+@code {
+    private enum SettingsTab { Ai, Ocr, Capture, General }
+
+    private SettingsTab activeTab = SettingsTab.Ai;
+
+    private string uiLanguage = AppLanguages.DefaultCulture;
+    private string uiTheme = AppThemes.DefaultTheme;
+    private AiProvider aiProvider = AiProvider.Codex;
+    private string localLlmBaseUrl = SettingsService.DefaultLocalLlmBaseUrl;
+    private string localLlmApiKey = "";
+    private bool showLocalApiKey;
+    private string openAiApiBaseUrl = SettingsService.DefaultOpenAiApiBaseUrl;
+    private string openAiApiKey = "";
+    private string anthropicApiBaseUrl = SettingsService.DefaultAnthropicApiBaseUrl;
+    private string anthropicApiKey = "";
+    private string geminiApiBaseUrl = SettingsService.DefaultGeminiApiBaseUrl;
+    private string geminiApiKey = "";
+    private bool showCloudApiKey;
+    private string model = "";
+    private string reasoningEffort = "";
+    private string additionalPrompt = "";
+    private bool autoOcr = true;
+    private bool autoTranslate;
+    private string targetLanguage = SettingsService.DefaultLanguageCode;
+    private bool clipboardMonitor = true;
+    private bool autoLaunchEditor;
+    private bool autoSaveCapture;
+    private string autoSaveCaptureFolder = "";
+    private ImageSaveFormat autoSaveCaptureFormat = ImageSaveFormat.Png;
+    private string? autoSaveCaptureError;
+    private string captureHotkey = "";
+    private string metaLabel = "Win";
+    private bool macPlatform;
+    private string? hotkeyHint;
+    private bool saved;
+    private int savedSeq;
+    private bool languageRestartNotice;
+    private bool startupSupported;
+    private bool startupEnabled;
+
+    private List<AiModelInfo> availableModels = new();
+    private bool modelsLoading;
+    private string? modelsError;
+
+    private AiModelInfo? SelectedModelInfo
+        => string.IsNullOrWhiteSpace(model)
+            ? availableModels.Find(m => m.IsDefault) ?? availableModels.FirstOrDefault()
+            : availableModels.Find(m => string.Equals(m.Id, model, StringComparison.Ordinal));
+
+    private bool IsEffortExplicitlyUnsupported
+        => SelectedModelInfo?.SupportedReasoningEfforts is { Count: 0 };
+
+    private IReadOnlyList<ReasoningEffortOption> ActiveEffortOptions
+    {
+        get
+        {
+            if (SelectedModelInfo?.SupportedReasoningEfforts is { Count: > 0 } supported)
+                return supported;
+            return aiProvider is AiProvider.LocalLlm or AiProvider.OpenAiApi
+                ? StandardReasoningEfforts.OpenAiCompatible
+                : StandardReasoningEfforts.CliDefault;
+        }
+    }
+
+    private ReasoningEffortOption? SelectedEffortOption
+        => string.IsNullOrWhiteSpace(reasoningEffort)
+            ? null
+            : ActiveEffortOptions.FirstOrDefault(e => string.Equals(e.Value, reasoningEffort, StringComparison.OrdinalIgnoreCase));
+
+    private bool IsEffortMismatchedWithModel
+        => !string.IsNullOrWhiteSpace(reasoningEffort)
+           && SelectedModelInfo?.SupportedReasoningEfforts is { Count: > 0 } supported
+           && !supported.Any(e => string.Equals(e.Value, reasoningEffort, StringComparison.OrdinalIgnoreCase));
+
+    private bool connectionOk;
+    private bool connectionChecking;
+    private bool signingIn;
+    private bool connectionBusy => connectionChecking || signingIn;
+    private string? connectionOkMessage;
+    private string? connectionErrorMessage;
+    private CancellationTokenSource? connectionCts;
+
+    private sealed record ProviderDocLink(string Url, string Label);
+
+    private ProviderDocLink? ProviderInstallLink(AiProvider provider) => provider switch
+    {
+        AiProvider.Codex => new("https://learn.chatgpt.com/docs/cli", L["Codex_InstallCli"].Value),
+        AiProvider.Antigravity => new("https://antigravity.google/docs/getting-started", L["Antigravity_InstallCli"].Value),
+        AiProvider.ClaudeCode => new("https://docs.anthropic.com/en/docs/claude-code/overview", L["ClaudeCode_InstallCli"].Value),
+        AiProvider.OpenAiApi => new("https://platform.openai.com/api-keys", L["ApiKey_GetKey_OpenAi"].Value),
+        AiProvider.AnthropicApi => new("https://console.anthropic.com/settings/keys", L["ApiKey_GetKey_Anthropic"].Value),
+        AiProvider.GeminiApi => new("https://aistudio.google.com/apikey", L["ApiKey_GetKey_Gemini"].Value),
+        _ => null,
+    };
+
+    private string ActiveCloudApiKey
+    {
+        get => aiProvider switch
+        {
+            AiProvider.AnthropicApi => anthropicApiKey,
+            AiProvider.GeminiApi => geminiApiKey,
+            _ => openAiApiKey,
+        };
+        set
+        {
+            switch (aiProvider)
+            {
+                case AiProvider.AnthropicApi:
+                    anthropicApiKey = value;
+                    break;
+                case AiProvider.GeminiApi:
+                    geminiApiKey = value;
+                    break;
+                default:
+                    openAiApiKey = value;
+                    break;
+            }
+        }
+    }
+
+    private string ActiveCloudApiBaseUrl
+    {
+        get => aiProvider switch
+        {
+            AiProvider.AnthropicApi => anthropicApiBaseUrl,
+            AiProvider.GeminiApi => geminiApiBaseUrl,
+            _ => openAiApiBaseUrl,
+        };
+        set
+        {
+            switch (aiProvider)
+            {
+                case AiProvider.AnthropicApi:
+                    anthropicApiBaseUrl = value;
+                    break;
+                case AiProvider.GeminiApi:
+                    geminiApiBaseUrl = value;
+                    break;
+                default:
+                    openAiApiBaseUrl = value;
+                    break;
+            }
+        }
+    }
+
+    private string ActiveCloudApiDefaultUrl => aiProvider switch
+    {
+        AiProvider.AnthropicApi => SettingsService.DefaultAnthropicApiBaseUrl,
+        AiProvider.GeminiApi => SettingsService.DefaultGeminiApiBaseUrl,
+        _ => SettingsService.DefaultOpenAiApiBaseUrl,
+    };
+
+    private string ActiveCloudApiKeyPlaceholder => aiProvider switch
+    {
+        AiProvider.AnthropicApi => "sk-ant-...",
+        AiProvider.GeminiApi => "AIza...",
+        _ => "sk-...",
+    };
+
+    private string DefaultModelOptionLabel => aiProvider switch
+    {
+        AiProvider.Codex => L["Codex_DefaultModel"].Value,
+        AiProvider.OpenAiApi => $"{L["AiProvider_DefaultModel"].Value} ({SettingsService.DefaultOpenAiApiModel})",
+        AiProvider.AnthropicApi => $"{L["AiProvider_DefaultModel"].Value} ({SettingsService.DefaultAnthropicApiModel})",
+        AiProvider.GeminiApi => $"{L["AiProvider_DefaultModel"].Value} ({SettingsService.DefaultGeminiApiModel})",
+        _ => L["AiProvider_DefaultModel"].Value,
+    };
+
+    private Task OpenUrlAsync(string url)
+        => Browser.Default.OpenAsync(new Uri(url), BrowserLaunchMode.External);
+
+    private static string ProviderIcon(AiProvider provider) => provider switch
+    {
+        AiProvider.Antigravity => "✨",
+        AiProvider.ClaudeCode => "🧠",
+        AiProvider.LocalLlm => "💻",
+        AiProvider.OpenAiApi => "🔑",
+        AiProvider.AnthropicApi => "🗝️",
+        AiProvider.GeminiApi => "💎",
+        _ => "⚡",
+    };
+
+    private string ProviderDescription(AiProvider provider) => provider switch
+    {
+        AiProvider.Antigravity => L["Settings_ProviderDesc_Antigravity"].Value,
+        AiProvider.ClaudeCode => L["Settings_ProviderDesc_ClaudeCode"].Value,
+        AiProvider.LocalLlm => L["Settings_ProviderDesc_LocalLlm"].Value,
+        AiProvider.OpenAiApi => L["Settings_ProviderDesc_OpenAiApi"].Value,
+        AiProvider.AnthropicApi => L["Settings_ProviderDesc_AnthropicApi"].Value,
+        AiProvider.GeminiApi => L["Settings_ProviderDesc_GeminiApi"].Value,
+        _ => L["Settings_ProviderDesc_Codex"].Value,
+    };
+
+    private string ProviderConnectionGuide(AiProvider provider) => provider switch
+    {
+        AiProvider.Antigravity => L["Antigravity_ConnectionHelp"].Value,
+        AiProvider.ClaudeCode => L["ClaudeCode_ConnectionHelp"].Value,
+        AiProvider.LocalLlm => L["LocalLlm_ConnectionHelp"].Value,
+        AiProvider.OpenAiApi => L["OpenAiApi_ConnectionHelp"].Value,
+        AiProvider.AnthropicApi => L["AnthropicApi_ConnectionHelp"].Value,
+        AiProvider.GeminiApi => L["GeminiApi_ConnectionHelp"].Value,
+        _ => L["Codex_ConnectionHelp"].Value,
+    };
+
+    private static List<AiModelInfo> BuildDefaultModelsForProvider(AiProvider provider) => provider switch
+    {
+        AiProvider.ClaudeCode => ClaudeCodeCliProtocol.DefaultModels
+            .Select(id => new AiModelInfo(id, SupportedReasoningEfforts: StandardReasoningEfforts.CliDefault)).ToList(),
+        AiProvider.OpenAiApi => OpenAiApiOcrBackend.FallbackModels
+            .Select(id => new AiModelInfo(id, SupportedReasoningEfforts: StandardReasoningEfforts.OpenAiCompatible)).ToList(),
+        AiProvider.AnthropicApi => AnthropicApiOcrBackend.DefaultModels
+            .Select(id => new AiModelInfo(id, SupportedReasoningEfforts: StandardReasoningEfforts.CliDefault)).ToList(),
+        AiProvider.GeminiApi => GeminiApiOcrBackend.DefaultModels
+            .Select(id => new AiModelInfo(id, SupportedReasoningEfforts: StandardReasoningEfforts.CliDefault)).ToList(),
+        _ => new(),
+    };
+
+    private async Task SelectProviderAsync(AiProvider provider)
+    {
+        if (aiProvider == provider)
+            return;
+
+        CancelConnectionCheck();
+        aiProvider = provider;
+        AppSettings.DesktopAiProvider = aiProvider;
+        model = AppSettings.GetActiveDesktopModel();
+        reasoningEffort = AppSettings.GetActiveDesktopReasoningEffort();
+        availableModels = BuildDefaultModelsForProvider(aiProvider);
+        modelsError = null;
+        connectionOk = false;
+        connectionOkMessage = null;
+        connectionErrorMessage = null;
+        FlashSaved();
+        if (aiProvider.IsApiKeyProvider() && string.IsNullOrWhiteSpace(ActiveCloudApiKey))
+            return;
+        await TestConnectionAsync();
+    }
+
+    private Task TestConnectionAsync() => RunConnectionOperationAsync(async ct =>
+    {
+        switch (aiProvider)
+        {
+            case AiProvider.Codex:
+            {
+                var ok = await Codex.IsSignedInAsync(ct);
+                return (ok, ok ? L["Codex_SignedIn"].Value : null, ok ? null : L["Codex_SignedOut"].Value);
+            }
+            case AiProvider.Antigravity:
+            {
+                var models = await Antigravity.ListModelInfosAsync(ct);
+                availableModels = models.ToList();
+                return (true, string.Format(L["Antigravity_Connected"].Value, models.Count), null);
+            }
+            case AiProvider.ClaudeCode:
+            {
+                var status = await ClaudeCode.CheckAuthStatusAsync(ct);
+                if (!status.LoggedIn)
+                    return (false, null, L["ClaudeCode_SignedOut"].Value);
+                var parts = new List<string>();
+                if (!string.IsNullOrWhiteSpace(status.Email))
+                    parts.Add(status.Email);
+                if (!string.IsNullOrWhiteSpace(status.SubscriptionType))
+                    parts.Add(status.SubscriptionType);
+                var detail = parts.Count == 0 ? string.Empty : $"（{string.Join(" / ", parts)}）";
+                return (true, string.Format(L["ClaudeCode_SignedIn"].Value, detail), null);
+            }
+            case AiProvider.LocalLlm:
+            {
+                await SaveLocalLlmConfigAsync();
+                var models = await LocalLlm.ListModelInfosAsync(ct);
+                availableModels = models.ToList();
+                return (true, string.Format(L["LocalLlm_Connected"].Value, models.Count), null);
+            }
+            case AiProvider.OpenAiApi:
+            {
+                await SaveCloudApiConfigAsync();
+                var models = await OpenAiApi.ListModelInfosAsync(ct);
+                availableModels = models.ToList();
+                return (true, string.Format(L["ApiKey_Connected"].Value, aiProvider.DisplayName(), models.Count), null);
+            }
+            case AiProvider.AnthropicApi:
+            {
+                await SaveCloudApiConfigAsync();
+                var models = await AnthropicApi.ListModelInfosAsync(ct);
+                availableModels = models.ToList();
+                return (true, string.Format(L["ApiKey_Connected"].Value, aiProvider.DisplayName(), models.Count), null);
+            }
+            case AiProvider.GeminiApi:
+            {
+                await SaveCloudApiConfigAsync();
+                var models = await GeminiApi.ListModelInfosAsync(ct);
+                availableModels = models.ToList();
+                return (true, string.Format(L["ApiKey_Connected"].Value, aiProvider.DisplayName(), models.Count), null);
+            }
+            default:
+                return (false, null, null);
+        }
+    });
+
+    private Task SignInCodexAsync() => RunConnectionOperationAsync(async ct =>
+    {
+        await Codex.SignInAsync(async url =>
+        {
+            if (!await Browser.Default.OpenAsync(url, BrowserLaunchMode.External))
+                throw new OcrException(L["Codex_BrowserFailed"]);
+        }, ct);
+        return (true, L["Codex_SignedIn"].Value, (string?)null);
+    }, isSignIn: true);
+
+    private Task SignOutCodexAsync() => RunConnectionOperationAsync(async ct =>
+    {
+        await Codex.SignOutAsync(ct);
+        return (false, (string?)null, L["Codex_SignedOut"].Value);
+    });
+
+    private async Task RunConnectionOperationAsync(
+        Func<CancellationToken, Task<(bool Ok, string? OkMsg, string? ErrMsg)>> action,
+        bool isSignIn = false)
+    {
+        if (connectionBusy)
+            return;
+
+        CancelConnectionCheck();
+        var cts = new CancellationTokenSource();
+        connectionCts = cts;
+        var ct = cts.Token;
+        if (isSignIn)
+            signingIn = true;
+        else
+            connectionChecking = true;
+        connectionErrorMessage = null;
+        try
+        {
+            var (ok, okMsg, errMsg) = await action(ct);
+            if (ct.IsCancellationRequested)
+                return;
+            connectionOk = ok;
+            connectionOkMessage = okMsg;
+            connectionErrorMessage = errMsg;
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            connectionOk = false;
+            connectionOkMessage = null;
+            connectionErrorMessage = aiProvider == AiProvider.Codex
+                ? string.Format(L["Codex_ConnectionFailed"].Value, ex.Message)
+                : string.Format(L["Provider_ConnectionFailed"].Value, ex.Message);
+        }
+        finally
+        {
+            if (ReferenceEquals(connectionCts, cts))
+            {
+                connectionCts = null;
+                cts.Dispose();
+            }
+            connectionChecking = false;
+            signingIn = false;
+        }
+    }
+
+    private void CancelConnectionCheck()
+    {
+        var cts = connectionCts;
+        connectionCts = null;
+        if (cts is not null)
+        {
+            try { cts.Cancel(); } catch { }
+            cts.Dispose();
+        }
+    }
+
+    private async Task SaveLocalLlmConfigAsync()
+    {
+        AppSettings.LocalLlmBaseUrl = localLlmBaseUrl;
+        localLlmBaseUrl = AppSettings.LocalLlmBaseUrl;
+        await AppSettings.SetLocalLlmApiKeyAsync(localLlmApiKey);
+        FlashSaved();
+    }
+
+    private async Task ApplyLocalPresetAsync(string url)
+    {
+        localLlmBaseUrl = url;
+        await SaveLocalLlmConfigAsync();
+    }
+
+    private async Task SaveCloudApiConfigAsync()
+    {
+        switch (aiProvider)
+        {
+            case AiProvider.OpenAiApi:
+                AppSettings.OpenAiApiBaseUrl = openAiApiBaseUrl;
+                openAiApiBaseUrl = AppSettings.OpenAiApiBaseUrl;
+                await AppSettings.SetOpenAiApiKeyAsync(openAiApiKey);
+                break;
+            case AiProvider.AnthropicApi:
+                AppSettings.AnthropicApiBaseUrl = anthropicApiBaseUrl;
+                anthropicApiBaseUrl = AppSettings.AnthropicApiBaseUrl;
+                await AppSettings.SetAnthropicApiKeyAsync(anthropicApiKey);
+                break;
+            case AiProvider.GeminiApi:
+                AppSettings.GeminiApiBaseUrl = geminiApiBaseUrl;
+                geminiApiBaseUrl = AppSettings.GeminiApiBaseUrl;
+                await AppSettings.SetGeminiApiKeyAsync(geminiApiKey);
+                break;
+        }
+        FlashSaved();
+    }
+
+    private async Task ApplyCloudBaseUrlPresetAsync(string url)
+    {
+        openAiApiBaseUrl = url;
+        await SaveCloudApiConfigAsync();
+    }
+
+    private void AppendPromptPreset(string snippet)
+    {
+        var current = (additionalPrompt ?? "").Trim();
+        if (current.Contains(snippet, StringComparison.Ordinal))
+            return;
+        additionalPrompt = current.Length == 0 ? snippet : $"{current}\n{snippet}";
+        SaveSettings();
+    }
+
+    private void SaveSettings()
+    {
+        AppSettings.AdditionalPrompt = additionalPrompt ?? "";
+        AppSettings.AutoOcr = autoOcr;
+        AppSettings.AutoTranslate = autoTranslate;
+        AppSettings.TargetLanguage = targetLanguage;
+        AppSettings.AutoLaunchEditorAfterCapture = autoLaunchEditor;
+        ApplyAutoSaveCaptureSettings();
+        FlashSaved();
+    }
+
+    private void ApplyAutoSaveCaptureSettings()
+    {
+        autoSaveCaptureError = ValidateAutoSaveCapture();
+        AppSettings.AutoSaveCaptureFolder = autoSaveCaptureFolder ?? "";
+        autoSaveCaptureFolder = AppSettings.AutoSaveCaptureFolder;
+        AppSettings.AutoSaveCaptureFormat = autoSaveCaptureFormat;
+        AppSettings.AutoSaveCaptureEnabled = autoSaveCapture && autoSaveCaptureError is null;
+    }
+
+    private string? ValidateAutoSaveCapture()
+    {
+        if (!autoSaveCapture)
+            return null;
+        var folder = (autoSaveCaptureFolder ?? "").Trim();
+        if (folder.Length == 0)
+            return L["Settings_Err_FolderRequired"];
+        if (!Directory.Exists(folder))
+            return L["Settings_Err_FolderNotFound"];
+        return null;
+    }
+
+    private void SaveAutoSaveCapture()
+    {
+        ApplyAutoSaveCaptureSettings();
+        if (autoSaveCaptureError is null)
+            FlashSaved();
+    }
+
+    private void SelectSaveFormat(ImageSaveFormat format)
+    {
+        autoSaveCaptureFormat = format;
+        SaveAutoSaveCapture();
+    }
+
+    private async Task BrowseAutoSaveFolder()
+    {
+        try
+        {
+            var initial = string.IsNullOrWhiteSpace(autoSaveCaptureFolder) ? null : autoSaveCaptureFolder.Trim();
+            var picked = await FolderPicker.PickFolderAsync(initial);
+            if (picked is null)
+                return;
+            autoSaveCaptureFolder = picked;
+            SaveAutoSaveCapture();
+        }
+        catch (Exception ex)
+        {
+            autoSaveCaptureError = string.Format(L["Settings_Err_SaveFailed"], ex.Message);
+        }
+    }
+
+    private void SaveClipboardMonitor()
+    {
+        AppSettings.ClipboardMonitorEnabled = clipboardMonitor;
+        if (clipboardMonitor)
+            ClipboardMonitorService.Start();
+        else
+            ClipboardMonitorService.Stop();
+        FlashSaved();
+    }
+
+    private void SaveHotkey(string hotkey)
+    {
+        if (hotkey.Length == 0)
+        {
+            Hotkey.Unregister();
+        }
+        else if (!Hotkey.Register(hotkey))
+        {
+            if (captureHotkey.Length != 0)
+                Hotkey.Register(captureHotkey);
+            hotkeyHint = L["Settings_Err_HotkeyRegisterFailed"];
+            return;
+        }
+
+        AppSettings.CaptureHotkey = captureHotkey = hotkey;
+        hotkeyHint = null;
+        FlashSaved();
+    }
+
+    private void SaveStartup()
+    {
+        Startup.SetEnabled(startupEnabled);
+        startupEnabled = Startup.IsEnabled;
+        FlashSaved();
+    }
+
+    private void FlashSaved()
+    {
+        saved = true;
+        var seq = ++savedSeq;
+        _ = HideSavedAfterDelay(seq);
+    }
+
+    private async Task HideSavedAfterDelay(int seq)
+    {
+        await Task.Delay(1800);
+        if (seq == savedSeq)
+        {
+            saved = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void SaveModel()
+    {
+        AppSettings.SetActiveDesktopModel(model);
+        FlashSaved();
+    }
+
+    private void SelectReasoningEffort(string value)
+    {
+        reasoningEffort = value;
+        SaveReasoningEffort();
+    }
+
+    private void SaveReasoningEffort()
+    {
+        AppSettings.SetActiveDesktopReasoningEffort(reasoningEffort);
+        FlashSaved();
+    }
+
+    private async Task FetchModelsAsync()
+    {
+        modelsError = null;
+        modelsLoading = true;
+        try
+        {
+            var infos = await Backend.ListModelInfosAsync();
+            availableModels = infos
+                .GroupBy(item => item.Id, StringComparer.Ordinal)
+                .Select(group => group.First())
+                .ToList();
+        }
+        catch (OcrException ex)
+        {
+            modelsError = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            modelsError = string.Format(L["Settings_Err_ModelFetchFailed"], ex.Message);
+        }
+        finally
+        {
+            modelsLoading = false;
+        }
+    }
+
+    private void OnLanguageChanged()
+    {
+        AppSettings.UiLanguage = uiLanguage;
+        languageRestartNotice = true;
+    }
+
+    private void SelectTheme(string theme)
+    {
+        var normalized = AppThemes.Normalize(theme);
+        if (uiTheme == normalized)
+            return;
+        uiTheme = normalized;
+        AppSettings.UiTheme = uiTheme;
+        FlashSaved();
+    }
+
+    private string ThemeDisplayName(string theme) => theme switch
+    {
+        AppThemes.StudioSlate => L["Settings_Theme_StudioSlate"].Value,
+        AppThemes.FluentLight => L["Settings_Theme_FluentLight"].Value,
+        AppThemes.DarkStudio => L["Settings_Theme_DarkStudio"].Value,
+        _ => L["Settings_Theme_IndigoTeal"].Value,
+    };
+
+    private string ThemeDescription(string theme) => theme switch
+    {
+        AppThemes.StudioSlate => L["Settings_Theme_StudioSlate_Desc"].Value,
+        AppThemes.FluentLight => L["Settings_Theme_FluentLight_Desc"].Value,
+        AppThemes.DarkStudio => L["Settings_Theme_DarkStudio_Desc"].Value,
+        _ => L["Settings_Theme_IndigoTeal_Desc"].Value,
+    };
+
+    protected override void OnInitialized()
+    {
+        uiLanguage = AppSettings.UiLanguage;
+        uiTheme = AppSettings.UiTheme;
+        aiProvider = AppSettings.DesktopAiProvider;
+        localLlmBaseUrl = AppSettings.LocalLlmBaseUrl;
+        openAiApiBaseUrl = AppSettings.OpenAiApiBaseUrl;
+        anthropicApiBaseUrl = AppSettings.AnthropicApiBaseUrl;
+        geminiApiBaseUrl = AppSettings.GeminiApiBaseUrl;
+        model = AppSettings.GetActiveDesktopModel();
+        reasoningEffort = AppSettings.GetActiveDesktopReasoningEffort();
+        availableModels = BuildDefaultModelsForProvider(aiProvider);
+        additionalPrompt = AppSettings.AdditionalPrompt;
+        autoOcr = AppSettings.AutoOcr;
+        autoTranslate = AppSettings.AutoTranslate;
+        targetLanguage = AppSettings.TargetLanguage;
+        clipboardMonitor = AppSettings.ClipboardMonitorEnabled;
+        autoLaunchEditor = AppSettings.AutoLaunchEditorAfterCapture;
+        autoSaveCapture = AppSettings.AutoSaveCaptureEnabled;
+        autoSaveCaptureFolder = AppSettings.AutoSaveCaptureFolder;
+        autoSaveCaptureFormat = AppSettings.AutoSaveCaptureFormat;
+        autoSaveCaptureError = ValidateAutoSaveCapture();
+        captureHotkey = AppSettings.CaptureHotkey;
+        metaLabel = DeviceInfo.Platform == DevicePlatform.MacCatalyst ? "Cmd" : "Win";
+        macPlatform = DeviceInfo.Platform == DevicePlatform.MacCatalyst;
+        startupSupported = Startup.IsSupported;
+        startupEnabled = startupSupported && Startup.IsEnabled;
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        localLlmApiKey = await AppSettings.GetLocalLlmApiKeyAsync();
+        openAiApiKey = await AppSettings.GetOpenAiApiKeyAsync();
+        anthropicApiKey = await AppSettings.GetAnthropicApiKeyAsync();
+        geminiApiKey = await AppSettings.GetGeminiApiKeyAsync();
+        if (aiProvider.IsApiKeyProvider() && string.IsNullOrWhiteSpace(ActiveCloudApiKey))
+            return;
+        await TestConnectionAsync();
+    }
+
+    private void OnHotkeyKeyDown(KeyboardEventArgs e)
+    {
+        hotkeyHint = null;
+        if (e.Key is "Control" or "Alt" or "Shift" or "Meta" or "OS" or "PrintScreen")
+            return;
+
+        var mods = new List<string>();
+        if (e.CtrlKey) mods.Add("Ctrl");
+        if (e.AltKey) mods.Add("Alt");
+        if (e.ShiftKey) mods.Add("Shift");
+        if (e.MetaKey) mods.Add(metaLabel);
+
+        var key = NormalizeHotkeyKey(e.Key);
+        if (key is null)
+        {
+            hotkeyHint = L["Settings_Err_KeyNotUsable"];
+            return;
+        }
+        if (mods.Count == 0)
+        {
+            hotkeyHint = L["Settings_Err_ModifierRequired"];
+            return;
+        }
+
+        SaveHotkey(string.Join("+", mods) + "+" + key);
+    }
+
+    private void OnHotkeyKeyUp(KeyboardEventArgs e)
+    {
+        if (OperatingSystem.IsWindows() && e.Key == SettingsService.PrintScreenHotkey
+            && !e.CtrlKey && !e.AltKey && !e.ShiftKey && !e.MetaKey)
+            SetPrintScreenHotkey();
+    }
+
+    private void SetPrintScreenHotkey() => SaveHotkey(SettingsService.PrintScreenHotkey);
+
+    private void ClearHotkey() => SaveHotkey("");
+
+    private static string? NormalizeHotkeyKey(string key)
+    {
+        if (key.Length == 1)
+        {
+            var c = char.ToUpperInvariant(key[0]);
+            if (c is (>= 'A' and <= 'Z') or (>= '0' and <= '9'))
+                return c.ToString();
+        }
+        if (key.Length is >= 2 and <= 3 && key[0] == 'F'
+            && int.TryParse(key.AsSpan(1), out var n) && n is >= 1 and <= 24)
+            return "F" + n;
+        return key switch
+        {
+            "ArrowUp" => "Up",
+            "ArrowDown" => "Down",
+            "ArrowLeft" => "Left",
+            "ArrowRight" => "Right",
+            "Enter" => "Enter",
+            " " => "Space",
+            "Escape" => "Esc",
+            "Insert" => "Insert",
+            "Delete" => "Delete",
+            "Home" => "Home",
+            "End" => "End",
+            "PageUp" => "PageUp",
+            "PageDown" => "PageDown",
+            "Tab" => "Tab",
+            _ => null,
+        };
+    }
+
+    public void Dispose() => CancelConnectionCheck();
+}

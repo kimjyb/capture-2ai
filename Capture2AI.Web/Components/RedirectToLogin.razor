@@ -1,0 +1,12 @@
+@inject NavigationManager Nav
+
+@*
+    #1: 未サインインで機能ページへ来たときに /login へ送る。
+    AuthorizeRouteView の <NotAuthorized> から描画され、SSR では HTTP リダイレクト、
+    回路ではクライアント遷移として /login へ移動する。
+*@
+
+@code {
+    protected override void OnInitialized()
+        => Nav.NavigateTo("login", forceLoad: false, replace: true);
+}

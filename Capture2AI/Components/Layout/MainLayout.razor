@@ -1,0 +1,49 @@
+﻿@inherits LayoutComponentBase
+@implements IDisposable
+@inject AppShellEvents Shell
+@inject SettingsService Settings
+@inject NavigationManager Nav
+
+<div class="ctc-app-shell" data-theme="@currentTheme">
+    @* 左ナビ折りたたみ用トグル（CSS チェックボックス方式・JS 不要）。.page の直前に置き ~ 結合子で参照する。 *@
+    <input type="checkbox" id="ctc-sidebar-collapse" class="ctc-sidebar-cb" aria-hidden="true" />
+
+    <div class="page">
+        <div class="sidebar">
+            <NavMenu />
+        </div>
+
+        <main>
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+    </div>
+</div>
+
+@code {
+    private string currentTheme = AppThemes.DefaultTheme;
+
+    protected override void OnInitialized()
+    {
+        currentTheme = Settings.UiTheme;
+        Shell.NavigateRequested += OnNavigateRequested;
+        Settings.UiThemeChanged += OnUiThemeChanged;
+    }
+
+    // トレイメニュー等からの遷移要求を Blazor の同期コンテキストで実行する
+    private void OnNavigateRequested(string route) => InvokeAsync(() => Nav.NavigateTo(route));
+
+    // 設定画面でテーマを切り替えた際に即座にレイアウト全体へ反映する
+    private void OnUiThemeChanged(string theme)
+    {
+        currentTheme = theme;
+        _ = InvokeAsync(StateHasChanged);
+    }
+
+    public void Dispose()
+    {
+        Shell.NavigateRequested -= OnNavigateRequested;
+        Settings.UiThemeChanged -= OnUiThemeChanged;
+    }
+}

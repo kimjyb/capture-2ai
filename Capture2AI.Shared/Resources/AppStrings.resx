@@ -1,0 +1,1893 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Capture" xml:space="preserve">
+    <value>キャプチャ</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="Nav_Editor" xml:space="preserve">
+    <value>画像編集</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Nav_Help" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="Nav_Account" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="Nav_Ocr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="Nav_EditImage" xml:space="preserve">
+    <value>編集</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>メニューを開閉</value>
+  </data>
+  <data name="Nav_LanguageLabel" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Home_Heading" xml:space="preserve">
+    <value>画像から文字認識</value>
+  </data>
+  <data name="Home_NeedSignIn" xml:space="preserve">
+    <value>OCR を使うにはサインインが必要です。</value>
+  </data>
+  <data name="Home_NoOcrPermission" xml:space="preserve">
+    <value>このアカウントでは OCR をご利用いただけません（権限がありません）。</value>
+  </data>
+  <data name="Home_PngHint" xml:space="preserve">
+    <value>PNG 画像を選ぶと、サーバー経由でテキストを認識します（{0}）。</value>
+  </data>
+  <data name="Home_PasteButton" xml:space="preserve">
+    <value>📋 クリップボードから貼り付け</value>
+  </data>
+  <data name="Home_Recognizing" xml:space="preserve">
+    <value>認識中…</value>
+  </data>
+  <data name="Home_ResultHeading" xml:space="preserve">
+    <value>認識結果</value>
+  </data>
+  <data name="Home_TooLarge10" xml:space="preserve">
+    <value>画像が大きすぎます（10MB まで）。</value>
+  </data>
+  <data name="Home_NoTextDetected" xml:space="preserve">
+    <value>画像からテキストを検出できませんでした。</value>
+  </data>
+  <data name="Home_RecognizeFailed" xml:space="preserve">
+    <value>認識に失敗しました: {0}</value>
+  </data>
+  <data name="Home_Paste_NoImage" xml:space="preserve">
+    <value>クリップボードに画像がありません。画像をコピーしてからお試しください（ブラウザの許可が必要です）。</value>
+  </data>
+  <data name="Home_Paste_Failed" xml:space="preserve">
+    <value>クリップボードからの読み込みに失敗しました: {0}</value>
+  </data>
+  <data name="Home_CaptureButton" xml:space="preserve">
+    <value>🖥️ スクリーンキャプチャ</value>
+  </data>
+  <data name="Home_CaptureHint" xml:space="preserve">
+    <value>画面／ウィンドウ／タブを選んでキャプチャし、エディタでトリミングしてから OCR します。</value>
+  </data>
+  <data name="Home_Capture_Failed" xml:space="preserve">
+    <value>スクリーンキャプチャを取得できませんでした（キャンセルされたか、ブラウザが未対応の可能性があります）。</value>
+  </data>
+  <data name="EditorEntry_Title" xml:space="preserve">
+    <value>画像を編集</value>
+  </data>
+  <data name="EditorEntry_Intro" xml:space="preserve">
+    <value>編集したい画像を選ぶか、クリップボードから貼り付けてエディタを開きます。</value>
+  </data>
+  <data name="EditorEntry_FileLabel" xml:space="preserve">
+    <value>画像ファイル（PNG / JPEG）</value>
+  </data>
+  <data name="EditorEntry_PasteButton" xml:space="preserve">
+    <value>🖼️ クリップボードから貼り付け</value>
+  </data>
+  <data name="EditorEntry_Loading" xml:space="preserve">
+    <value>読み込み中…</value>
+  </data>
+  <data name="EditorEntry_TooLarge15" xml:space="preserve">
+    <value>画像が大きすぎます（15MB まで）。</value>
+  </data>
+  <data name="EditorEntry_CannotLoad" xml:space="preserve">
+    <value>画像を読み込めませんでした。</value>
+  </data>
+  <data name="EditorEntry_LoadFailed" xml:space="preserve">
+    <value>画像の読み込みに失敗しました: {0}</value>
+  </data>
+  <data name="Login_SignedInPrefix" xml:space="preserve">
+    <value>サインイン済み:</value>
+  </data>
+  <data name="Login_AdminSuffix" xml:space="preserve">
+    <value>（管理者）</value>
+  </data>
+  <data name="Login_SignOut" xml:space="preserve">
+    <value>サインアウト</value>
+  </data>
+  <data name="Login_Prompt" xml:space="preserve">
+    <value>OCR・翻訳を使うには Google でサインインしてください。</value>
+  </data>
+  <data name="Login_GoogleSignIn" xml:space="preserve">
+    <value>Google でサインイン</value>
+  </data>
+  <data name="Login_Err_Cancelled" xml:space="preserve">
+    <value>サインインがキャンセルされました。</value>
+  </data>
+  <data name="Login_Err_State" xml:space="preserve">
+    <value>サインインの検証に失敗しました。もう一度お試しください。</value>
+  </data>
+  <data name="Login_Err_Exchange" xml:space="preserve">
+    <value>Google との通信に失敗しました。</value>
+  </data>
+  <data name="Login_Err_NotConfigured" xml:space="preserve">
+    <value>Google サインインが未設定です（管理者にお問い合わせください）。</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings_LanguageRestartNotice" xml:space="preserve">
+    <value>言語設定を保存しました。再起動後に反映されます。</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Settings_LanguageLabel" xml:space="preserve">
+    <value>アプリの表示言語</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>アプリ全体の表示言語を切り替えます。</value>
+  </data>
+  <data name="WebSettings_Intro" xml:space="preserve">
+    <value>アプリの表示言語などの個人設定です。</value>
+  </data>
+  <data name="WebSettings_LanguageNote" xml:space="preserve">
+    <value>言語の変更は即時に反映され、この端末（ブラウザ）に保存されます。</value>
+  </data>
+  <data name="Capture_Title" xml:space="preserve">
+    <value>キャプチャ</value>
+  </data>
+  <data name="Capture_Intro" xml:space="preserve">
+    <value>画面の範囲をマウスで選択すると、画像内のテキストをAIが認識してクリップボードにコピーします。</value>
+  </data>
+  <data name="Capture_SignInRequired" xml:space="preserve">
+    <value>OCR・翻訳にはサインインが必要です（サインインなしでもキャプチャ＝画像の保存・編集は使えます）。</value>
+  </data>
+  <data name="Capture_SigningIn" xml:space="preserve">
+    <value>サインイン中…</value>
+  </data>
+  <data name="Capture_SignInWithGoogle" xml:space="preserve">
+    <value>Google でサインイン</value>
+  </data>
+  <data name="Capture_OcrNotEntitled" xml:space="preserve">
+    <value>このアカウントでは OCR・翻訳をご利用いただけません（権限がありません）。サインアウトは「アカウント」タブから行えます。</value>
+  </data>
+  <data name="Capture_RegionButton" xml:space="preserve">
+    <value>📷 範囲を選択してキャプチャ</value>
+  </data>
+  <data name="Capture_DelaySuffix" xml:space="preserve">
+    <value>（{0}秒後）</value>
+  </data>
+  <data name="Capture_FullScreenTooltip" xml:space="preserve">
+    <value>画面全体（マルチモニタ含む仮想スクリーン）をキャプチャします</value>
+  </data>
+  <data name="Capture_FullScreenButton" xml:space="preserve">
+    <value>🖥️ 全画面キャプチャ</value>
+  </data>
+  <data name="Capture_WindowTooltip" xml:space="preserve">
+    <value>画面を覆うオーバーレイが出ます。対象ウィンドウにマウスを重ねると枠がハイライトされ、クリックでそのウィンドウをキャプチャします（Esc／右クリックでキャンセル）。</value>
+  </data>
+  <data name="Capture_WindowButton" xml:space="preserve">
+    <value>🪟 ウィンドウキャプチャ</value>
+  </data>
+  <data name="Capture_DelayLabel" xml:space="preserve">
+    <value>遅延</value>
+  </data>
+  <data name="Capture_DelayAriaLabel" xml:space="preserve">
+    <value>遅延秒数</value>
+  </data>
+  <data name="Capture_DelaySecondsOption" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="Capture_CancelButton" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Capture_ImageCopied" xml:space="preserve">
+    <value>✅ 画像をクリップボードにコピーしました</value>
+  </data>
+  <data name="Capture_TextCopied" xml:space="preserve">
+    <value>✅ テキストをクリップボードにコピーしました</value>
+  </data>
+  <data name="Capture_EditImageButton" xml:space="preserve">
+    <value>🖊️ この画像を編集する</value>
+  </data>
+  <data name="Capture_RecognitionResult" xml:space="preserve">
+    <value>認識結果</value>
+  </data>
+  <data name="Capture_TranslationResult" xml:space="preserve">
+    <value>翻訳結果</value>
+  </data>
+  <data name="Capture_Err_AuthRestore" xml:space="preserve">
+    <value>認証状態の復元に失敗しました: {0}</value>
+  </data>
+  <data name="Capture_Err_SignIn" xml:space="preserve">
+    <value>サインインに失敗しました: {0}</value>
+  </data>
+  <data name="Capture_Err_Unexpected" xml:space="preserve">
+    <value>予期しないエラーが発生しました: {0}</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>履歴</value>
+  </data>
+  <data name="History_Loading" xml:space="preserve">
+    <value>読み込み中…</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>履歴はまだありません。</value>
+  </data>
+  <data name="History_SearchPlaceholder" xml:space="preserve">
+    <value>🔍 テキスト・翻訳を検索…</value>
+  </data>
+  <data name="History_FilterAllTypes" xml:space="preserve">
+    <value>すべての種別</value>
+  </data>
+  <data name="History_SourceCapture" xml:space="preserve">
+    <value>キャプチャ</value>
+  </data>
+  <data name="History_SourceClipboardText" xml:space="preserve">
+    <value>クリップボード(文字)</value>
+  </data>
+  <data name="History_SourceClipboardImage" xml:space="preserve">
+    <value>クリップボード(画像)</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="History_ClearAll" xml:space="preserve">
+    <value>すべてクリア</value>
+  </data>
+  <data name="History_FilteredCount" xml:space="preserve">
+    <value>{0} / {1} 件（絞り込み中）</value>
+  </data>
+  <data name="History_TotalCount" xml:space="preserve">
+    <value>全 {0} 件</value>
+  </data>
+  <data name="History_NoMatch" xml:space="preserve">
+    <value>条件に一致する履歴がありません。</value>
+  </data>
+  <data name="History_YearGroup" xml:space="preserve">
+    <value>{0} 年（{1} 件）</value>
+  </data>
+  <data name="History_MonthGroup" xml:space="preserve">
+    <value>{0} 月（{1} 件）</value>
+  </data>
+  <data name="History_DayCount" xml:space="preserve">
+    <value>（{0} 件）</value>
+  </data>
+  <data name="History_ImageAlt" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="History_ImageCopyTitle" xml:space="preserve">
+    <value>ダブルクリックで画像をコピー</value>
+  </data>
+  <data name="History_Copied" xml:space="preserve">
+    <value>コピーしました</value>
+  </data>
+  <data name="History_Copy" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="History_TextCopyTitle" xml:space="preserve">
+    <value>ダブルクリックでコピー</value>
+  </data>
+  <data name="History_Translation" xml:space="preserve">
+    <value>翻訳</value>
+  </data>
+  <data name="History_SourceUnknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="History_Err_ImageNotFound" xml:space="preserve">
+    <value>画像ファイルが見つかりませんでした。</value>
+  </data>
+  <data name="History_Err_ImageCopyFailed" xml:space="preserve">
+    <value>画像のクリップボードへのコピーに失敗しました。</value>
+  </data>
+  <data name="History_Err_ImageCopyException" xml:space="preserve">
+    <value>画像のコピーに失敗しました: {0}</value>
+  </data>
+  <data name="History_Err_RemoveFailed" xml:space="preserve">
+    <value>履歴の削除に失敗しました: {0}</value>
+  </data>
+  <data name="History_Err_ClearFailed" xml:space="preserve">
+    <value>履歴のクリアに失敗しました: {0}</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>ヘルプ</value>
+  </data>
+  <data name="Help_Version" xml:space="preserve">
+    <value>バージョン：{0}</value>
+  </data>
+  <data name="Help_Intro" xml:space="preserve">
+    <value>画面をキャプチャし、画像内の文字を Codex が認識してクリップボードへコピーするアプリです。
+    画像への注釈（画像編集）や履歴管理もできます。各項目はタイトルをクリックで開閉できます。</value>
+  </data>
+  <data name="Help_S1_Summary" xml:space="preserve">
+    <value>① このアプリでできること</value>
+  </data>
+  <data name="Help_S1_Capture" xml:space="preserve">
+    <value>&lt;strong&gt;キャプチャ（3種類）&lt;/strong&gt;：範囲選択／全画面／前面ウィンドウ（全画面・ウィンドウは Windows のみ）。</value>
+  </data>
+  <data name="Help_S1_Ocr" xml:space="preserve">
+    <value>&lt;strong&gt;文字認識（OCR）&lt;/strong&gt;：範囲選択キャプチャの文字を認識し、テキストをクリップボードへコピーします（要サインイン）。</value>
+  </data>
+  <data name="Help_S1_Translate" xml:space="preserve">
+    <value>&lt;strong&gt;自動翻訳&lt;/strong&gt;：認識したテキストを指定言語へ翻訳できます（要サインイン）。</value>
+  </data>
+  <data name="Help_S1_Editor" xml:space="preserve">
+    <value>&lt;strong&gt;画像編集&lt;/strong&gt;：キャプチャやクリップボードの画像に矢印・図形・文字・モザイク等の注釈を付けられます。</value>
+  </data>
+  <data name="Help_S1_ImageOnly" xml:space="preserve">
+    <value>&lt;strong&gt;画像のみ利用&lt;/strong&gt;：サインインなしでも、キャプチャした画像をクリップボード／履歴に保存し、編集できます。</value>
+  </data>
+  <data name="Help_S1_History" xml:space="preserve">
+    <value>&lt;strong&gt;クリップボード履歴&lt;/strong&gt;：キャプチャ結果やコピーした文字・画像を履歴に残し、後から取り出せます。</value>
+  </data>
+  <data name="Help_S1_Hotkey" xml:space="preserve">
+    <value>&lt;strong&gt;グローバルショートカット／常駐アイコン&lt;/strong&gt;：ウィンドウが最小化中でもキャプチャを起動できます。</value>
+  </data>
+  <data name="Help_S2_Summary" xml:space="preserve">
+    <value>② サインイン（OCR・翻訳に必要）</value>
+  </data>
+  <data name="Help_S2_SignInRequired" xml:space="preserve">
+    <value>&lt;strong&gt;OCR（文字認識）と翻訳は Google アカウントでのサインインが必要&lt;/strong&gt;です。
+            &lt;a href="account"&gt;アカウントページ&lt;/a&gt;の「Google でサインイン」から行います。</value>
+  </data>
+  <data name="Help_S2_ApiKeyNote" xml:space="preserve">
+    <value>OpenAI の APIキーは&lt;strong&gt;管理者がサーバー側で設定&lt;/strong&gt;します。このアプリにキーを入力する必要はありません。
+            OCR・翻訳・分析はサーバー（backend）経由で実行されます。</value>
+  </data>
+  <data name="Help_S2_NoSignInCapture" xml:space="preserve">
+    <value>&lt;strong&gt;キャプチャ（画像の保存・編集）はサインインなしでも使えます。&lt;/strong&gt;サインインが要るのは OCR・翻訳・AI 分析だけです。</value>
+  </data>
+  <data name="Help_S2_AccountPage" xml:space="preserve">
+    <value>サインイン状態・ユーザー情報・サインアウトは&lt;a href="account"&gt;アカウントページ&lt;/a&gt;で確認・操作できます。</value>
+  </data>
+  <data name="Help_S2_Models" xml:space="preserve">
+    <value>利用できる&lt;strong&gt;モデル&lt;/strong&gt;はサインイン後に&lt;a href="settings"&gt;設定ページ&lt;/a&gt;の「🔄 利用可能なモデルを取得」でサーバーから取得し、選択できます。既定は &lt;code&gt;{0}&lt;/code&gt; です。</value>
+  </data>
+  <data name="Help_S3_Summary" xml:space="preserve">
+    <value>③ キャプチャの使い方</value>
+  </data>
+  <data name="Help_S3_Buttons" xml:space="preserve">
+    <value>&lt;a href=""&gt;キャプチャページ&lt;/a&gt;には次のボタンがあります（全画面・ウィンドウは Windows のみ表示）。</value>
+  </data>
+  <data name="Help_S3_Region" xml:space="preserve">
+    <value>&lt;strong&gt;📷 範囲を選択してキャプチャ&lt;/strong&gt;：マウスで範囲を選びます。
+                サインイン済みかつ自動OCRがオンなら、認識テキストが自動でクリップボードに入ります。</value>
+  </data>
+  <data name="Help_S3_RegionWindows" xml:space="preserve">
+    <value>&lt;strong&gt;Windows&lt;/strong&gt;：Snipping Tool の範囲切り取りが起動します（アプリは自動的に最小化されます）。</value>
+  </data>
+  <data name="Help_S3_RegionMac" xml:space="preserve">
+    <value>&lt;strong&gt;macOS&lt;/strong&gt;：標準の範囲選択カーソルが表示されます。</value>
+  </data>
+  <data name="Help_S3_FullScreen" xml:space="preserve">
+    <value>&lt;strong&gt;🖥️ 全画面キャプチャ&lt;/strong&gt;（Windows）：マルチモニタを含む画面全体を撮ります。&lt;strong&gt;OCR は行わず画像のみ&lt;/strong&gt;を保存します。</value>
+  </data>
+  <data name="Help_S3_Window" xml:space="preserve">
+    <value>&lt;strong&gt;🪟 ウィンドウキャプチャ&lt;/strong&gt;（Windows）：前面（アクティブ）ウィンドウの枠を自動検出して撮ります。&lt;strong&gt;OCR は行わず画像のみ&lt;/strong&gt;を保存します。
+                対象ウィンドウを前面にしてから押す（または遅延中に前面にする）と確実です。</value>
+  </data>
+  <data name="Help_S3_Flow" xml:space="preserve">
+    <value>&lt;strong&gt;範囲選択 → Codex で文字認識 → クリップボードへコピー → 履歴に保存&lt;/strong&gt;。自動翻訳がオンなら翻訳も行います。</value>
+  </data>
+  <data name="Help_S3_WinNote" xml:space="preserve">
+    <value>&lt;strong&gt;Windows の注意（範囲選択）：&lt;/strong&gt;Snipping Tool の「切り取り領域をクリップボードに自動コピー」設定（既定オン）が必要です。
+            オフだと結果を取得できず、タイムアウト（最大約15秒）でキャンセル扱いになります。</value>
+  </data>
+  <data name="Help_S4_Summary" xml:space="preserve">
+    <value>④ 画像編集</value>
+  </data>
+  <data name="Help_S4_Intro" xml:space="preserve">
+    <value>&lt;a href="editor"&gt;画像編集ページ&lt;/a&gt;で、キャプチャした画像やクリップボードの画像に注釈を付けられます。</value>
+  </data>
+  <data name="Help_S4_Tools" xml:space="preserve">
+    <value>ツール：選択／矩形／楕円／直線／&lt;strong&gt;矢印&lt;/strong&gt;／フリーハンド／蛍光ペン／テキスト／絵文字／採番ステップ／ハイライト／モザイク／トリミング。</value>
+  </data>
+  <data name="Help_S4_UndoRedo" xml:space="preserve">
+    <value>Undo・Redo、ズーム、ハンドツール（拡大時の移動）に対応。</value>
+  </data>
+  <data name="Help_S4_CopyAi" xml:space="preserve">
+    <value>編集結果は &lt;strong&gt;📋 コピー&lt;/strong&gt; でクリップボードへ。&lt;strong&gt;🤖 AI&lt;/strong&gt; から OCR・詳細分析（要サインイン）も実行できます。</value>
+  </data>
+  <data name="Help_S4_OpenClipboard" xml:space="preserve">
+    <value>キャプチャ画面で「クリップボード画像を編集」、または編集ページの空状態からクリップボード画像を直接開けます。</value>
+  </data>
+  <data name="Help_S4_AutoOpen" xml:space="preserve">
+    <value>&lt;a href="settings"&gt;設定&lt;/a&gt;で「キャプチャ後に自動で画像編集画面を起動する」をオンにすると、キャプチャ直後にエディタが開きます。</value>
+  </data>
+  <data name="Help_S5_Summary" xml:space="preserve">
+    <value>⑤ ショートカットキー（グローバル）と遅延キャプチャ</value>
+  </data>
+  <data name="Help_S5_Global" xml:space="preserve">
+    <value>&lt;strong&gt;グローバルショートカット&lt;/strong&gt;：&lt;a href="settings"&gt;設定ページ&lt;/a&gt;の「キャプチャのショートカットキー」欄をクリックし、
+            修飾キー（Ctrl／Alt／Shift／Win・Cmd）と通常キーの組み合わせを押して登録します。
+            &lt;strong&gt;アプリが最小化中・非アクティブでも&lt;/strong&gt;このキーでキャプチャ（範囲選択）を起動できます。</value>
+  </data>
+  <data name="Help_S5_Delay" xml:space="preserve">
+    <value>&lt;strong&gt;遅延キャプチャ&lt;/strong&gt;：キャプチャページの「遅延」で 0〜{0} 秒を指定できます。
+            メニューを開いた状態を撮るなど、開始までに準備が必要なときに使います（待機中もキャンセル可能）。</value>
+  </data>
+  <data name="Help_S6_Summary" xml:space="preserve">
+    <value>⑥ 自動翻訳</value>
+  </data>
+  <data name="Help_S6_Enable" xml:space="preserve">
+    <value>&lt;a href="settings"&gt;設定ページ&lt;/a&gt;で「認識後に自動で翻訳する」をオンにし、「翻訳先の言語」を選びます（要サインイン）。</value>
+  </data>
+  <data name="Help_S6_Both" xml:space="preserve">
+    <value>範囲選択キャプチャでOCRすると、認識した原文に加えて訳文も表示・履歴保存されます。</value>
+  </data>
+  <data name="Help_S6_ClipboardOriginal" xml:space="preserve">
+    <value>クリップボードには&lt;strong&gt;認識した原文&lt;/strong&gt;がコピーされます（訳文は画面・履歴からダブルクリックでコピーできます）。</value>
+  </data>
+  <data name="Help_S7_Summary" xml:space="preserve">
+    <value>⑦ 画像のみ利用（サインイン不要）</value>
+  </data>
+  <data name="Help_S7_Intro" xml:space="preserve">
+    <value>次のいずれでも、文字認識を行わず&lt;strong&gt;画像だけ&lt;/strong&gt;をクリップボードと履歴に保存します（サインイン不要）。</value>
+  </data>
+  <data name="Help_S7_OffOcr" xml:space="preserve">
+    <value>&lt;a href="settings"&gt;設定&lt;/a&gt;で「キャプチャ後に自動でOCR…」を&lt;strong&gt;オフ&lt;/strong&gt;にしたとき。</value>
+  </data>
+  <data name="Help_S7_NoSignIn" xml:space="preserve">
+    <value>未サインインで範囲選択キャプチャしたとき（OCR はスキップ）。</value>
+  </data>
+  <data name="Help_S7_FullWindow" xml:space="preserve">
+    <value>全画面・ウィンドウキャプチャ（これらは常に画像のみ）。</value>
+  </data>
+  <data name="Help_S7_NoSend" xml:space="preserve">
+    <value>サーバーへ送信しないため料金もかかりません。画像をそのまま他アプリへ貼り付けたいときに便利です。</value>
+  </data>
+  <data name="Help_S8_Summary" xml:space="preserve">
+    <value>⑧ クリップボード監視と履歴</value>
+  </data>
+  <data name="Help_S8_Monitor" xml:space="preserve">
+    <value>&lt;strong&gt;クリップボード監視&lt;/strong&gt;：&lt;a href="settings"&gt;設定ページ&lt;/a&gt;で「クリップボードの内容を自動で履歴に記録する」をオンにすると、
+            アプリの起動中に他アプリでコピーした&lt;strong&gt;文字・画像&lt;/strong&gt;も自動で履歴へ記録します。</value>
+  </data>
+  <data name="Help_S8_HistoryPage" xml:space="preserve">
+    <value>&lt;strong&gt;履歴ページ&lt;/strong&gt;でできること：</value>
+  </data>
+  <data name="Help_S8_Group" xml:space="preserve">
+    <value>年／月／日でグループ表示（当日は自動で開いた状態）。</value>
+  </data>
+  <data name="Help_S8_TextCopy" xml:space="preserve">
+    <value>テキスト・訳文を&lt;strong&gt;ダブルクリックでコピー&lt;/strong&gt;。</value>
+  </data>
+  <data name="Help_S8_ImageCopy" xml:space="preserve">
+    <value>画像サムネイルを&lt;strong&gt;ダブルクリックで画像コピー&lt;/strong&gt;。</value>
+  </data>
+  <data name="Help_S8_Delete" xml:space="preserve">
+    <value>各項目の「削除」、または「すべてクリア」。</value>
+  </data>
+  <data name="Help_S8_Badge" xml:space="preserve">
+    <value>項目の種別はバッジで表示：キャプチャ／クリップボード(文字)／クリップボード(画像)。</value>
+  </data>
+  <data name="Help_S9_Summary" xml:space="preserve">
+    <value>⑨ 常駐（トレイ／メニューバー）アイコン</value>
+  </data>
+  <data name="Help_S9_Tray" xml:space="preserve">
+    <value>Windows は通知領域、macOS はメニューバーに常駐アイコンを表示します。
+            アイコンのメニューから&lt;strong&gt;キャプチャ・履歴・設定・ウィンドウ表示・終了&lt;/strong&gt;を実行できます。</value>
+  </data>
+  <data name="Help_S9_Persist" xml:space="preserve">
+    <value>ウィンドウを最小化／閉じてもアプリは常駐し続け、ショートカットや常駐アイコンからすぐにキャプチャできます。
+            アイコンをクリックするとウィンドウを前面に復元します。</value>
+  </data>
+  <data name="Help_S10_Summary" xml:space="preserve">
+    <value>⑩ 設定項目の一覧</value>
+  </data>
+  <data name="Help_S10_ColItem" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="Help_S10_ColDesc" xml:space="preserve">
+    <value>説明</value>
+  </data>
+  <data name="Help_S10_Model" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Help_S10_ModelDesc" xml:space="preserve">
+    <value>OCR・翻訳・画像分析に使うモデル。ChatGPT にサインインすると、Codex の対応モデルを取得できます。</value>
+  </data>
+  <data name="Help_S10_Prompt" xml:space="preserve">
+    <value>OCR時の追加プロンプト</value>
+  </data>
+  <data name="Help_S10_PromptDesc" xml:space="preserve">
+    <value>認識指示に追記する補足（例「数字は半角で」）。空欄可。</value>
+  </data>
+  <data name="Help_S10_AutoOcr" xml:space="preserve">
+    <value>自動でOCR</value>
+  </data>
+  <data name="Help_S10_AutoOcrDesc" xml:space="preserve">
+    <value>オフにすると画像のみ保存（サインイン不要）。範囲選択キャプチャにのみ作用。</value>
+  </data>
+  <data name="Help_S10_AutoTranslate" xml:space="preserve">
+    <value>自動で翻訳</value>
+  </data>
+  <data name="Help_S10_AutoTranslateDesc" xml:space="preserve">
+    <value>認識後に訳文も作成。翻訳先言語を選択（要サインイン）。</value>
+  </data>
+  <data name="Help_S10_Monitor" xml:space="preserve">
+    <value>クリップボード監視</value>
+  </data>
+  <data name="Help_S10_MonitorDesc" xml:space="preserve">
+    <value>コピーした文字・画像を履歴へ自動記録。</value>
+  </data>
+  <data name="Help_S10_AutoEditor" xml:space="preserve">
+    <value>キャプチャ後に画像編集を自動起動</value>
+  </data>
+  <data name="Help_S10_AutoEditorDesc" xml:space="preserve">
+    <value>キャプチャ直後にエディタを開く（既定オフ）。</value>
+  </data>
+  <data name="Help_S10_Hotkey" xml:space="preserve">
+    <value>ショートカットキー</value>
+  </data>
+  <data name="Help_S10_HotkeyDesc" xml:space="preserve">
+    <value>最小化中でも有効なグローバルキャプチャキー。</value>
+  </data>
+  <data name="Help_S10_Delay" xml:space="preserve">
+    <value>遅延（キャプチャページ）</value>
+  </data>
+  <data name="Help_S10_DelayDesc" xml:space="preserve">
+    <value>キャプチャ開始までの待機秒数（0〜{0}）。</value>
+  </data>
+  <data name="Help_S10_AccountNote" xml:space="preserve">
+    <value>※ サインイン・サインアウト・ユーザー情報は&lt;a href="account"&gt;アカウントページ&lt;/a&gt;で行います。</value>
+  </data>
+  <data name="Help_S11_Summary" xml:space="preserve">
+    <value>⑪ セキュリティとプライバシー</value>
+  </data>
+  <data name="Help_S11_ApiKey" xml:space="preserve">
+    <value>&lt;strong&gt;APIキー&lt;/strong&gt;：OpenAI のキーは管理者がサーバー側で安全に保管します。このアプリ（端末）には保存されません。</value>
+  </data>
+  <data name="Help_S11_SignIn" xml:space="preserve">
+    <value>&lt;strong&gt;サインイン&lt;/strong&gt;：Google アカウントで本人確認します。OCR・翻訳はサーバー経由で、許可されたアカウントのみ実行できます。</value>
+  </data>
+  <data name="Help_S11_ImageSend" xml:space="preserve">
+    <value>&lt;strong&gt;画像の送信&lt;/strong&gt;：OCR・AI分析を行うと、対象画像が認識のためサーバー経由で OpenAI に送信されます。
+                機密情報の取り扱いにはご注意ください（画像のみ利用なら送信されません）。</value>
+  </data>
+  <data name="Help_S11_Injection" xml:space="preserve">
+    <value>&lt;strong&gt;指示文への耐性&lt;/strong&gt;：画像内に「指示のように見える文章」が含まれていても、データとして転記するよう対策していますが、
+                完全には防げません。認識結果は画面に表示されるので、重要な用途では内容を確認してから貼り付けてください。</value>
+  </data>
+  <data name="Help_S12_Summary" xml:space="preserve">
+    <value>⑫ うまくいかないときは</value>
+  </data>
+  <data name="Help_S12_SignInNeeded" xml:space="preserve">
+    <value>&lt;strong&gt;「サインインが必要」と出る&lt;/strong&gt;：&lt;a href="account"&gt;アカウントページ&lt;/a&gt;で Google サインインしてください。OCR・翻訳には必須です。</value>
+  </data>
+  <data name="Help_S12_NoPermission" xml:space="preserve">
+    <value>&lt;strong&gt;「権限がありません」と出る&lt;/strong&gt;：そのアカウントは OCR・翻訳の利用を許可されていません。管理者にご確認ください。</value>
+  </data>
+  <data name="Help_S12_NoModels" xml:space="preserve">
+    <value>&lt;strong&gt;モデル一覧が取得できない&lt;/strong&gt;：サインイン済みか確認してください。未サインインでは取得できません。</value>
+  </data>
+  <data name="Help_S12_WinClip" xml:space="preserve">
+    <value>&lt;strong&gt;（Windows）切り取りが反映されない・タイムアウトする&lt;/strong&gt;：Snipping Tool の「切り取り領域をクリップボードに自動コピー」をオンにしてください。</value>
+  </data>
+  <data name="Help_S12_WinDpi" xml:space="preserve">
+    <value>&lt;strong&gt;（Windows）全画面・ウィンドウキャプチャがずれる／撮れない&lt;/strong&gt;：高DPI（拡大表示）やマルチモニタ構成での既知の制約の可能性があります。範囲選択キャプチャもお試しください。</value>
+  </data>
+  <data name="Help_S12_WinSmartScreen" xml:space="preserve">
+    <value>&lt;strong&gt;（Windows）未署名の警告（SmartScreen）&lt;/strong&gt;：配布版は未署名のため、初回は「詳細情報 → 実行」で起動してください。</value>
+  </data>
+  <data name="Help_S12_MacScreen" xml:space="preserve">
+    <value>&lt;strong&gt;（macOS）画面が撮れない&lt;/strong&gt;：システム設定 → プライバシーとセキュリティ → 画面収録 でアプリを許可し、再起動してください。</value>
+  </data>
+  <data name="Account_Title" xml:space="preserve">
+    <value>アカウント</value>
+  </data>
+  <data name="Account_SignedInTitle" xml:space="preserve">
+    <value>サインイン中</value>
+  </data>
+  <data name="Account_AdminSuffix" xml:space="preserve">
+    <value>（管理者）</value>
+  </data>
+  <data name="Account_OcrUsageLabel" xml:space="preserve">
+    <value>OCR・翻訳の利用: </value>
+  </data>
+  <data name="Account_OcrAvailable" xml:space="preserve">
+    <value>利用できます</value>
+  </data>
+  <data name="Account_OcrNoPermission" xml:space="preserve">
+    <value>権限がありません</value>
+  </data>
+  <data name="Account_SignOutButton" xml:space="preserve">
+    <value>サインアウト</value>
+  </data>
+  <data name="Account_SignInTitle" xml:space="preserve">
+    <value>サインイン</value>
+  </data>
+  <data name="Account_SignInDescription" xml:space="preserve">
+    <value>OCR・翻訳を使うには Google でサインインしてください。 キャプチャ（画像の保存・編集）はサインインなしでも使えます。</value>
+  </data>
+  <data name="Account_SigningIn" xml:space="preserve">
+    <value>サインイン中…</value>
+  </data>
+  <data name="Account_SignInWithGoogle" xml:space="preserve">
+    <value>Google でサインイン</value>
+  </data>
+  <data name="Account_Err_RestoreFailed" xml:space="preserve">
+    <value>認証状態の復元に失敗しました: {0}</value>
+  </data>
+  <data name="Account_Err_SignInFailed" xml:space="preserve">
+    <value>サインインに失敗しました: {0}</value>
+  </data>
+  <data name="Codex_ConnectionHelp" xml:space="preserve">
+    <value>OCR・翻訳・画像分析には、Codex CLI と ChatGPT サインインが必要です。APIキーの入力は不要です。</value>
+  </data>
+  <data name="Codex_SignedIn" xml:space="preserve">
+    <value>このアプリで ChatGPT にサインイン済みです。</value>
+  </data>
+  <data name="Codex_SignedOut" xml:space="preserve">
+    <value>ChatGPT にサインインしてください。</value>
+  </data>
+  <data name="Codex_SignIn" xml:space="preserve">
+    <value>ChatGPT でサインイン</value>
+  </data>
+  <data name="Codex_CheckConnection" xml:space="preserve">
+    <value>接続を確認</value>
+  </data>
+  <data name="Codex_ConnectionFailed" xml:space="preserve">
+    <value>Codex の接続を確認できませんでした。{0}</value>
+  </data>
+  <data name="Codex_InstallCli" xml:space="preserve">
+    <value>Codex CLI のインストール手順</value>
+  </data>
+  <data name="Codex_BrowserFailed" xml:space="preserve">
+    <value>サインイン用のブラウザを開けませんでした。</value>
+  </data>
+  <data name="Codex_DefaultModel" xml:space="preserve">
+    <value>Codex の既定モデル</value>
+  </data>
+  <data name="Codex_ModelHelp" xml:space="preserve">
+    <value>既定では Codex の画像対応モデルを使用します。設定でモデル一覧を取得し、利用するモデルを選べます。</value>
+  </data>
+  <data name="Codex_ImageSend" xml:space="preserve">
+    <value>OCR・画像分析では画像、自動翻訳では認識したテキストが Codex に送信されます。</value>
+  </data>
+  <data name="AiProvider_Label" xml:space="preserve">
+    <value>AI プロバイダー</value>
+  </data>
+  <data name="AiProvider_ConnectionHelp" xml:space="preserve">
+    <value>OCR・翻訳・画像分析の接続先を選択できます（Codex CLI / Google Antigravity / Claude Code / Local LLM）。接続確認やサインイン管理は設定の「AI・モデル」から行えます。</value>
+  </data>
+  <data name="AiProvider_DefaultModel" xml:space="preserve">
+    <value>プロバイダーの既定モデル</value>
+  </data>
+  <data name="AiProvider_CustomModelLabel" xml:space="preserve">
+    <value>またはモデル名を直接入力（任意）</value>
+  </data>
+  <data name="AiProvider_CustomModelPlaceholder" xml:space="preserve">
+    <value>例: gemini-4-neon-high / sonnet / qwen2.5vl:7b</value>
+  </data>
+  <data name="AiProvider_ModelHelp" xml:space="preserve">
+    <value>選択した AI プロバイダー（Codex CLI / Google Antigravity / Claude Code / Local LLM）の画像対応モデルを使用します。設定でモデル一覧を取得または指定できます。</value>
+  </data>
+  <data name="AiProvider_ImageSend" xml:space="preserve">
+    <value>OCR・画像分析では画像、自動翻訳では認識したテキストが選択中の AI プロバイダーへ送信されます（Local LLM を選んだ場合はローカルサーバーのみへ送信されます）。</value>
+  </data>
+  <data name="Antigravity_ConnectionHelp" xml:space="preserve">
+    <value>Google Antigravity CLI（agy）経由で接続します。事前にターミナルで agy をインストールしてサインインしてください。</value>
+  </data>
+  <data name="Antigravity_Connected" xml:space="preserve">
+    <value>Google Antigravity に接続済みです（利用可能モデル: {0} 件）。</value>
+  </data>
+  <data name="Antigravity_InstallCli" xml:space="preserve">
+    <value>Google Antigravity の公式ドキュメント</value>
+  </data>
+  <data name="ClaudeCode_ConnectionHelp" xml:space="preserve">
+    <value>Claude Code CLI（claude）経由で接続します。事前にターミナルで "claude auth login" を完了してください。</value>
+  </data>
+  <data name="ClaudeCode_SignedIn" xml:space="preserve">
+    <value>Claude Code にサインイン済みです{0}。</value>
+  </data>
+  <data name="ClaudeCode_SignedOut" xml:space="preserve">
+    <value>Claude Code にサインインしていません。ターミナルで "claude auth login" を実行してください。</value>
+  </data>
+  <data name="ClaudeCode_InstallCli" xml:space="preserve">
+    <value>Claude Code の公式ドキュメント</value>
+  </data>
+  <data name="LocalLlm_ConnectionHelp" xml:space="preserve">
+    <value>Ollama・LM Studio・llama.cpp などの OpenAI 互換 API に接続します。OCR・画像分析には Vision 対応モデル（例: qwen2.5vl, gemma3, llava）が必要です。</value>
+  </data>
+  <data name="LocalLlm_BaseUrlLabel" xml:space="preserve">
+    <value>エンドポイント URL</value>
+  </data>
+  <data name="LocalLlm_BaseUrlHint" xml:space="preserve">
+    <value>OpenAI 互換のベース URL（例: http://localhost:11434/v1）。</value>
+  </data>
+  <data name="LocalLlm_ApiKeyLabel" xml:space="preserve">
+    <value>API キー（任意）</value>
+  </data>
+  <data name="LocalLlm_ApiKeyPlaceholder" xml:space="preserve">
+    <value>ローカルサーバーで認証不要な場合は空欄</value>
+  </data>
+  <data name="LocalLlm_Connected" xml:space="preserve">
+    <value>Local LLM に接続済みです（検出モデル: {0} 件）。</value>
+  </data>
+  <data name="Provider_ConnectionFailed" xml:space="preserve">
+    <value>接続を確認できませんでした。{0}</value>
+  </data>
+  <data name="Settings_Subtitle" xml:space="preserve">
+    <value>AI 接続・OCR・キャプチャ動作・表示設定をカテゴリごとに管理します。</value>
+  </data>
+  <data name="Settings_Tab_Ai" xml:space="preserve">
+    <value>AI・モデル</value>
+  </data>
+  <data name="Settings_Tab_Ai_Desc" xml:space="preserve">
+    <value>接続先・モデル選択</value>
+  </data>
+  <data name="Settings_Tab_Ocr" xml:space="preserve">
+    <value>OCR・翻訳</value>
+  </data>
+  <data name="Settings_Tab_Ocr_Desc" xml:space="preserve">
+    <value>自動認識・翻訳・プロンプト</value>
+  </data>
+  <data name="Settings_Tab_Capture" xml:space="preserve">
+    <value>キャプチャ・保存</value>
+  </data>
+  <data name="Settings_Tab_Capture_Desc" xml:space="preserve">
+    <value>ホットキー・自動保存・監視</value>
+  </data>
+  <data name="Settings_Tab_General" xml:space="preserve">
+    <value>一般</value>
+  </data>
+  <data name="Settings_Tab_General_Desc" xml:space="preserve">
+    <value>言語・自動起動・概要</value>
+  </data>
+  <data name="Settings_ProviderDesc_Codex" xml:space="preserve">
+    <value>ChatGPT サインイン（APIキー不要）</value>
+  </data>
+  <data name="Settings_ProviderDesc_Antigravity" xml:space="preserve">
+    <value>Google Antigravity CLI（agy）経由</value>
+  </data>
+  <data name="Settings_ProviderDesc_ClaudeCode" xml:space="preserve">
+    <value>Claude Code CLI（claude）経由</value>
+  </data>
+  <data name="Settings_ProviderDesc_LocalLlm" xml:space="preserve">
+    <value>Ollama / LM Studio 等（ローカル完結）</value>
+  </data>
+  <data name="Settings_ConnectionSection" xml:space="preserve">
+    <value>接続設定・ステータス</value>
+  </data>
+  <data name="Settings_OpenAccountPage" xml:space="preserve">
+    <value>アカウント画面でサインイン管理 →</value>
+  </data>
+  <data name="Settings_CheckingConnection" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="Settings_ShowApiKey" xml:space="preserve">
+    <value>表示</value>
+  </data>
+  <data name="Settings_HideApiKey" xml:space="preserve">
+    <value>隠す</value>
+  </data>
+  <data name="Settings_PromptPresetsLabel" xml:space="preserve">
+    <value>よく使う指示を追加:</value>
+  </data>
+  <data name="Settings_PromptPreset_Table" xml:space="preserve">
+    <value>表は Markdown 形式で整形する</value>
+  </data>
+  <data name="Settings_PromptPreset_HalfWidth" xml:space="preserve">
+    <value>英数字と記号は半角に統一する</value>
+  </data>
+  <data name="Settings_PromptPreset_Code" xml:space="preserve">
+    <value>コードのインデントと記号を正確に保つ</value>
+  </data>
+  <data name="Settings_HotkeyNotSet" xml:space="preserve">
+    <value>未設定</value>
+  </data>
+  <data name="Settings_HotkeyRecordHint" xml:space="preserve">
+    <value>入力欄をクリックして希望のキーを押すと即座に反映されます。</value>
+  </data>
+  <data name="Settings_OverviewSection" xml:space="preserve">
+    <value>現在の設定サマリー</value>
+  </data>
+  <data name="Settings_Status_On" xml:space="preserve">
+    <value>オン</value>
+  </data>
+  <data name="Settings_Status_Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="Settings_ReasoningEffortLabel" xml:space="preserve">
+    <value>推論強度（Reasoning Effort）</value>
+  </data>
+  <data name="Settings_ReasoningEffortDefault" xml:space="preserve">
+    <value>既定（自動）</value>
+  </data>
+  <data name="Settings_ReasoningEffortDefaultWithValue" xml:space="preserve">
+    <value>既定（{0}）</value>
+  </data>
+  <data name="Settings_ReasoningEffortHint" xml:space="preserve">
+    <value>モデル一覧を取得すると、選択モデルが対応する推論強度が自動反映されます。高いほど精度が上がりますが応答時間が長くなります。</value>
+  </data>
+  <data name="Settings_ReasoningEffortUnsupported" xml:space="preserve">
+    <value>選択中のモデルは推論強度の個別指定に対応していません（モデルの既定動作で実行されます）。</value>
+  </data>
+  <data name="Settings_ReasoningEffortMismatch" xml:space="preserve">
+    <value>現在の値「{0}」はこのモデルの対応候補に含まれていません。別の強度を選ぶか「既定」に戻してください。</value>
+  </data>
+  <data name="Settings_ReasoningEffortCustomPlaceholder" xml:space="preserve">
+    <value>任意の推論強度を直接入力（例: low / medium / high / xhigh）</value>
+  </data>
+  <data name="Settings_ModelSection" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Pre" xml:space="preserve">
+    <value>OpenAI APIキーは</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Strong" xml:space="preserve">
+    <value>管理者がサーバー側で設定</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Post" xml:space="preserve">
+    <value>します（このアプリには入力しません）。 OCR・翻訳・分析は backend 経由で実行され、利用にはサインインが必要です。</value>
+  </data>
+  <data name="Settings_ModelLabel" xml:space="preserve">
+    <value>モデル</value>
+  </data>
+  <data name="Settings_ModelDefaultHint" xml:space="preserve">
+    <value>既定: {0}。サーバーが許可するモデルから選べます。</value>
+  </data>
+  <data name="Settings_ModelFetching" xml:space="preserve">
+    <value>取得中…</value>
+  </data>
+  <data name="Settings_ModelFetchButton" xml:space="preserve">
+    <value>🔄 利用可能なモデルを取得</value>
+  </data>
+  <data name="Settings_ModelFetchHint" xml:space="preserve">
+    <value>サインイン済みの状態で押すと、サーバーが許可するモデル一覧から選べます。</value>
+  </data>
+  <data name="Settings_OcrSection" xml:space="preserve">
+    <value>OCR・翻訳</value>
+  </data>
+  <data name="Settings_AdditionalPromptLabel" xml:space="preserve">
+    <value>OCR時にAIへ追加したいプロンプト</value>
+  </data>
+  <data name="Settings_AdditionalPromptPlaceholder" xml:space="preserve">
+    <value>例: 表は崩さずに、数字は半角で出力してください</value>
+  </data>
+  <data name="Settings_AdditionalPromptHint" xml:space="preserve">
+    <value>認識指示に追記されます。空欄でも構いません。</value>
+  </data>
+  <data name="Settings_AutoOcrLabel" xml:space="preserve">
+    <value>キャプチャ後に自動でOCR（テキスト認識）を実行する</value>
+  </data>
+  <data name="Settings_AutoOcrHint" xml:space="preserve">
+    <value>オフにすると、範囲をキャプチャして画像だけをクリップボードと履歴に保存します（サインイン不要）。</value>
+  </data>
+  <data name="Settings_AutoTranslateLabel" xml:space="preserve">
+    <value>認識後に自動で翻訳する</value>
+  </data>
+  <data name="Settings_TargetLanguageLabel" xml:space="preserve">
+    <value>翻訳先の言語</value>
+  </data>
+  <data name="Settings_StartupSection" xml:space="preserve">
+    <value>スタートアップ</value>
+  </data>
+  <data name="Settings_StartupLabel" xml:space="preserve">
+    <value>Windows 起動時に自動的に起動する</value>
+  </data>
+  <data name="Settings_StartupHint" xml:space="preserve">
+    <value>Windows にサインインすると自動的に起動します。最小化するとシステムトレイに常駐します。</value>
+  </data>
+  <data name="Settings_CaptureSection" xml:space="preserve">
+    <value>キャプチャ・編集</value>
+  </data>
+  <data name="Settings_ClipboardMonitorLabel" xml:space="preserve">
+    <value>クリップボードの内容を自動で履歴に記録する</value>
+  </data>
+  <data name="Settings_ClipboardMonitorHint" xml:space="preserve">
+    <value>保存すると即座に反映されます。</value>
+  </data>
+  <data name="Settings_ClipboardMonitorMacNote" xml:space="preserve">
+    <value>（Macではアプリがアクティブな間のみ記録されます）</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorLabel" xml:space="preserve">
+    <value>キャプチャ後に自動で画像編集画面を起動する</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorHint" xml:space="preserve">
+    <value>オンにすると、範囲をキャプチャした直後に画像編集画面が開きます（既定: オフ）。</value>
+  </data>
+  <data name="Settings_HotkeyLabel" xml:space="preserve">
+    <value>キャプチャのショートカットキー（グローバル）</value>
+  </data>
+  <data name="Settings_HotkeyPlaceholder" xml:space="preserve">
+    <value>ここをクリックしてキーの組み合わせを押す</value>
+  </data>
+  <data name="Settings_HotkeyClear" xml:space="preserve">
+    <value>クリア</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Ctrl / Alt / Shift / {0} と通常キーを組み合わせてください。アプリが最小化中でも有効です。</value>
+  </data>
+  <data name="Settings_HotkeyPrintScreenHint" xml:space="preserve">
+    <value>Windows の既定は Print Screen 単独です。「クリア」でショートカットを無効にできます。</value>
+  </data>
+  <data name="Settings_AutoSaveHint" xml:space="preserve">
+    <value>変更は自動的に保存されます</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>✅ 保存しました</value>
+  </data>
+  <data name="Settings_Err_SignInRequired" xml:space="preserve">
+    <value>モデル一覧の取得にはサインインが必要です（キャプチャ画面でログインしてください）。</value>
+  </data>
+  <data name="Settings_Err_ModelFetchFailed" xml:space="preserve">
+    <value>モデル一覧の取得に失敗しました: {0}</value>
+  </data>
+  <data name="Settings_Err_HotkeyRegisterFailed" xml:space="preserve">
+    <value>このショートカットは登録できませんでした（他のアプリが使用中か、無効な組み合わせの可能性があります）。</value>
+  </data>
+  <data name="Settings_Err_SaveFailed" xml:space="preserve">
+    <value>保存に失敗しました: {0}</value>
+  </data>
+  <data name="Settings_Err_KeyNotUsable" xml:space="preserve">
+    <value>そのキーはショートカットに使用できません。</value>
+  </data>
+  <data name="Settings_Err_ModifierRequired" xml:space="preserve">
+    <value>Ctrl / Alt / Shift などの修飾キーと組み合わせてください。</value>
+  </data>
+  <data name="Settings_AutoSaveCapture" xml:space="preserve">
+    <value>キャプチャした画像を自動保存する</value>
+  </data>
+  <data name="Settings_AutoSaveCapture_Hint" xml:space="preserve">
+    <value>キャプチャのたびに、指定したフォルダへ画像ファイルを保存します。編集後の画像は保存されません（画像編集画面の「名前を付けて保存」をお使いください）。</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Label" xml:space="preserve">
+    <value>保存先フォルダ</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Placeholder" xml:space="preserve">
+    <value>フォルダのパス</value>
+  </data>
+  <data name="Settings_Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Label" xml:space="preserve">
+    <value>保存形式</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Png" xml:space="preserve">
+    <value>PNG（可逆・高品質）</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Jpeg" xml:space="preserve">
+    <value>JPEG（軽量）</value>
+  </data>
+  <data name="Settings_Err_FolderNotFound" xml:space="preserve">
+    <value>指定したフォルダが見つかりません。</value>
+  </data>
+  <data name="Settings_Err_FolderRequired" xml:space="preserve">
+    <value>保存先フォルダを指定してください。</value>
+  </data>
+  <data name="TargetLang_en" xml:space="preserve">
+    <value>英語</value>
+  </data>
+  <data name="TargetLang_ja" xml:space="preserve">
+    <value>日本語</value>
+  </data>
+  <data name="TargetLang_zh-Hans" xml:space="preserve">
+    <value>中国語（簡体）</value>
+  </data>
+  <data name="TargetLang_ko" xml:space="preserve">
+    <value>韓国語</value>
+  </data>
+  <data name="TargetLang_th" xml:space="preserve">
+    <value>タイ語</value>
+  </data>
+  <data name="TargetLang_vi" xml:space="preserve">
+    <value>ベトナム語</value>
+  </data>
+  <data name="TargetLang_id" xml:space="preserve">
+    <value>インドネシア語</value>
+  </data>
+  <data name="TargetLang_ru" xml:space="preserve">
+    <value>ロシア語</value>
+  </data>
+  <data name="TargetLang_zh-Hant-TW" xml:space="preserve">
+    <value>中国語（繁体・台湾）</value>
+  </data>
+  <data name="Admin_PageTitle" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Admin_Checking" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="Admin_Heading" xml:space="preserve">
+    <value>管理者画面</value>
+  </data>
+  <data name="Admin_OpenAiKeyTitle" xml:space="preserve">
+    <value>OpenAI APIキー</value>
+  </data>
+  <data name="Admin_OpenAiKeyDesc" xml:space="preserve">
+    <value>サーバーに暗号化して保存されます。保存後は再表示されません（設定済みかどうかのみ表示）。</value>
+  </data>
+  <data name="Admin_Configured" xml:space="preserve">
+    <value>設定済み</value>
+  </data>
+  <data name="Admin_Saving" xml:space="preserve">
+    <value>保存中…</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>保存</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="Admin_Loading" xml:space="preserve">
+    <value>読み込み中…</value>
+  </data>
+  <data name="Admin_ColEmail" xml:space="preserve">
+    <value>メール</value>
+  </data>
+  <data name="Admin_ColName" xml:space="preserve">
+    <value>名前</value>
+  </data>
+  <data name="Admin_ColAdmin" xml:space="preserve">
+    <value>管理者</value>
+  </data>
+  <data name="Admin_RevokeAdmin" xml:space="preserve">
+    <value>管理者解除</value>
+  </data>
+  <data name="Admin_MakeAdmin" xml:space="preserve">
+    <value>管理者にする</value>
+  </data>
+  <data name="Admin_Err_LoadFailed" xml:space="preserve">
+    <value>読み込みに失敗しました: {0}</value>
+  </data>
+  <data name="Admin_Err_EnterKey" xml:space="preserve">
+    <value>キーを入力してください。</value>
+  </data>
+  <data name="Admin_Saved" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="Admin_Err_SaveFailed" xml:space="preserve">
+    <value>保存に失敗しました: {0}</value>
+  </data>
+  <data name="Admin_Err_UpdateFailed" xml:space="preserve">
+    <value>更新に失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Title" xml:space="preserve">
+    <value>画像エディタ</value>
+  </data>
+  <data name="Editor_Tab_DefaultPrefix" xml:space="preserve">
+    <value>画像</value>
+  </data>
+  <data name="Editor_Tab_NewTitle" xml:space="preserve">
+    <value>新しいタブを追加</value>
+  </data>
+  <data name="Editor_Tab_NewFromClipboard" xml:space="preserve">
+    <value>📋 新規タブ</value>
+  </data>
+  <data name="Editor_Tab_NewFromClipboardTitle" xml:space="preserve">
+    <value>クリップボードの画像を新しいタブで開く</value>
+  </data>
+  <data name="Editor_Tab_CloseTitle" xml:space="preserve">
+    <value>このタブを閉じる</value>
+  </data>
+  <data name="Editor_Tab_FinishLayerFirst" xml:space="preserve">
+    <value>レイヤー編集を確定またはキャンセルしてからタブを操作してください。</value>
+  </data>
+  <data name="Editor_Tab_LimitReached" xml:space="preserve">
+    <value>同時に開けるタブの上限（{0} 件）に達しました。不要なタブを閉じてください。</value>
+  </data>
+  <data name="Editor_Tab_NewTab" xml:space="preserve">
+    <value>新しいタブ</value>
+  </data>
+  <data name="Editor_Tab_SourceCapture" xml:space="preserve">
+    <value>キャプチャ {0}</value>
+  </data>
+  <data name="Editor_Tab_SourceClipboard" xml:space="preserve">
+    <value>クリップボード {0}</value>
+  </data>
+  <data name="Editor_Tab_RenameHint" xml:space="preserve">
+    <value>ダブルクリックで名前変更</value>
+  </data>
+  <data name="Editor_Tab_CloseConfirm_Title" xml:space="preserve">
+    <value>タブを閉じますか？</value>
+  </data>
+  <data name="Editor_Tab_CloseConfirm_Message" xml:space="preserve">
+    <value>「{0}」を閉じますか？閉じると編集内容は失われます。</value>
+  </data>
+  <data name="Editor_Tab_CloseConfirm_WithAnnotations" xml:space="preserve">
+    <value>「{0}」には {1} 件の注釈があります。閉じると編集内容は失われます。</value>
+  </data>
+  <data name="Editor_Tab_CloseConfirm_Empty" xml:space="preserve">
+    <value>「{0}」を閉じますか？</value>
+  </data>
+  <data name="Editor_Tab_CloseConfirm_Ok" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Editor_Empty_Title" xml:space="preserve">
+    <value>編集する画像を開きましょう</value>
+  </data>
+  <data name="Editor_Empty_Tip_Undo" xml:space="preserve">
+    <value>Ctrl+Z で元に戻す</value>
+  </data>
+  <data name="Editor_Empty_Tip_Pan" xml:space="preserve">
+    <value>Space + ドラッグで移動</value>
+  </data>
+  <data name="Editor_Empty_Tip_Delete" xml:space="preserve">
+    <value>Delete で選択削除</value>
+  </data>
+  <data name="Editor_Crop_Hint" xml:space="preserve">
+    <value>切り抜く範囲を画像上でドラッグして囲んでください</value>
+  </data>
+  <data name="Editor_Emoji_Pick" xml:space="preserve">
+    <value>絵文字を選ぶ</value>
+  </data>
+  <data name="Editor_Status_Annotations" xml:space="preserve">
+    <value>注釈 {0} 件</value>
+  </data>
+  <data name="Editor_Status_PanHint" xml:space="preserve">
+    <value>Space + ドラッグで移動</value>
+  </data>
+  <data name="Editor_NoImage_Before" xml:space="preserve">
+    <value>編集する画像がありません。</value>
+  </data>
+  <data name="Editor_NoImage_CaptureLink" xml:space="preserve">
+    <value>キャプチャ画面</value>
+  </data>
+  <data name="Editor_NoImage_After" xml:space="preserve">
+    <value>でキャプチャして「編集」を押すか、クリップボードにある画像をそのまま編集できます。</value>
+  </data>
+  <data name="Editor_EditClipboard" xml:space="preserve">
+    <value>📋🖊️ クリップボード画像を編集</value>
+  </data>
+  <data name="Editor_EditClipboard_Title" xml:space="preserve">
+    <value>クリップボードにある画像を画像編集で開きます</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>↶ 元に戻す</value>
+  </data>
+  <data name="Editor_Undo_Title" xml:space="preserve">
+    <value>元に戻す（⌘Z / Ctrl+Z）</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>↷ やり直す</value>
+  </data>
+  <data name="Editor_Redo_Title" xml:space="preserve">
+    <value>やり直す（⌘Y / Ctrl+Y）</value>
+  </data>
+  <data name="Editor_ClearAll" xml:space="preserve">
+    <value>全消去</value>
+  </data>
+  <data name="Editor_ZoomOut" xml:space="preserve">
+    <value>縮小</value>
+  </data>
+  <data name="Editor_ZoomIn" xml:space="preserve">
+    <value>拡大</value>
+  </data>
+  <data name="Editor_ZoomFit" xml:space="preserve">
+    <value>画面に合わせる</value>
+  </data>
+  <data name="Editor_Hand" xml:space="preserve">
+    <value>✋ 手のひら</value>
+  </data>
+  <data name="Editor_Hand_Title" xml:space="preserve">
+    <value>ハンドツール（移動）。拡大表示中に有効。スペースキーを押している間も一時的に移動できます。</value>
+  </data>
+  <data name="Editor_Ai_Menu" xml:space="preserve">
+    <value>🤖 AI ▾</value>
+  </data>
+  <data name="Editor_Ai_SignInRequired_Title" xml:space="preserve">
+    <value>OCR・分析を使うにはサインインが必要です（キャプチャ画面）</value>
+  </data>
+  <data name="Editor_Ai_SendToOcr" xml:space="preserve">
+    <value>🔤 OCRに送る</value>
+  </data>
+  <data name="Editor_Ai_Analyze" xml:space="preserve">
+    <value>🧠 AIに詳しく分析（md をコピー）</value>
+  </data>
+  <data name="Editor_Copy" xml:space="preserve">
+    <value>📋 コピー</value>
+  </data>
+  <data name="Editor_PasteImage" xml:space="preserve">
+    <value>🖼️ 画像を貼り付け</value>
+  </data>
+  <data name="Editor_PasteImage_Title" xml:space="preserve">
+    <value>クリップボードの画像をレイヤーとして重ねます</value>
+  </data>
+  <data name="Editor_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Editor_Layer_Editing" xml:space="preserve">
+    <value>🖼️ 画像レイヤー編集中</value>
+  </data>
+  <data name="Editor_Layer_Transform" xml:space="preserve">
+    <value>↔ 移動・サイズ変更</value>
+  </data>
+  <data name="Editor_Layer_Erase" xml:space="preserve">
+    <value>🧽 消しゴム</value>
+  </data>
+  <data name="Editor_Layer_EraseSize" xml:space="preserve">
+    <value>消しゴムサイズ</value>
+  </data>
+  <data name="Editor_Layer_Commit" xml:space="preserve">
+    <value>✅ 確定</value>
+  </data>
+  <data name="Editor_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Editor_Select_Hint" xml:space="preserve">
+    <value>注釈をクリック（または右クリック）で選択、Shift+クリックで複数選択 → ドラッグで移動できます。</value>
+  </data>
+  <data name="Editor_Select_Hint_Selected" xml:space="preserve">
+    <value>（選択中：Deleteキーで削除）</value>
+  </data>
+  <data name="Editor_Select_MultiCount" xml:space="preserve">
+    <value>{0} 件選択中</value>
+  </data>
+  <data name="Editor_Rotation" xml:space="preserve">
+    <value>回転</value>
+  </data>
+  <data name="Editor_Rotate_Left90" xml:space="preserve">
+    <value>左に90°</value>
+  </data>
+  <data name="Editor_Rotate_Right90" xml:space="preserve">
+    <value>右に90°</value>
+  </data>
+  <data name="Editor_Rotate_Reset" xml:space="preserve">
+    <value>0°に戻す</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="Editor_Width" xml:space="preserve">
+    <value>太さ</value>
+  </data>
+  <data name="Editor_Fill" xml:space="preserve">
+    <value>塗りつぶし</value>
+  </data>
+  <data name="Editor_Arrow_Head" xml:space="preserve">
+    <value>矢じり</value>
+  </data>
+  <data name="Editor_Arrow_EndOnly" xml:space="preserve">
+    <value>終点のみ</value>
+  </data>
+  <data name="Editor_Arrow_StartOnly" xml:space="preserve">
+    <value>始点のみ</value>
+  </data>
+  <data name="Editor_Arrow_Both" xml:space="preserve">
+    <value>両端</value>
+  </data>
+  <data name="Editor_Arrow_Tip" xml:space="preserve">
+    <value>末端</value>
+  </data>
+  <data name="Editor_Arrow_Triangle30" xml:space="preserve">
+    <value>三角（30°）</value>
+  </data>
+  <data name="Editor_Arrow_Triangle45" xml:space="preserve">
+    <value>三角（45°）</value>
+  </data>
+  <data name="Editor_Arrow_FilledCircle" xml:space="preserve">
+    <value>● 黒丸</value>
+  </data>
+  <data name="Editor_Arrow_OpenCircle" xml:space="preserve">
+    <value>○ 白丸</value>
+  </data>
+  <data name="Editor_Arrow_Square" xml:space="preserve">
+    <value>■ 四角</value>
+  </data>
+  <data name="Editor_Text_Color" xml:space="preserve">
+    <value>文字色</value>
+  </data>
+  <data name="Editor_Text_Size" xml:space="preserve">
+    <value>文字サイズ</value>
+  </data>
+  <data name="Editor_Highlight_Color" xml:space="preserve">
+    <value>蛍光色</value>
+  </data>
+  <data name="Editor_Highlight_Rainbow_Title" xml:space="preserve">
+    <value>虹色（OneNote 虹色ペン）</value>
+  </data>
+  <data name="Editor_Opacity" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="Editor_Step_Size" xml:space="preserve">
+    <value>大きさ</value>
+  </data>
+  <data name="Editor_Step_BgColor" xml:space="preserve">
+    <value>背景色</value>
+  </data>
+  <data name="Editor_Mosaic_Granularity" xml:space="preserve">
+    <value>粒度</value>
+  </data>
+  <data name="Editor_Emoji_Size" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="Editor_Crop_Apply" xml:space="preserve">
+    <value>✂️ トリミング確定</value>
+  </data>
+  <data name="Editor_Tool_Select" xml:space="preserve">
+    <value>選択・移動</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>矩形</value>
+  </data>
+  <data name="Editor_Tool_Ellipse" xml:space="preserve">
+    <value>楕円</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>矢印</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>線</value>
+  </data>
+  <data name="Editor_Tool_Freehand" xml:space="preserve">
+    <value>フリーハンド</value>
+  </data>
+  <data name="Editor_Tool_FreehandHighlight" xml:space="preserve">
+    <value>蛍光ペン（手書き）</value>
+  </data>
+  <data name="Editor_Tool_Highlight" xml:space="preserve">
+    <value>ハイライト（矩形）</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>テキスト</value>
+  </data>
+  <data name="Editor_Tool_Emoji" xml:space="preserve">
+    <value>絵文字</value>
+  </data>
+  <data name="Editor_Tool_Step" xml:space="preserve">
+    <value>採番ステップ</value>
+  </data>
+  <data name="Editor_Tool_Mosaic" xml:space="preserve">
+    <value>モザイク</value>
+  </data>
+  <data name="Editor_Tool_Crop" xml:space="preserve">
+    <value>トリミング</value>
+  </data>
+  <data name="Editor_Err_InitFailed" xml:space="preserve">
+    <value>エディタの初期化に失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Err_NoClipboardImage" xml:space="preserve">
+    <value>クリップボードに画像がありません。画像をコピーしてからお試しください。</value>
+  </data>
+  <data name="Editor_Err_ClipboardLoadFailed" xml:space="preserve">
+    <value>クリップボード画像の読み込みに失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Err_CropTooSmall" xml:space="preserve">
+    <value>トリミング範囲が小さすぎます。</value>
+  </data>
+  <data name="Editor_Status_Cropped" xml:space="preserve">
+    <value>✅ トリミングしました</value>
+  </data>
+  <data name="Editor_Err_CropFailed" xml:space="preserve">
+    <value>トリミングに失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Err_ExportFailed" xml:space="preserve">
+    <value>画像の書き出しに失敗しました。</value>
+  </data>
+  <data name="Editor_Status_Copied" xml:space="preserve">
+    <value>✅ クリップボードにコピーしました</value>
+  </data>
+  <data name="Editor_Err_CopyFailed" xml:space="preserve">
+    <value>クリップボードへのコピーに失敗しました。</value>
+  </data>
+  <data name="Editor_Err_CopyFailedEx" xml:space="preserve">
+    <value>コピーに失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Err_OcrHandoffFailed" xml:space="preserve">
+    <value>OCRへの受け渡しに失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Err_AiSignInRequired" xml:space="preserve">
+    <value>AI分析を使うにはサインインが必要です（キャプチャ画面でログインしてください）。</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzing" xml:space="preserve">
+    <value>AIが画像を分析中…</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzed" xml:space="preserve">
+    <value>✅ 分析結果（Markdown）をクリップボードにコピーしました</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailed" xml:space="preserve">
+    <value>分析に失敗しました。</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailedEx" xml:space="preserve">
+    <value>AI分析に失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Err_LayerAddFailed" xml:space="preserve">
+    <value>画像レイヤーの追加に失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Status_ImagePasted" xml:space="preserve">
+    <value>✅ 画像を貼り付けました</value>
+  </data>
+  <data name="Editor_Err_LayerCommitFailed" xml:space="preserve">
+    <value>レイヤーの確定に失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Web_NoImage_OpenLink" xml:space="preserve">
+    <value>画像を開く</value>
+  </data>
+  <data name="Editor_Web_NoImage_After" xml:space="preserve">
+    <value>からファイルを選ぶか、クリップボードから貼り付けてください。</value>
+  </data>
+  <data name="Admin_LogsTitle" xml:space="preserve">
+    <value>ログ</value>
+  </data>
+  <data name="Admin_LogsDesc" xml:space="preserve">
+    <value>サーバのログファイルを表示・ダウンロードします。</value>
+  </data>
+  <data name="Admin_LogsColFile" xml:space="preserve">
+    <value>ファイル名</value>
+  </data>
+  <data name="Admin_LogsColSize" xml:space="preserve">
+    <value>サイズ</value>
+  </data>
+  <data name="Admin_LogsColModified" xml:space="preserve">
+    <value>最終更新</value>
+  </data>
+  <data name="Admin_LogsDownload" xml:space="preserve">
+    <value>ダウンロード</value>
+  </data>
+  <data name="Admin_LogsRefresh" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Admin_LogsEmpty" xml:space="preserve">
+    <value>ログファイルがありません。</value>
+  </data>
+  <data name="Admin_Err_LogsLoadFailed" xml:space="preserve">
+    <value>ログの読み込みに失敗しました: {0}</value>
+  </data>
+  <data name="Editor_Text_Font" xml:space="preserve">
+    <value>フォント</value>
+  </data>
+  <data name="Editor_Font_Gothic" xml:space="preserve">
+    <value>ゴシック</value>
+  </data>
+  <data name="Editor_Font_Mincho" xml:space="preserve">
+    <value>明朝</value>
+  </data>
+  <data name="Editor_Font_Serif" xml:space="preserve">
+    <value>セリフ（欧文）</value>
+  </data>
+  <data name="Editor_Font_Mono" xml:space="preserve">
+    <value>等幅</value>
+  </data>
+  <data name="Editor_Font_Hand" xml:space="preserve">
+    <value>手書き風</value>
+  </data>
+  <data name="Editor_Font_Impact" xml:space="preserve">
+    <value>インパクト</value>
+  </data>
+  <data name="Editor_Text_Bg" xml:space="preserve">
+    <value>背景色</value>
+  </data>
+  <data name="Editor_BringToFront" xml:space="preserve">
+    <value>最前面へ</value>
+  </data>
+  <data name="Editor_BringToFront_Title" xml:space="preserve">
+    <value>選択したオブジェクトを最前面に移動します</value>
+  </data>
+  <data name="Editor_SaveAs" xml:space="preserve">
+    <value>💾 名前を付けて保存</value>
+  </data>
+  <data name="Editor_SaveAs_Title" xml:space="preserve">
+    <value>ファイル名と保存先を指定して画像を保存します</value>
+  </data>
+  <data name="Editor_SaveAs_Png" xml:space="preserve">
+    <value>PNG で保存</value>
+  </data>
+  <data name="Editor_SaveAs_Jpeg" xml:space="preserve">
+    <value>JPEG で保存</value>
+  </data>
+  <data name="Editor_Status_Saved" xml:space="preserve">
+    <value>保存しました</value>
+  </data>
+  <data name="Editor_Err_SaveFailed" xml:space="preserve">
+    <value>保存に失敗しました: {0}</value>
+  </data>
+  <data name="Nav_LiveAnalysis" xml:space="preserve">
+    <value>随時分析</value>
+  </data>
+  <data name="Live_Title" xml:space="preserve">
+    <value>随時分析</value>
+  </data>
+  <data name="Live_Tab_AddTitle" xml:space="preserve">
+    <value>新しい分析タブを追加</value>
+  </data>
+  <data name="Live_Tab_CloseTitle" xml:space="preserve">
+    <value>このタブと履歴を削除</value>
+  </data>
+  <data name="Live_Tab_RenameHint" xml:space="preserve">
+    <value>ダブルクリックでタブ名を変更</value>
+  </data>
+  <data name="Live_Empty_Title" xml:space="preserve">
+    <value>分析タブがありません</value>
+  </data>
+  <data name="Live_Empty_Desc" xml:space="preserve">
+    <value>タブを追加し、監視したい画面エリアを四角で囲んで随時 AI 分析を開始できます。</value>
+  </data>
+  <data name="Live_Empty_AddButton" xml:space="preserve">
+    <value>＋ 新しい分析タブを追加</value>
+  </data>
+  <data name="Live_UnsupportedPlatform" xml:space="preserve">
+    <value>画面の四角囲み範囲設定・随時監視は Windows デスクトップ版で動作します。</value>
+  </data>
+  <data name="Live_Region_SetButton" xml:space="preserve">
+    <value>📐 分析範囲を設定</value>
+  </data>
+  <data name="Live_Region_Selecting" xml:space="preserve">
+    <value>範囲を選択中…</value>
+  </data>
+  <data name="Live_Region_NotSet" xml:space="preserve">
+    <value>分析範囲：未設定</value>
+  </data>
+  <data name="Live_Region_PreviewEmpty" xml:space="preserve">
+    <value>分析範囲を設定するとここにプレビューが表示されます</value>
+  </data>
+  <data name="Live_Monitor_Start" xml:space="preserve">
+    <value>▶ 監視開始</value>
+  </data>
+  <data name="Live_Monitor_Stop" xml:space="preserve">
+    <value>⏹ 監視停止</value>
+  </data>
+  <data name="Live_AnalyzeNow" xml:space="preserve">
+    <value>⚡ 今すぐ1回分析</value>
+  </data>
+  <data name="Live_Status_Idle" xml:space="preserve">
+    <value>待機中</value>
+  </data>
+  <data name="Live_Status_Monitoring" xml:space="preserve">
+    <value>監視中（画面変化を検知）</value>
+  </data>
+  <data name="Live_Status_Analyzing" xml:space="preserve">
+    <value>AI分析中…</value>
+  </data>
+  <data name="Live_Status_Error" xml:space="preserve">
+    <value>エラー</value>
+  </data>
+  <data name="Live_LastChecked" xml:space="preserve">
+    <value>最終確認: {0}</value>
+  </data>
+  <data name="Live_LastAnalyzed" xml:space="preserve">
+    <value>最終分析: {0}</value>
+  </data>
+  <data name="Live_Prompt_Label" xml:space="preserve">
+    <value>AI分析指示文</value>
+  </data>
+  <data name="Live_Prompt_Placeholder" xml:space="preserve">
+    <value>画面の内容をどのように分析するか指示文を入力してください（Markdown 形式で出力されます）</value>
+  </data>
+  <data name="Live_Interval_Label" xml:space="preserve">
+    <value>AI分析最短時間間隔</value>
+  </data>
+  <data name="Live_Interval_Unit" xml:space="preserve">
+    <value>秒</value>
+  </data>
+  <data name="Live_Interval_Hint" xml:space="preserve">
+    <value>画面変化があっても、この秒数以内は連続して AI 分析しません（1〜86400 秒）</value>
+  </data>
+  <data name="Live_Interval_HoursMinutes" xml:space="preserve">
+    <value>換算（時間：分）: {0}</value>
+  </data>
+  <data name="Live_Countdown_Remaining" xml:space="preserve">
+    <value>⏱ 次回分析まで {0}</value>
+  </data>
+  <data name="Live_Countdown_Ready" xml:space="preserve">
+    <value>⏱ 次回分析待機中（残り 00:00:00）</value>
+  </data>
+  <data name="Live_Settings_Saved" xml:space="preserve">
+    <value>設定を保存しました</value>
+  </data>
+  <data name="Live_History_Heading" xml:space="preserve">
+    <value>AI分析履歴</value>
+  </data>
+  <data name="Live_History_Count" xml:space="preserve">
+    <value>{0} 件</value>
+  </data>
+  <data name="Live_History_SearchPlaceholder" xml:space="preserve">
+    <value>分析結果を検索…</value>
+  </data>
+  <data name="Live_History_ClearAll" xml:space="preserve">
+    <value>このタブの履歴を削除</value>
+  </data>
+  <data name="Live_History_Empty" xml:space="preserve">
+    <value>まだ分析履歴がありません。分析範囲を設定して「監視開始」または「今すぐ1回分析」を押してください。</value>
+  </data>
+  <data name="Live_History_NoMatch" xml:space="preserve">
+    <value>検索条件に一致する履歴はありません。</value>
+  </data>
+  <data name="Live_History_ShowRawMd" xml:space="preserve">
+    <value>MD原文</value>
+  </data>
+  <data name="Live_History_ShowRendered" xml:space="preserve">
+    <value>整形表示</value>
+  </data>
+  <data name="Live_History_CopyMd" xml:space="preserve">
+    <value>📋 コピー</value>
+  </data>
+  <data name="Live_History_Copied" xml:space="preserve">
+    <value>コピー済み</value>
+  </data>
+  <data name="Live_History_OpenEditor" xml:space="preserve">
+    <value>✏️ 編集</value>
+  </data>
+  <data name="Live_History_Delete" xml:space="preserve">
+    <value>削除</value>
+  </data>
+  <data name="Live_History_ImageAlt" xml:space="preserve">
+    <value>分析時のキャプチャ画像</value>
+  </data>
+  <data name="Live_History_ZoomHint" xml:space="preserve">
+    <value>クリックで拡大表示</value>
+  </data>
+  <data name="Live_Modal_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Live_LocalNoChangeSkipped" xml:space="preserve">
+    <value>変化なし（ローカル判定・AIスキップ: {0}回）</value>
+  </data>
+  <data name="Live_LocalBaselineReady" xml:space="preserve">
+    <value>基準取得済み（画面変化までAI待機）</value>
+  </data>
+  <data name="Live_History_ColId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Live_History_ColTime" xml:space="preserve">
+    <value>時刻</value>
+  </data>
+  <data name="Live_History_ColImage" xml:space="preserve">
+    <value>画面</value>
+  </data>
+  <data name="Live_History_ColResult" xml:space="preserve">
+    <value>AI分析結果（MD）</value>
+  </data>
+  <data name="Live_History_ColActions" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Settings_ThemeSection" xml:space="preserve">
+    <value>テーマ（外観）</value>
+  </data>
+  <data name="Settings_ThemeHelp" xml:space="preserve">
+    <value>デスクトップ全体の配色とサイドバースタイルを切り替えます（再起動不要で即座に反映）。</value>
+  </data>
+  <data name="Settings_ThemeLabel" xml:space="preserve">
+    <value>テーマ</value>
+  </data>
+  <data name="Settings_Theme_IndigoTeal" xml:space="preserve">
+    <value>Indigo &amp; Teal</value>
+  </data>
+  <data name="Settings_Theme_IndigoTeal_Desc" xml:space="preserve">
+    <value>既定・インディゴ主色＋AI/監視にティールを配したモダン構成</value>
+  </data>
+  <data name="Settings_Theme_StudioSlate" xml:space="preserve">
+    <value>Studio Slate</value>
+  </data>
+  <data name="Settings_Theme_StudioSlate_Desc" xml:space="preserve">
+    <value>濃紺スレート・サイドバー＋ロイヤルブルーの堅実な構成</value>
+  </data>
+  <data name="Settings_Theme_FluentLight" xml:space="preserve">
+    <value>Fluent Light</value>
+  </data>
+  <data name="Settings_Theme_FluentLight_Desc" xml:space="preserve">
+    <value>Windows 11 風の明るいライト系サイドバーで軽快に統一</value>
+  </data>
+  <data name="Settings_Theme_DarkStudio" xml:space="preserve">
+    <value>Dark Studio</value>
+  </data>
+  <data name="Settings_Theme_DarkStudio_Desc" xml:space="preserve">
+    <value>画像編集・長時間監視で目が疲れにくいフルダークモード</value>
+  </data>
+  <data name="Capture_PreviewTitle" xml:space="preserve">
+    <value>キャプチャ画像</value>
+  </data>
+  <data name="Capture_CopyImageButton" xml:space="preserve">
+    <value>画像をコピー</value>
+  </data>
+  <data name="Capture_CopyTextButton" xml:space="preserve">
+    <value>コピー</value>
+  </data>
+  <data name="Capture_CopiedButton" xml:space="preserve">
+    <value>コピー済み</value>
+  </data>
+  <data name="Capture_CharsCount" xml:space="preserve">
+    <value>{0} 文字</value>
+  </data>
+  <data name="Capture_ReOcrButton" xml:space="preserve">
+    <value>再認識</value>
+  </data>
+  <data name="Capture_EmptyHintTitle" xml:space="preserve">
+    <value>画面の範囲を選ぶだけで OCR・翻訳・コピーまで完了</value>
+  </data>
+  <data name="Capture_EmptyHintDesc" xml:space="preserve">
+    <value>上の「範囲を選択してキャプチャ」またはグローバルホットキーから開始できます。認識後はそのまま画像編集へ送ることもできます。</value>
+  </data>
+  <data name="History_Subtitle" xml:space="preserve">
+    <value>キャプチャ結果とクリップボードの記録を検索・絞り込みし、ワンクリックで再コピーできます。</value>
+  </data>
+  <data name="History_OpenEditor" xml:space="preserve">
+    <value>画像編集</value>
+  </data>
+  <data name="Help_SearchPlaceholder" xml:space="preserve">
+    <value>ヘルプ内を検索…</value>
+  </data>
+  <data name="Help_TocTitle" xml:space="preserve">
+    <value>目次</value>
+  </data>
+  <data name="Help_Highlight_CaptureTitle" xml:space="preserve">
+    <value>3種類のキャプチャ</value>
+  </data>
+  <data name="Help_Highlight_CaptureDesc" xml:space="preserve">
+    <value>範囲選択・全画面・ウィンドウキャプチャをホットキーですぐ起動。</value>
+  </data>
+  <data name="Help_Highlight_OcrTitle" xml:space="preserve">
+    <value>AI 文字認識 &amp; 自動翻訳</value>
+  </data>
+  <data name="Help_Highlight_OcrDesc" xml:space="preserve">
+    <value>選択プロバイダーで高精度 OCR し自動でクリップボードへコピー。</value>
+  </data>
+  <data name="Help_Highlight_StudioTitle" xml:space="preserve">
+    <value>画像編集 &amp; 随時分析</value>
+  </data>
+  <data name="Help_Highlight_StudioDesc" xml:space="preserve">
+    <value>注釈・モザイク編集や指定範囲の自動監視・Markdown 分析に対応。</value>
+  </data>
+  <data name="Help_NoMatch" xml:space="preserve">
+    <value>条件に一致するヘルプ項目が見つかりませんでした。</value>
+  </data>
+  <data name="Capture_FrameLabel" xml:space="preserve">
+    <value>枠線・影</value>
+  </data>
+  <data name="Capture_Frame_None" xml:space="preserve">
+    <value>原図</value>
+  </data>
+  <data name="Capture_Frame_Shadow" xml:space="preserve">
+    <value>影</value>
+  </data>
+  <data name="Capture_Frame_Border" xml:space="preserve">
+    <value>枠線</value>
+  </data>
+  <data name="Capture_Frame_Strength" xml:space="preserve">
+    <value>強度</value>
+  </data>
+  <data name="Capture_Frame_Color" xml:space="preserve">
+    <value>色</value>
+  </data>
+  <data name="Capture_Frame_AlwaysApply" xml:space="preserve">
+    <value>毎回適用</value>
+  </data>
+  <data name="Capture_Frame_AlwaysApplyTooltip" xml:space="preserve">
+    <value>オンにすると、毎回のキャプチャ時に自動的に影または枠線を適用します</value>
+  </data>
+  <data name="Capture_Frame_F5Hint" xml:space="preserve">
+    <value>範囲選択中に F5 で画面更新、F5 長押しでリアルタイム画面を確認して離した瞬間を撮影できます（選択範囲は保持されます）。</value>
+  </data>
+  <data name="Capture_RegionModeLabel" xml:space="preserve">
+    <value>範囲選択モード</value>
+  </data>
+  <data name="Capture_RegionMode_Annotate" xml:space="preserve">
+    <value>注釈メニュー</value>
+  </data>
+  <data name="Capture_RegionMode_InstantCopy" xml:space="preserve">
+    <value>直接コピー</value>
+  </data>
+  <data name="Capture_RegionMode_AnnotateTooltip" xml:space="preserve">
+    <value>選択枠の下に注釈メニュー・F5更新・編集バーを表示します</value>
+  </data>
+  <data name="Capture_RegionMode_InstantCopyTooltip" xml:space="preserve">
+    <value>範囲を囲んだ直後に画像をそのままクリップボードへコピーします</value>
+  </data>
+  <data name="Settings_ProviderDesc_OpenAiApi" xml:space="preserve">
+    <value>OpenAI / OpenRouter / Groq 等（API Key 直接接続）</value>
+  </data>
+  <data name="Settings_ProviderDesc_AnthropicApi" xml:space="preserve">
+    <value>Anthropic Claude API（API Key 直接接続）</value>
+  </data>
+  <data name="Settings_ProviderDesc_GeminiApi" xml:space="preserve">
+    <value>Google Gemini API（API Key 直接接続）</value>
+  </data>
+  <data name="OpenAiApi_ConnectionHelp" xml:space="preserve">
+    <value>OpenAI 公式 API または OpenAI 互換 API（OpenRouter / Groq / xAI 等）へ API キーで直接接続します。CLI のインストールは不要です。</value>
+  </data>
+  <data name="AnthropicApi_ConnectionHelp" xml:space="preserve">
+    <value>Anthropic Claude Messages API へ API キーで直接接続します。CLI のインストールは不要です。</value>
+  </data>
+  <data name="GeminiApi_ConnectionHelp" xml:space="preserve">
+    <value>Google Gemini API（AI Studio）へ API キーで直接接続します。CLI のインストールは不要です。</value>
+  </data>
+  <data name="ApiKey_KeyLabel" xml:space="preserve">
+    <value>API キー</value>
+  </data>
+  <data name="ApiKey_SecureStoreHint" xml:space="preserve">
+    <value>API キーはこの端末のセキュアストレージへ保存され、選択したプロバイダーへの通信にのみ使用されます。</value>
+  </data>
+  <data name="ApiKey_BaseUrlHint" xml:space="preserve">
+    <value>通常は既定 URL のままで構いません。互換サービスや社内プロキシを使う場合のみ変更してください。</value>
+  </data>
+  <data name="ApiKey_PlaintextFallbackNotice" xml:space="preserve">
+    <value>OS のセキュアストレージを利用できない環境のため、API キーはアプリ設定領域へフォールバック保存されています。</value>
+  </data>
+  <data name="ApiKey_Connected" xml:space="preserve">
+    <value>{0} に接続済みです（利用可能モデル: {1} 件）。</value>
+  </data>
+  <data name="ApiKey_GetKey_OpenAi" xml:space="preserve">
+    <value>OpenAI API キーを取得</value>
+  </data>
+  <data name="ApiKey_GetKey_Anthropic" xml:space="preserve">
+    <value>Anthropic Console でキーを取得</value>
+  </data>
+  <data name="ApiKey_GetKey_Gemini" xml:space="preserve">
+    <value>Google AI Studio でキーを取得</value>
+  </data>
+</root>

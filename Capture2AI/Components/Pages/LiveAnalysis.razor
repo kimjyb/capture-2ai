@@ -1,0 +1,1097 @@
+@page "/live-analysis"
+@implements IDisposable
+@inject LiveAnalysisCoordinatorService Coordinator
+@inject IClipboardMonitor ClipboardMonitor
+@inject EditorSessionService EditorSession
+@inject NavigationManager Nav
+@inject IStringLocalizer<AppStrings> L
+@inject ILogger<LiveAnalysis> Logger
+
+<div class="live-root">
+    @* 最上部タブバー（複数タブ・ダブルクリックで名称変更・ステータス表示・追加/削除） *@
+    <div class="live-toolbar-top">
+        <strong class="live-top-title">@L["Live_Title"]</strong>
+        <div class="live-tab-strip" role="tablist" aria-label="@L["Live_Title"]">
+            @foreach (var tab in tabs)
+            {
+                var isActive = tab.Config.Id == activeTab?.Config.Id;
+                var isRenaming = renamingTabId == tab.Config.Id;
+                <div class="live-tab @(isActive ? "active" : "")"
+                     role="tab"
+                     aria-selected="@isActive.ToString().ToLowerInvariant()"
+                     @key="tab.Config.Id"
+                     @onclick="() => SwitchTabAsync(tab.Config.Id)">
+                    <span class="live-status-dot @StatusDotClass(tab)" title="@StatusLabel(tab)"></span>
+                    @if (isRenaming)
+                    {
+                        <input type="text"
+                               class="live-tab-rename-input"
+                               maxlength="@LiveAnalysisTabConfig.MaxTitleLength"
+                               @bind="renamingTitle"
+                               @bind:event="oninput"
+                               @onkeydown="OnRenameKeyDownAsync"
+                               @onblur="CommitRenameTabAsync"
+                               @onclick:stopPropagation="true" />
+                    }
+                    else
+                    {
+                        <span class="live-tab-title"
+                              title="@($"{tab.Config.Title} ({L["Live_Tab_RenameHint"]})")"
+                              @ondblclick="() => BeginRenameTab(tab)"
+                              @ondblclick:stopPropagation="true">@tab.Config.Title</span>
+                    }
+                    @if (tab.HistoryCount > 0)
+                    {
+                        <span class="live-tab-badge">@tab.HistoryCount</span>
+                    }
+                    <button type="button"
+                            class="live-tab-close"
+                            title="@L["Live_Tab_CloseTitle"]"
+                            aria-label="@L["Live_Tab_CloseTitle"]"
+                            @onclick="() => CloseTabAsync(tab.Config.Id)"
+                            @onclick:stopPropagation="true">×</button>
+                </div>
+            }
+            <button type="button"
+                    class="live-tab-add"
+                    title="@L["Live_Tab_AddTitle"]"
+                    aria-label="@L["Live_Tab_AddTitle"]"
+                    disabled="@(tabs.Count >= LiveAnalysisCoordinatorService.MaxTabs)"
+                    @onclick="AddTabAsync">＋</button>
+        </div>
+    </div>
+
+    @if (loading)
+    {
+        <div class="live-empty-state">
+            <p class="text-muted">Loading…</p>
+        </div>
+    }
+    else if (activeTab is null)
+    {
+        <div class="live-empty-state">
+            <div class="live-empty-card">
+                <div class="live-empty-icon">📡</div>
+                <h2 class="live-empty-title">@L["Live_Empty_Title"]</h2>
+                <p class="live-empty-desc">@L["Live_Empty_Desc"]</p>
+                <button type="button" class="btn btn-primary" @onclick="AddTabAsync">
+                    @L["Live_Empty_AddButton"]
+                </button>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="live-workspace">
+            @if (!Coordinator.IsRegionCaptureSupported)
+            {
+                <div class="alert alert-warning py-2 px-3 mb-3 small">
+                    @L["Live_UnsupportedPlatform"]
+                </div>
+            }
+
+            @* 1. 操作・設定パネル *@
+            <section class="live-config-card">
+                <div class="live-action-row">
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm"
+                            disabled="@(!Coordinator.IsRegionCaptureSupported || selectingRegion || activeTab.IsMonitoring)"
+                            @onclick="SelectRegionAsync">
+                        @(selectingRegion ? L["Live_Region_Selecting"] : L["Live_Region_SetButton"])
+                    </button>
+
+                    @if (activeTab.Config.Region is { IsValid: true } reg)
+                    {
+                        <span class="live-region-chip" title="@reg.FormatDisplay()">
+                            📍 @reg.FormatDisplay()
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="live-region-chip is-unset">@L["Live_Region_NotSet"]</span>
+                    }
+
+                    <div class="live-action-spacer"></div>
+
+                    @if (activeTab.IsMonitoring)
+                    {
+                        <button type="button" class="btn btn-danger btn-sm" @onclick="StopMonitoringAsync">
+                            @L["Live_Monitor_Stop"]
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button"
+                                class="btn btn-success btn-sm"
+                                disabled="@(!CanStartMonitoring(activeTab))"
+                                @onclick="StartMonitoringAsync">
+                            @L["Live_Monitor_Start"]
+                        </button>
+                    }
+
+                    <button type="button"
+                            class="btn btn-outline-secondary btn-sm"
+                            disabled="@(!CanAnalyzeNow(activeTab))"
+                            @onclick="AnalyzeNowAsync">
+                        @L["Live_AnalyzeNow"]
+                    </button>
+                </div>
+
+                <div class="live-status-row">
+                    <span class="badge @StatusBadgeClass(activeTab)">@StatusLabel(activeTab)</span>
+                    @if (activeTab.IsMonitoring)
+                    {
+                        var remaining = LiveAnalysisTimeFormatter.GetRemainingCooldown(activeTab.NextEligibleAtUtc, DateTimeOffset.UtcNow);
+                        if (remaining > TimeSpan.Zero)
+                        {
+                            <span class="live-countdown-chip is-counting">
+                                @string.Format(L["Live_Countdown_Remaining"], LiveAnalysisTimeFormatter.FormatCountdown(remaining))
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="live-countdown-chip is-ready">
+                                @L["Live_Countdown_Ready"]
+                            </span>
+                        }
+                    }
+                    @if (activeTab.IsMonitoring && activeTab.SkippedNoChangeCount > 0)
+                    {
+                        <span class="live-local-chip">@string.Format(L["Live_LocalNoChangeSkipped"], activeTab.SkippedNoChangeCount)</span>
+                    }
+                    else if (activeTab.IsMonitoring && activeTab.HasBaseline && !activeTab.IsAnalyzing)
+                    {
+                        <span class="live-local-chip">@L["Live_LocalBaselineReady"]</span>
+                    }
+                    @if (activeTab.LastCheckedAtUtc is { } checkedAt)
+                    {
+                        <span class="live-meta-text">@string.Format(L["Live_LastChecked"], checkedAt.LocalDateTime.ToString("HH:mm:ss"))</span>
+                    }
+                    @if (activeTab.LastAnalyzedAtUtc is { } analyzedAt)
+                    {
+                        <span class="live-meta-text">@string.Format(L["Live_LastAnalyzed"], analyzedAt.LocalDateTime.ToString("HH:mm:ss"))</span>
+                    }
+                    @if (savedNotice)
+                    {
+                        <span class="live-saved-badge">✓ @L["Live_Settings_Saved"]</span>
+                    }
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(actionError ?? activeTab.LastError))
+                {
+                    <div class="alert alert-danger py-2 px-3 mt-2 mb-0 small">
+                        @(actionError ?? activeTab.LastError)
+                    </div>
+                }
+
+                <div class="live-settings-grid">
+                    @* 範囲プレビュー *@
+                    <div class="live-preview-box">
+                        @if (previewDataUrl is not null)
+                        {
+                            <img src="@previewDataUrl" alt="@L["Live_History_ImageAlt"]" class="live-preview-img" />
+                        }
+                        else
+                        {
+                            <div class="live-preview-placeholder">
+                                @L["Live_Region_PreviewEmpty"]
+                            </div>
+                        }
+                    </div>
+
+                    @* AI 分析指示文 & 最短時間間隔 *@
+                    <div class="live-inputs-col">
+                        <div class="mb-2">
+                            <label class="form-label form-label-sm fw-semibold mb-1" for="livePromptInput">
+                                @L["Live_Prompt_Label"]
+                            </label>
+                            <textarea id="livePromptInput"
+                                      class="form-control form-control-sm"
+                                      rows="3"
+                                      placeholder="@L["Live_Prompt_Placeholder"]"
+                                      @bind="promptDraft"
+                                      @bind:event="oninput"
+                                      @onchange="SavePromptAsync"></textarea>
+                        </div>
+
+                        <div class="live-interval-row">
+                            <label class="form-label form-label-sm fw-semibold mb-0" for="liveIntervalInput">
+                                @L["Live_Interval_Label"]
+                            </label>
+                            <div class="input-group input-group-sm live-interval-group">
+                                <input id="liveIntervalInput"
+                                       type="number"
+                                       class="form-control"
+                                       min="@LiveAnalysisTabConfig.MinAllowedIntervalSeconds"
+                                       max="@LiveAnalysisTabConfig.MaxAllowedIntervalSeconds"
+                                       @bind="intervalDraft"
+                                       @bind:event="oninput"
+                                       @onchange="SaveIntervalAsync" />
+                                <span class="input-group-text">@L["Live_Interval_Unit"]</span>
+                            </div>
+                            <span class="live-interval-converted">
+                                @string.Format(L["Live_Interval_HoursMinutes"], LiveAnalysisTimeFormatter.FormatHoursMinutes(intervalDraft, L["Live_Interval_Unit"].Value))
+                            </span>
+                            <span class="text-muted small">@L["Live_Interval_Hint"]</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            @* 2. ローカル DB 分析履歴一覧 *@
+            <section class="live-history-section">
+                <div class="live-history-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <h5 class="mb-0">@L["Live_History_Heading"]</h5>
+                        <span class="badge bg-secondary">@string.Format(L["Live_History_Count"], filteredHistory.Count)</span>
+                    </div>
+                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                        <input type="search"
+                               class="form-control form-control-sm live-history-search"
+                               placeholder="@L["Live_History_SearchPlaceholder"]"
+                               @bind="historySearch"
+                               @bind:event="oninput"
+                               @bind:after="ApplyHistoryFilter" />
+                        @if (historyRecords.Count > 0)
+                        {
+                            <button type="button"
+                                    class="btn btn-outline-danger btn-sm"
+                                    @onclick="ClearTabHistoryAsync">
+                                @L["Live_History_ClearAll"]
+                            </button>
+                        }
+                    </div>
+                </div>
+
+                @if (historyRecords.Count == 0)
+                {
+                    <div class="live-history-empty text-muted">
+                        @L["Live_History_Empty"]
+                    </div>
+                }
+                else if (filteredHistory.Count == 0)
+                {
+                    <div class="live-history-empty text-muted">
+                        @L["Live_History_NoMatch"]
+                    </div>
+                }
+                else
+                {
+                    <div class="live-history-table-wrap">
+                        <table class="live-history-table">
+                            <thead>
+                                <tr>
+                                    <th class="col-id">@L["Live_History_ColId"]</th>
+                                    <th class="col-time">@L["Live_History_ColTime"]</th>
+                                    <th class="col-image">@L["Live_History_ColImage"]</th>
+                                    <th class="col-result">@L["Live_History_ColResult"]</th>
+                                    <th class="col-actions">@L["Live_History_ColActions"]</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in filteredHistory)
+                                {
+                                    var showRaw = rawMarkdownIds.Contains(item.Id);
+                                    var thumbUrl = GetThumbSrc(item);
+                                    <tr @key="item.Id">
+                                        <td class="col-id" title="@item.Id">
+                                            <span class="live-id-pill">#@item.SeqId</span>
+                                        </td>
+                                        <td class="col-time">
+                                            <div class="live-history-time">@item.AnalyzedAtUtc.LocalDateTime.ToString("yyyy/MM/dd HH:mm:ss")</div>
+                                            <div class="live-history-dim">@($"{item.RegionWidth}×{item.RegionHeight}px")</div>
+                                            @if (!string.IsNullOrWhiteSpace(item.ProviderName))
+                                            {
+                                                <span class="live-history-provider">@item.ProviderName</span>
+                                            }
+                                            @if (copiedHistoryId == item.Id)
+                                            {
+                                                <div><span class="badge bg-success mt-1">@L["Live_History_Copied"]</span></div>
+                                            }
+                                        </td>
+                                        <td class="col-image">
+                                            <div class="live-history-thumb-wrap"
+                                                 title="@L["Live_History_ZoomHint"]"
+                                                 @onclick="() => OpenImageModalAsync(item)">
+                                                @if (!string.IsNullOrEmpty(thumbUrl))
+                                                {
+                                                    <img src="@thumbUrl" alt="@L["Live_History_ImageAlt"]" class="live-history-thumb" loading="lazy" />
+                                                }
+                                                else
+                                                {
+                                                    <div class="live-history-thumb-placeholder">🖼️</div>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td class="col-result">
+                                            <div class="live-history-md-wrap">
+                                                @if (showRaw)
+                                                {
+                                                    <pre class="live-md-raw">@item.ResultMarkdown</pre>
+                                                }
+                                                else
+                                                {
+                                                    <div class="live-md-rendered">
+                                                        @((MarkupString)MarkdownHtmlRenderer.ToSafeHtml(item.ResultMarkdown, Logger))
+                                                    </div>
+                                                }
+                                            </div>
+                                        </td>
+                                        <td class="col-actions">
+                                            <div class="live-action-stack">
+                                                <button type="button"
+                                                        class="btn btn-outline-secondary btn-xs"
+                                                        @onclick="() => ToggleRawMarkdown(item.Id)">
+                                                    @(showRaw ? L["Live_History_ShowRendered"] : L["Live_History_ShowRawMd"])
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-outline-primary btn-xs"
+                                                        @onclick="() => CopyMarkdownAsync(item)">
+                                                    @L["Live_History_CopyMd"]
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-outline-secondary btn-xs"
+                                                        @onclick="() => OpenHistoryImageInEditorAsync(item)">
+                                                    @L["Live_History_OpenEditor"]
+                                                </button>
+                                                <button type="button"
+                                                        class="btn btn-outline-danger btn-xs"
+                                                        @onclick="() => DeleteHistoryItemAsync(item.Id)">
+                                                    @L["Live_History_Delete"]
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </section>
+        </div>
+    }
+</div>
+
+@* 画像拡大モーダル *@
+@if (modalImageSrc is not null)
+{
+    <div class="live-modal-backdrop" @onclick="CloseImageModal">
+        <div class="live-modal-dialog" @onclick:stopPropagation="true">
+            <div class="live-modal-header">
+                <span>@modalImageCaption</span>
+                <button type="button" class="btn btn-sm btn-outline-secondary" @onclick="CloseImageModal">
+                    @L["Live_Modal_Close"]
+                </button>
+            </div>
+            <div class="live-modal-body">
+                <img src="@modalImageSrc" alt="@L["Live_History_ImageAlt"]" class="live-modal-img" />
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private bool loading = true;
+    private bool disposed;
+    private bool selectingRegion;
+    private bool savedNotice;
+    private string? actionError;
+
+    private IReadOnlyList<LiveAnalysisTabViewState> tabs = [];
+    private LiveAnalysisTabViewState? activeTab;
+    private string? loadedTabId;
+    private string promptDraft = string.Empty;
+    private int intervalDraft = LiveAnalysisTabConfig.DefaultMinIntervalSeconds;
+    private byte[]? lastPreviewBytes;
+    private string? previewDataUrl;
+
+    private string? renamingTabId;
+    private string renamingTitle = string.Empty;
+
+    private IReadOnlyList<LiveAnalysisHistoryRecord> historyRecords = [];
+    private List<LiveAnalysisHistoryRecord> filteredHistory = [];
+    private string historySearch = string.Empty;
+    private readonly HashSet<string> rawMarkdownIds = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, string> thumbCache = new(StringComparer.Ordinal);
+    private readonly HashSet<string> thumbLoading = new(StringComparer.Ordinal);
+
+    private string? copiedHistoryId;
+    private CancellationTokenSource? copyBadgeCts;
+    private CancellationTokenSource? savedNoticeCts;
+    private CancellationTokenSource? countdownCts;
+
+    private string? modalImageSrc;
+    private string modalImageCaption = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            StageLog.System(Logger, "LiveAnalysis.OnInitializedAsync starting.");
+            Coordinator.StateChanged += OnCoordinatorStateChanged;
+            Coordinator.HistoryChanged += OnCoordinatorHistoryChanged;
+
+            await Coordinator.InitializeAsync();
+            SyncFromCoordinator();
+            await LoadActiveTabHistoryAsync();
+
+            countdownCts = new CancellationTokenSource();
+            _ = RunCountdownTickerAsync(countdownCts.Token);
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.OnInitializedAsync failed.");
+            actionError = ex.Message;
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+
+    private void SyncFromCoordinator()
+    {
+        try
+        {
+            tabs = Coordinator.GetTabViewStates();
+            activeTab = Coordinator.GetActiveTabViewState();
+
+            if (activeTab is not null)
+            {
+                if (loadedTabId != activeTab.Config.Id)
+                {
+                    loadedTabId = activeTab.Config.Id;
+                    promptDraft = activeTab.Config.Prompt;
+                    intervalDraft = activeTab.Config.MinIntervalSeconds;
+                    actionError = null;
+                }
+
+                if (!ReferenceEquals(lastPreviewBytes, activeTab.LatestPreviewPng))
+                {
+                    lastPreviewBytes = activeTab.LatestPreviewPng;
+                    previewDataUrl = lastPreviewBytes is { Length: > 0 }
+                        ? $"data:image/png;base64,{Convert.ToBase64String(lastPreviewBytes)}"
+                        : null;
+                }
+            }
+            else
+            {
+                loadedTabId = null;
+                promptDraft = string.Empty;
+                intervalDraft = LiveAnalysisTabConfig.DefaultMinIntervalSeconds;
+                lastPreviewBytes = null;
+                previewDataUrl = null;
+            }
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.SyncFromCoordinator failed.");
+        }
+    }
+
+    private async Task LoadActiveTabHistoryAsync()
+    {
+        try
+        {
+            if (activeTab is null)
+            {
+                historyRecords = [];
+                filteredHistory = [];
+                return;
+            }
+
+            var tabId = activeTab.Config.Id;
+            historyRecords = await Coordinator.GetHistoryAsync(tabId);
+
+            var alive = historyRecords.Select(r => r.Id).ToHashSet(StringComparer.Ordinal);
+            foreach (var staleKey in thumbCache.Keys.Where(k => !alive.Contains(k)).ToList())
+                thumbCache.Remove(staleKey);
+
+            // プレビュー未生成だが履歴があれば最新履歴画像をプレビュー表示に活用
+            if (previewDataUrl is null && historyRecords.Count > 0)
+            {
+                var latestPath = Coordinator.GetImagePath(historyRecords[0]);
+                if (latestPath is not null && File.Exists(latestPath))
+                {
+                    var bytes = await File.ReadAllBytesAsync(latestPath);
+                    previewDataUrl = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
+                }
+            }
+
+            ApplyHistoryFilter();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.LoadActiveTabHistoryAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private void ApplyHistoryFilter()
+    {
+        try
+        {
+            var term = historySearch?.Trim();
+            if (string.IsNullOrEmpty(term))
+            {
+                filteredHistory = historyRecords.ToList();
+                return;
+            }
+
+            filteredHistory = historyRecords
+                .Where(r =>
+                    r.SeqId.ToString().Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || $"#{r.SeqId}".Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || r.Id.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || r.ResultMarkdown.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || r.PromptUsed.Contains(term, StringComparison.OrdinalIgnoreCase)
+                    || r.AnalyzedAtUtc.LocalDateTime.ToString("yyyy/MM/dd HH:mm:ss").Contains(term, StringComparison.OrdinalIgnoreCase))
+                .ToList();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.ApplyHistoryFilter failed.");
+        }
+    }
+
+    private void OnCoordinatorStateChanged(object? sender, EventArgs e)
+    {
+        if (disposed)
+            return;
+
+        _ = InvokeAsync(() =>
+        {
+            try
+            {
+                if (disposed)
+                    return;
+                SyncFromCoordinator();
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+                StageLog.Error(Logger, ex, "LiveAnalysis.OnCoordinatorStateChanged UI refresh failed.");
+            }
+        });
+    }
+
+    private void OnCoordinatorHistoryChanged(object? sender, string changedTabId)
+    {
+        if (disposed)
+            return;
+
+        _ = InvokeAsync(async () =>
+        {
+            try
+            {
+                if (disposed)
+                    return;
+                SyncFromCoordinator();
+                if (activeTab?.Config.Id == changedTabId)
+                    await LoadActiveTabHistoryAsync();
+                StateHasChanged();
+            }
+            catch (Exception ex)
+            {
+                StageLog.Error(Logger, ex, "LiveAnalysis.OnCoordinatorHistoryChanged reload failed.");
+            }
+        });
+    }
+
+    private async Task SwitchTabAsync(string tabId)
+    {
+        try
+        {
+            actionError = null;
+            renamingTabId = null;
+            if (Coordinator.SelectTab(tabId))
+            {
+                SyncFromCoordinator();
+                await LoadActiveTabHistoryAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.SwitchTabAsync failed for {TabId}.", tabId);
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task AddTabAsync()
+    {
+        try
+        {
+            actionError = null;
+            await Coordinator.AddTabAsync();
+            SyncFromCoordinator();
+            await LoadActiveTabHistoryAsync();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.AddTabAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task CloseTabAsync(string tabId)
+    {
+        try
+        {
+            actionError = null;
+            await Coordinator.CloseTabAsync(tabId);
+            SyncFromCoordinator();
+            await LoadActiveTabHistoryAsync();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.CloseTabAsync failed for {TabId}.", tabId);
+            actionError = ex.Message;
+        }
+    }
+
+    private void BeginRenameTab(LiveAnalysisTabViewState tab)
+    {
+        try
+        {
+            renamingTabId = tab.Config.Id;
+            renamingTitle = tab.Config.Title;
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.BeginRenameTab failed.");
+        }
+    }
+
+    private async Task OnRenameKeyDownAsync(KeyboardEventArgs e)
+    {
+        try
+        {
+            if (e.Key == "Enter")
+                await CommitRenameTabAsync();
+            else if (e.Key == "Escape")
+                renamingTabId = null;
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.OnRenameKeyDownAsync failed.");
+        }
+    }
+
+    private async Task CommitRenameTabAsync()
+    {
+        try
+        {
+            var targetId = renamingTabId;
+            var newTitle = renamingTitle;
+            renamingTabId = null;
+            if (targetId is not null && !string.IsNullOrWhiteSpace(newTitle))
+            {
+                await Coordinator.RenameTabAsync(targetId, newTitle);
+                SyncFromCoordinator();
+            }
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.CommitRenameTabAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task SelectRegionAsync()
+    {
+        if (activeTab is null || selectingRegion)
+            return;
+
+        selectingRegion = true;
+        actionError = null;
+        try
+        {
+            await Coordinator.SelectRegionInteractiveAsync(activeTab.Config.Id);
+            SyncFromCoordinator();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.SelectRegionAsync failed.");
+            actionError = ex.Message;
+        }
+        finally
+        {
+            selectingRegion = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task StartMonitoringAsync()
+    {
+        if (activeTab is null)
+            return;
+
+        actionError = null;
+        try
+        {
+            await FlushDraftSettingsAsync();
+            await Coordinator.StartMonitoringAsync(activeTab.Config.Id);
+            SyncFromCoordinator();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.StartMonitoringAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task StopMonitoringAsync()
+    {
+        if (activeTab is null)
+            return;
+
+        actionError = null;
+        try
+        {
+            await Coordinator.StopMonitoringAsync(activeTab.Config.Id);
+            SyncFromCoordinator();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.StopMonitoringAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task AnalyzeNowAsync()
+    {
+        if (activeTab is null)
+            return;
+
+        actionError = null;
+        try
+        {
+            await FlushDraftSettingsAsync();
+            await Coordinator.AnalyzeNowAsync(activeTab.Config.Id);
+            SyncFromCoordinator();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.AnalyzeNowAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task FlushDraftSettingsAsync()
+    {
+        if (activeTab is null)
+            return;
+        if (promptDraft != activeTab.Config.Prompt)
+            await Coordinator.UpdatePromptAsync(activeTab.Config.Id, promptDraft);
+        var clamped = LiveAnalysisTabConfig.ClampInterval(intervalDraft);
+        if (clamped != activeTab.Config.MinIntervalSeconds)
+        {
+            intervalDraft = clamped;
+            await Coordinator.UpdateMinIntervalAsync(activeTab.Config.Id, clamped);
+        }
+    }
+
+    private async Task SavePromptAsync(ChangeEventArgs e)
+    {
+        if (activeTab is null)
+            return;
+
+        actionError = null;
+        try
+        {
+            promptDraft = e.Value?.ToString() ?? promptDraft;
+            await Coordinator.UpdatePromptAsync(activeTab.Config.Id, promptDraft);
+            await ShowSavedNoticeAsync();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.SavePromptAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task SaveIntervalAsync(ChangeEventArgs e)
+    {
+        if (activeTab is null)
+            return;
+
+        actionError = null;
+        try
+        {
+            if (int.TryParse(e.Value?.ToString(), out var parsed))
+                intervalDraft = LiveAnalysisTabConfig.ClampInterval(parsed);
+            else
+                intervalDraft = LiveAnalysisTabConfig.ClampInterval(intervalDraft);
+            await Coordinator.UpdateMinIntervalAsync(activeTab.Config.Id, intervalDraft);
+            await ShowSavedNoticeAsync();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.SaveIntervalAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task DeleteHistoryItemAsync(string historyId)
+    {
+        if (activeTab is null)
+            return;
+
+        actionError = null;
+        try
+        {
+            await Coordinator.DeleteHistoryItemAsync(activeTab.Config.Id, historyId);
+            await LoadActiveTabHistoryAsync();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.DeleteHistoryItemAsync failed for {HistoryId}.", historyId);
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task ClearTabHistoryAsync()
+    {
+        if (activeTab is null)
+            return;
+
+        actionError = null;
+        try
+        {
+            await Coordinator.ClearTabHistoryAsync(activeTab.Config.Id);
+            await LoadActiveTabHistoryAsync();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.ClearTabHistoryAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private void ToggleRawMarkdown(string historyId)
+    {
+        try
+        {
+            if (!rawMarkdownIds.Add(historyId))
+                rawMarkdownIds.Remove(historyId);
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.ToggleRawMarkdown failed.");
+        }
+    }
+
+    private async Task CopyMarkdownAsync(LiveAnalysisHistoryRecord item)
+    {
+        try
+        {
+            await Clipboard.Default.SetTextAsync(item.ResultMarkdown);
+            ClipboardMonitor.SuppressNextText(item.ResultMarkdown);
+            copiedHistoryId = item.Id;
+            StateHasChanged();
+
+            copyBadgeCts?.Cancel();
+            copyBadgeCts?.Dispose();
+            copyBadgeCts = new CancellationTokenSource();
+            var token = copyBadgeCts.Token;
+            await Task.Delay(1500, token);
+            if (!token.IsCancellationRequested && !disposed)
+            {
+                copiedHistoryId = null;
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.CopyMarkdownAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task OpenHistoryImageInEditorAsync(LiveAnalysisHistoryRecord item)
+    {
+        try
+        {
+            var path = Coordinator.GetImagePath(item);
+            if (path is null || !File.Exists(path))
+                return;
+
+            var png = await File.ReadAllBytesAsync(path);
+            EditorSession.Load(png, $"{item.TabTitle} {item.AnalyzedAtUtc.LocalDateTime:HH:mm:ss}");
+            Nav.NavigateTo("/editor");
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.OpenHistoryImageInEditorAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private async Task OpenImageModalAsync(LiveAnalysisHistoryRecord item)
+    {
+        try
+        {
+            var path = Coordinator.GetImagePath(item);
+            if (path is null || !File.Exists(path))
+                return;
+
+            var bytes = await File.ReadAllBytesAsync(path);
+            modalImageSrc = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
+            modalImageCaption = $"{item.TabTitle} — {item.AnalyzedAtUtc.LocalDateTime:yyyy/MM/dd HH:mm:ss} ({item.RegionWidth}×{item.RegionHeight}px)";
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.OpenImageModalAsync failed.");
+            actionError = ex.Message;
+        }
+    }
+
+    private void CloseImageModal()
+    {
+        modalImageSrc = null;
+        modalImageCaption = string.Empty;
+    }
+
+    private string GetThumbSrc(LiveAnalysisHistoryRecord item)
+    {
+        if (thumbCache.TryGetValue(item.Id, out var cached))
+            return cached;
+
+        if (thumbLoading.Add(item.Id))
+            _ = LoadThumbAsync(item);
+        return string.Empty;
+    }
+
+    private async Task LoadThumbAsync(LiveAnalysisHistoryRecord item)
+    {
+        string src = string.Empty;
+        try
+        {
+            var path = Coordinator.GetThumbPath(item);
+            if (path is null || !File.Exists(path))
+                path = Coordinator.GetImagePath(item);
+
+            if (path is not null && File.Exists(path))
+            {
+                var bytes = await File.ReadAllBytesAsync(path);
+                src = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
+            }
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.LoadThumbAsync failed for {HistoryId}.", item.Id);
+            src = string.Empty;
+        }
+        finally
+        {
+            thumbLoading.Remove(item.Id);
+        }
+
+        if (!string.IsNullOrEmpty(src) && !disposed)
+        {
+            thumbCache[item.Id] = src;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task ShowSavedNoticeAsync()
+    {
+        try
+        {
+            savedNotice = true;
+            StateHasChanged();
+            savedNoticeCts?.Cancel();
+            savedNoticeCts?.Dispose();
+            savedNoticeCts = new CancellationTokenSource();
+            var token = savedNoticeCts.Token;
+            await Task.Delay(1400, token);
+            if (!token.IsCancellationRequested && !disposed)
+            {
+                savedNotice = false;
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.ShowSavedNoticeAsync failed.");
+        }
+    }
+
+    private bool CanStartMonitoring(LiveAnalysisTabViewState tab) =>
+        Coordinator.IsRegionCaptureSupported && tab.Config.Region is { IsValid: true } && !selectingRegion;
+
+    private bool CanAnalyzeNow(LiveAnalysisTabViewState tab) =>
+        Coordinator.IsRegionCaptureSupported && tab.Config.Region is { IsValid: true } && !tab.IsAnalyzing && !selectingRegion;
+
+    private string StatusLabel(LiveAnalysisTabViewState tab) => tab.RunState switch
+    {
+        LiveAnalysisRunState.Analyzing => L["Live_Status_Analyzing"],
+        LiveAnalysisRunState.Monitoring => L["Live_Status_Monitoring"],
+        LiveAnalysisRunState.Error => L["Live_Status_Error"],
+        _ => L["Live_Status_Idle"],
+    };
+
+    private static string StatusBadgeClass(LiveAnalysisTabViewState tab) => tab.RunState switch
+    {
+        LiveAnalysisRunState.Analyzing => "bg-primary",
+        LiveAnalysisRunState.Monitoring => "bg-success",
+        LiveAnalysisRunState.Error => "bg-danger",
+        _ => "bg-secondary",
+    };
+
+    private static string StatusDotClass(LiveAnalysisTabViewState tab) => tab.RunState switch
+    {
+        LiveAnalysisRunState.Analyzing => "is-analyzing",
+        LiveAnalysisRunState.Monitoring => "is-monitoring",
+        LiveAnalysisRunState.Error => "is-error",
+        _ => "is-idle",
+    };
+
+    private async Task RunCountdownTickerAsync(CancellationToken token)
+    {
+        try
+        {
+            using var timer = new PeriodicTimer(TimeSpan.FromMilliseconds(500));
+            while (await timer.WaitForNextTickAsync(token))
+            {
+                if (disposed)
+                    break;
+                if (activeTab?.IsMonitoring == true)
+                    await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.RunCountdownTickerAsync failed.");
+        }
+    }
+
+    public void Dispose()
+    {
+        try
+        {
+            disposed = true;
+            Coordinator.StateChanged -= OnCoordinatorStateChanged;
+            Coordinator.HistoryChanged -= OnCoordinatorHistoryChanged;
+            countdownCts?.Cancel();
+            countdownCts?.Dispose();
+            copyBadgeCts?.Cancel();
+            copyBadgeCts?.Dispose();
+            savedNoticeCts?.Cancel();
+            savedNoticeCts?.Dispose();
+        }
+        catch (Exception ex)
+        {
+            StageLog.Error(Logger, ex, "LiveAnalysis.Dispose failed.");
+        }
+    }
+}

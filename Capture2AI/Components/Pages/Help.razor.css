@@ -1,0 +1,297 @@
+/* ヘルプ画面 */
+
+.help-shell {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding-bottom: 2.5rem;
+}
+
+.help-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--ctc-border);
+}
+
+.help-header-main {
+    min-width: 0;
+    flex: 1 1 320px;
+}
+
+.help-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.25rem 0;
+    color: var(--ctc-text);
+}
+
+.help-subtitle {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--ctc-text-muted);
+    line-height: 1.5;
+}
+
+.help-header-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.help-version-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.28rem 0.72rem;
+    border-radius: 999px;
+    background: var(--ctc-surface);
+    border: 1px solid var(--ctc-border);
+    color: var(--ctc-text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.help-version-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--ctc-primary);
+}
+
+.help-search-wrap {
+    position: relative;
+    width: 220px;
+}
+
+.help-search-ico {
+    position: absolute;
+    left: 0.65rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ctc-text-muted);
+    pointer-events: none;
+}
+
+.help-search-input {
+    padding-left: 2rem;
+    height: 34px;
+}
+
+/* 3枚ハイライトカード */
+.help-highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+}
+
+.help-highlight-card {
+    background: var(--ctc-surface);
+    border: 1px solid var(--ctc-border);
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
+    box-shadow: var(--ctc-shadow-sm);
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+}
+
+.help-hl-ico {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: var(--ctc-primary-tint);
+    color: var(--ctc-primary-text-on-tint);
+    border: 1px solid var(--ctc-primary-tint-border);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.help-hl-ico-accent {
+    background: var(--ctc-accent-tint);
+    color: var(--ctc-accent-text);
+    border-color: var(--ctc-accent-border);
+}
+
+.help-hl-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ctc-text);
+    margin: 0 0 0.25rem 0;
+}
+
+.help-hl-desc {
+    font-size: 0.8rem;
+    color: var(--ctc-text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* 2カラム構成（左: 目次 / 右: セクションカード） */
+.help-workspace {
+    display: grid;
+    grid-template-columns: 235px minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+}
+
+.help-toc {
+    position: sticky;
+    top: 1rem;
+    background: var(--ctc-surface);
+    border: 1px solid var(--ctc-border);
+    border-radius: 14px;
+    padding: 0.85rem;
+    box-shadow: var(--ctc-shadow-sm);
+}
+
+.help-toc-title {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ctc-text-muted);
+    padding: 0 0.45rem 0.5rem 0.45rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.help-toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.help-toc-link {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ctc-text-secondary);
+    text-align: left;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 0.42rem 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    line-height: 1.35;
+}
+
+.help-toc-link:hover {
+    background: var(--ctc-surface-hover);
+    color: var(--ctc-text);
+}
+
+.help-toc-link.active {
+    background: var(--ctc-primary-tint);
+    border-color: var(--ctc-primary-tint-border);
+    color: var(--ctc-primary-text-on-tint);
+    font-weight: 600;
+}
+
+.help-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.help-card {
+    background: var(--ctc-surface);
+    border: 1px solid var(--ctc-border);
+    border-radius: 14px;
+    box-shadow: var(--ctc-shadow-sm);
+    overflow: hidden;
+}
+
+.help-card-summary {
+    padding: 0.9rem 1.15rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ctc-text);
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.help-card-summary::-webkit-details-marker {
+    display: none;
+}
+
+.help-card-summary::after {
+    content: "▾";
+    color: var(--ctc-text-muted);
+    font-size: 0.85rem;
+    transition: transform 0.15s ease;
+}
+
+.help-card:not([open]) .help-card-summary::after {
+    transform: rotate(-90deg);
+}
+
+.help-card[open] .help-card-summary {
+    border-bottom: 1px solid var(--ctc-divider);
+}
+
+.help-card-body {
+    padding: 0.95rem 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.65;
+    color: var(--ctc-text-secondary);
+}
+
+.help-card-body ul {
+    margin-bottom: 0.5rem;
+    padding-left: 1.25rem;
+}
+
+.help-card-body li {
+    margin-bottom: 0.35rem;
+}
+
+.help-card-body p:last-child,
+.help-card-body ul:last-child {
+    margin-bottom: 0;
+}
+
+.help-callout-warn {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.95rem;
+    border-radius: 10px;
+    background: var(--ctc-warn-tint);
+    border: 1px solid var(--ctc-warn-border);
+    color: var(--ctc-warn-text);
+    font-size: 0.84rem;
+}
+
+.help-empty-box {
+    background: var(--ctc-surface);
+    border: 1px dashed var(--ctc-border-strong);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    color: var(--ctc-text-muted);
+}
+
+@media (max-width: 900px) {
+    .help-highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .help-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .help-toc {
+        position: static;
+    }
+}

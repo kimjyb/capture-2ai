@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    backend(旧 Python FastAPI) のビジネスロジックを C# へ移植した UI/HTTP 非依存ライブラリ。
+    OCR/翻訳/分析(OpenAI)・Google ID トークン検証・自前アクセス JWT・リフレッシュ・
+    ユーザ/エンタイトルメント/管理(EF Core)・暗号化 app_config(Fernet 互換) を内包する。
+    Web(Capture2AI.Web) がエンドポイントとして mount し、デスクトップ/Web から共用する。
+    純粋 net10.0 なので Linux 上で dotnet test 可能。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Capture2AI.Backend</RootNamespace>
+    <AssemblyName>Capture2AI.Backend</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.0" />
+    <!-- セキュリティ(GHSA-2m69-gcr7-jv3q / NU1903): EF Core Sqlite が transitive に引く
+         SQLitePCLRaw(bundle_e_sqlite3 2.1.11=脆弱) を、SQLite を最新化した 3.0.x へ明示上書き。
+         2.1.x 系に修正版が無いためメジャー更新。互換性は Backend テスト(SQLite 使用)で検証する。 -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" Version="3.0.3" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.16.0" />
+  </ItemGroup>
+
+</Project>

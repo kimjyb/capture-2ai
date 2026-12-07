@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+    <dict>
+        <!-- screencapture コマンドを子プロセスとして実行するため App Sandbox は無効。
+             Mac App Store で配布する場合はサンドボックスが必須のため、別方式の検討が必要。 -->
+        <key>com.apple.security.app-sandbox</key>
+        <false/>
+        <key>com.apple.security.network.client</key>
+        <true/>
+        <!-- SecureStorage（キーチェーン）利用時、Apple Developer署名で配布する場合は
+             keychain-access-groups エンタイトルメントの追加が必要になることがある。 -->
+    </dict>
+</plist>

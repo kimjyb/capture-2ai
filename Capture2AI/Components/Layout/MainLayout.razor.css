@@ -1,0 +1,83 @@
+.page {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    background-color: var(--ctc-bg);
+    color: var(--ctc-text);
+}
+
+.sidebar {
+    background: var(--ctc-sidebar-bg);
+    border-right: 1px solid var(--ctc-sidebar-border);
+    display: flex;
+    flex-direction: column;
+}
+
+/* 左ナビの折りたたみ（CSS チェックボックス方式・JS 不要）。
+   トグルは NavMenu のヘッダー(.ctc-brand-toggle)が label で操作する。 */
+.ctc-sidebar-cb {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (min-width: 641px) {
+    .page {
+        flex-direction: row;
+    }
+
+    .sidebar {
+        width: 236px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+        flex-shrink: 0;
+        transition: width 0.2s ease, background-color 0.18s ease;
+    }
+
+    /* 折りたたみ時: アイコンのみのミニレール(3.75rem)。ラベル・フッターは隠してアイコン中央寄せ。 */
+    .ctc-sidebar-cb:checked ~ .page .sidebar {
+        width: 3.75rem;
+        min-width: 3.75rem;
+        overflow: hidden;
+    }
+
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .nav-label,
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .ctc-brand-text,
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .sidebar-footer-text,
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .sidebar-footer-ver {
+        display: none;
+    }
+
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .ctc-brand-toggle {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .nav-item {
+        padding-left: 0.45rem;
+        padding-right: 0.45rem;
+    }
+
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .nav-link {
+        justify-content: center;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .ctc-sidebar-cb:checked ~ .page .sidebar ::deep .sidebar-footer {
+        justify-content: center;
+        padding: 0.85rem 0;
+    }
+
+    article {
+        padding-left: 1.75rem !important;
+        padding-right: 1.75rem !important;
+    }
+}

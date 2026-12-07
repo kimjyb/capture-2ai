@@ -1,0 +1,1034 @@
+/* 画像エディタ画面: 4テーマ対応スタジオ UI */
+
+.editor-root {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 1.25rem - 1.25rem);
+    min-height: 440px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--ctc-border);
+    border-radius: 14px;
+    background: var(--ctc-surface);
+    box-shadow: var(--ctc-shadow-sm);
+    color: var(--ctc-text);
+}
+
+.editor-root:focus,
+.editor-root:focus-visible {
+    outline: none;
+}
+
+/* --- 最上部タブバー --- */
+.editor-toolbar-top {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.75rem 0 0.85rem;
+    border-bottom: 1px solid var(--ctc-border);
+    display: flex;
+    align-items: flex-end;
+    gap: 0.75rem;
+    background: var(--ctc-surface-3);
+    min-height: 44px;
+}
+
+.editor-top-title {
+    flex: 0 0 auto;
+    padding-bottom: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--ctc-text);
+    white-space: nowrap;
+}
+
+.editor-tab-strip {
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+
+.editor-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.38rem 0.55rem 0.42rem 0.7rem;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 9px 9px 0 0;
+    background: var(--ctc-tab-inactive);
+    color: var(--ctc-text-muted);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    user-select: none;
+    max-width: 220px;
+    flex: 0 0 auto;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.editor-tab:hover {
+    background: var(--ctc-tab-inactive-hover);
+    color: var(--ctc-text);
+}
+
+.editor-tab.active {
+    background: var(--ctc-surface);
+    color: var(--ctc-primary-text-on-tint);
+    font-weight: 600;
+    border-color: var(--ctc-border);
+    box-shadow: inset 0 2.5px 0 var(--ctc-primary);
+    position: relative;
+    padding-bottom: 0.44rem;
+}
+
+.editor-tab-icon {
+    font-size: 0.85rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.editor-tab-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.editor-tab-rename-input {
+    width: 132px;
+    min-width: 80px;
+    max-width: 160px;
+    height: 22px;
+    padding: 0 0.35rem;
+    border: 1px solid var(--ctc-primary);
+    border-radius: 5px;
+    background: var(--ctc-input-bg);
+    color: var(--ctc-input-text);
+    font-size: 0.8rem;
+    font-weight: 500;
+    outline: none;
+    box-shadow: 0 0 0 2px var(--ctc-primary-ring);
+}
+
+.editor-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--ctc-primary-tint);
+    color: var(--ctc-primary-text-on-tint);
+    font-size: 0.7rem;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.editor-tab-close {
+    border: none;
+    background: transparent;
+    color: var(--ctc-text-muted);
+    font-size: 0.95rem;
+    line-height: 1;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.editor-tab-close:hover:not(:disabled) {
+    background: var(--ctc-danger-tint);
+    color: var(--ctc-danger-text);
+}
+
+.editor-tab-close:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.editor-tab-add,
+.editor-tab-add-clip {
+    flex: 0 0 auto;
+    margin-bottom: 5px;
+    height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--ctc-border-strong);
+    background: var(--ctc-surface);
+    color: var(--ctc-text-secondary);
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.6rem;
+    white-space: nowrap;
+    transition: all 0.12s ease;
+}
+
+.editor-tab-add {
+    width: 28px;
+    padding: 0;
+    font-size: 0.95rem;
+}
+
+.editor-tab-add:hover:not(:disabled),
+.editor-tab-add-clip:hover:not(:disabled) {
+    background: var(--ctc-primary-tint);
+    border-color: var(--ctc-primary-tint-border);
+    color: var(--ctc-primary-text-on-tint);
+}
+
+.editor-tab-add:disabled,
+.editor-tab-add-clip:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* --- 空状態スタジオカード --- */
+.editor-empty-workspace {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background-color: var(--ctc-canvas-bg);
+    background-image: radial-gradient(var(--ctc-canvas-dot) 1px, transparent 1px);
+    background-size: 18px 18px;
+}
+
+.editor-empty-card {
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    padding: 2.25rem 2rem;
+    border-radius: 16px;
+    background: var(--ctc-surface);
+    border: 1px solid var(--ctc-border);
+    box-shadow: var(--ctc-shadow-md);
+}
+
+.editor-empty-icon {
+    font-size: 2.6rem;
+    line-height: 1;
+    margin-bottom: 0.75rem;
+}
+
+.editor-empty-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--ctc-text);
+    margin: 0 0 0.5rem 0;
+}
+
+.editor-empty-desc {
+    font-size: 0.88rem;
+    color: var(--ctc-text-muted);
+    margin: 0 0 1.35rem 0;
+    line-height: 1.6;
+}
+
+.editor-empty-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.btn-studio {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    border: 1px solid transparent;
+}
+
+.btn-studio-primary {
+    background: var(--ctc-primary);
+    color: #ffffff;
+    box-shadow: var(--ctc-primary-shadow);
+}
+
+.btn-studio-primary:hover:not(:disabled) {
+    background: var(--ctc-primary-hover);
+    color: #ffffff;
+}
+
+.btn-studio-secondary {
+    background: var(--ctc-surface-2);
+    color: var(--ctc-text-secondary);
+    border-color: var(--ctc-border-strong);
+}
+
+.btn-studio-secondary:hover {
+    background: var(--ctc-primary-tint);
+    border-color: var(--ctc-primary-tint-border);
+    color: var(--ctc-primary-text-on-tint);
+}
+
+.editor-empty-status {
+    margin-top: 1rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    font-size: 0.82rem;
+}
+
+.editor-empty-status.is-error {
+    background: var(--ctc-danger-tint);
+    color: var(--ctc-danger-text);
+    border: 1px solid var(--ctc-danger-border);
+}
+
+.editor-empty-status.is-ok {
+    background: var(--ctc-success-tint);
+    color: var(--ctc-success-text);
+    border: 1px solid var(--ctc-success-border);
+}
+
+.editor-empty-tips {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--ctc-divider);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.tip-chip {
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: var(--ctc-surface-3);
+    color: var(--ctc-text-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+/* --- 上部アクションバー --- */
+.editor-action-bar {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--ctc-border);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--ctc-surface);
+    flex-wrap: wrap;
+}
+
+.action-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.action-sep {
+    width: 1px;
+    height: 20px;
+    background: var(--ctc-border);
+    margin: 0 0.15rem;
+}
+
+.action-spacer {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+}
+
+.act-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    height: 30px;
+    padding: 0 0.62rem;
+    border-radius: 8px;
+    border: 1px solid var(--ctc-border-strong);
+    background: var(--ctc-surface);
+    color: var(--ctc-text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.12s ease;
+}
+
+.act-btn:hover:not(:disabled) {
+    background: var(--ctc-surface-hover);
+    color: var(--ctc-text);
+}
+
+.act-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+}
+
+.act-ico {
+    font-size: 0.92rem;
+    line-height: 1;
+}
+
+.act-caret {
+    font-size: 0.7rem;
+    opacity: 0.7;
+}
+
+.act-btn-primary {
+    background: var(--ctc-primary);
+    border-color: var(--ctc-primary);
+    color: #ffffff;
+    box-shadow: var(--ctc-primary-shadow);
+}
+
+.act-btn-primary:hover:not(:disabled) {
+    background: var(--ctc-primary-hover);
+    border-color: var(--ctc-primary-hover);
+    color: #ffffff;
+}
+
+.act-btn-accent {
+    background: var(--ctc-accent-tint);
+    border-color: var(--ctc-accent-border);
+    color: var(--ctc-accent-text);
+}
+
+.act-btn-accent:hover:not(:disabled) {
+    background: var(--ctc-accent-tint-hover);
+    border-color: var(--ctc-accent);
+    color: var(--ctc-accent-text);
+}
+
+.act-btn-success {
+    background: var(--ctc-success);
+    border-color: var(--ctc-success);
+    color: #ffffff;
+}
+
+.act-btn-success:hover:not(:disabled) {
+    background: var(--ctc-success-hover);
+    border-color: var(--ctc-success-hover);
+    color: #ffffff;
+}
+
+.act-btn-danger {
+    color: var(--ctc-danger-text);
+    border-color: var(--ctc-danger-border);
+    background: var(--ctc-danger-tint);
+}
+
+.act-btn-danger:hover:not(:disabled) {
+    background: var(--ctc-danger-tint-hover);
+    border-color: var(--ctc-danger);
+    color: var(--ctc-danger-text);
+}
+
+.act-btn-danger-solid {
+    background: var(--ctc-danger);
+    border-color: var(--ctc-danger);
+    color: #ffffff;
+}
+
+.act-btn-danger-solid:hover:not(:disabled) {
+    background: var(--ctc-danger-hover);
+    border-color: var(--ctc-danger-hover);
+    color: #ffffff;
+}
+
+.act-btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ctc-text-muted);
+}
+
+.act-btn-ghost:hover:not(:disabled) {
+    background: var(--ctc-surface-hover);
+    border-color: transparent;
+    color: var(--ctc-text);
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.22rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.status-pill.is-ok {
+    background: var(--ctc-accent-tint);
+    color: var(--ctc-accent-text);
+    border: 1px solid var(--ctc-accent-border);
+}
+
+.status-pill.is-error {
+    background: var(--ctc-danger-tint);
+    color: var(--ctc-danger-text);
+    border: 1px solid var(--ctc-danger-border);
+}
+
+/* AI / 保存プルダウン */
+.ai-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.ai-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 30;
+    margin-top: 4px;
+    min-width: 210px;
+    background: var(--ctc-surface);
+    border: 1px solid var(--ctc-border);
+    border-radius: 10px;
+    box-shadow: var(--ctc-shadow-md);
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ai-menu-right {
+    left: auto;
+    right: 0;
+}
+
+.ai-menu-item {
+    text-align: left;
+    border: none;
+    background: transparent;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--ctc-text-secondary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease;
+}
+
+.ai-menu-item:hover {
+    background: var(--ctc-primary-tint);
+    color: var(--ctc-primary-text-on-tint);
+}
+
+/* --- レイヤー編集バー --- */
+.editor-layer-bar {
+    flex: 0 0 auto;
+    padding: 0.45rem 0.75rem;
+    border-bottom: 1px solid var(--ctc-warn-border);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--ctc-warn-tint);
+    flex-wrap: wrap;
+}
+
+.layer-badge {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ctc-warn-text);
+}
+
+.layer-mode-seg {
+    display: inline-flex;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--ctc-surface-3);
+    border: 1px solid var(--ctc-warn-border);
+    gap: 2px;
+}
+
+.seg-btn {
+    border: none;
+    background: transparent;
+    color: var(--ctc-warn-text);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.22rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.seg-btn.active {
+    background: var(--ctc-surface);
+    color: var(--ctc-text);
+    box-shadow: var(--ctc-shadow-sm);
+}
+
+/* --- 本体（左パレット + 右ワークスペース） --- */
+.editor-body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0;
+    position: relative;
+}
+
+/* 左ツールパレット */
+.editor-palette {
+    flex: 0 0 auto;
+    width: 58px;
+    padding: 0.5rem 0.35rem;
+    border-right: 1px solid var(--ctc-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    background: var(--ctc-surface-2);
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.palette-divider {
+    width: 30px;
+    height: 1px;
+    background: var(--ctc-border);
+    margin: 0.2rem 0;
+    flex-shrink: 0;
+}
+
+.tool-btn {
+    width: 40px;
+    height: 40px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ctc-text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.12s ease;
+}
+
+.tool-btn:hover:not(:disabled) {
+    background: var(--ctc-surface-hover);
+    color: var(--ctc-text);
+}
+
+.tool-btn.active {
+    background: var(--ctc-primary);
+    border-color: var(--ctc-primary);
+    color: #ffffff;
+    box-shadow: var(--ctc-primary-shadow);
+}
+
+.tool-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.tool-emoji-glyph {
+    font-size: 1.15rem;
+    line-height: 1;
+}
+
+/* --- 中央メインエリア --- */
+.editor-main {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* コンテキストプロパティバー */
+.editor-property-bar {
+    flex: 0 0 auto;
+    min-height: 42px;
+    padding: 0.35rem 0.75rem;
+    border-bottom: 1px solid var(--ctc-border);
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    background: var(--ctc-surface-2);
+}
+
+.active-tool-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.18rem 0.6rem;
+    border-radius: 6px;
+    background: var(--ctc-primary-tint);
+    color: var(--ctc-primary-text-on-tint);
+    border: 1px solid var(--ctc-primary-tint-border);
+    font-size: 0.76rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.prop-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--ctc-border);
+    margin: 0 0.1rem;
+}
+
+.prop-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ctc-text-secondary);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.prop-hint {
+    font-size: 0.8rem;
+    color: var(--ctc-text-muted);
+}
+
+.prop-val {
+    font-size: 0.76rem;
+    font-weight: 600;
+    font-family: var(--ctc-font-mono);
+    color: var(--ctc-text-secondary);
+    min-width: 3.1em;
+}
+
+.prop-range {
+    width: 96px;
+    accent-color: var(--ctc-primary);
+    cursor: pointer;
+}
+
+.prop-select {
+    height: 28px;
+    padding: 0 0.5rem;
+    border-radius: 7px;
+    border: 1px solid var(--ctc-input-border);
+    background: var(--ctc-input-bg);
+    color: var(--ctc-input-text);
+    font-size: 0.8rem;
+    cursor: pointer;
+}
+
+.prop-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ctc-text-secondary);
+    cursor: pointer;
+    margin: 0;
+}
+
+.prop-mini-btn {
+    height: 26px;
+    padding: 0 0.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--ctc-border-strong);
+    background: var(--ctc-surface);
+    color: var(--ctc-text-secondary);
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.12s ease;
+}
+
+.prop-mini-btn:hover {
+    background: var(--ctc-primary-tint);
+    border-color: var(--ctc-primary-tint-border);
+    color: var(--ctc-primary-text-on-tint);
+}
+
+/* クイック色スウォッチ + カラーピッカー */
+.swatch-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.color-swatch {
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    border: 2px solid var(--ctc-border-strong);
+    padding: 0;
+    cursor: pointer;
+    transition: transform 0.1s ease, border-color 0.12s ease;
+}
+
+.color-swatch:hover {
+    transform: scale(1.12);
+}
+
+.color-swatch.active {
+    border-color: var(--ctc-primary);
+    box-shadow: 0 0 0 2px var(--ctc-primary-ring);
+}
+
+.color-picker-input {
+    width: 26px;
+    height: 26px;
+    padding: 1px;
+    border: 1px solid var(--ctc-border-strong);
+    border-radius: 6px;
+    background: var(--ctc-surface);
+    cursor: pointer;
+}
+
+/* ハイライト色スウォッチ */
+.hl-swatch {
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--ctc-border-strong);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.hl-swatch.active {
+    border-color: var(--ctc-primary);
+    box-shadow: 0 0 0 2px var(--ctc-primary-ring);
+}
+
+.hl-rainbow {
+    background: linear-gradient(90deg, #ff0000, #ff9900, #ffee00, #33dd00, #0099ff, #6633ff, #cc00ff);
+    font-size: 0.8rem;
+    line-height: 1;
+}
+
+/* --- キャンバス領域（テーマ連動ドット背景） --- */
+.editor-canvas-wrap {
+    flex: 1 1 auto;
+    position: relative;
+    background-color: var(--ctc-canvas-bg);
+    background-image: radial-gradient(var(--ctc-canvas-dot) 1px, transparent 1px);
+    background-size: 16px 16px;
+    display: grid;
+    place-content: safe center;
+    overflow: auto;
+    min-height: 0;
+    min-width: 0;
+    padding: 16px;
+}
+
+.editor-canvas-wrap:focus,
+.editor-canvas-wrap:focus-visible {
+    outline: none;
+}
+
+.editor-canvas-stage {
+    position: relative;
+}
+
+.editor-canvas-base,
+.editor-canvas-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.editor-canvas-base {
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25), 0 0 0 1px var(--ctc-border);
+}
+
+.editor-canvas-overlay {
+    cursor: crosshair;
+}
+
+/* テキスト入力オーバーレイ */
+.editor-text-input {
+    position: absolute;
+    z-index: 10;
+    min-width: 1.4em;
+    min-height: 1.3em;
+    background: rgba(255, 255, 255, 0.94);
+    color: #0f172a;
+    border: 1px dashed var(--ctc-primary);
+    border-radius: 3px;
+    padding: 0 2px;
+    margin: 0;
+    resize: none;
+    overflow: hidden;
+    line-height: 1.3;
+    white-space: pre;
+    font-family: system-ui, sans-serif;
+    box-sizing: content-box;
+}
+
+/* --- 下部ステータス＆ズームバー --- */
+.editor-status-bar {
+    flex: 0 0 auto;
+    padding: 0.35rem 0.75rem;
+    border-top: 1px solid var(--ctc-border);
+    background: var(--ctc-surface-2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.status-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.meta-chip {
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-family: var(--ctc-font-mono);
+    color: var(--ctc-text-secondary);
+    background: var(--ctc-surface-3);
+    border: 1px solid var(--ctc-border);
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+}
+
+.meta-hint {
+    font-size: 0.76rem;
+    color: var(--ctc-text-muted);
+}
+
+.zoom-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.zoom-pill {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--ctc-border-strong);
+    border-radius: 8px;
+    background: var(--ctc-surface);
+    overflow: hidden;
+}
+
+.zoom-btn,
+.zoom-val-btn {
+    border: none;
+    background: transparent;
+    color: var(--ctc-text-secondary);
+    height: 26px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.12s ease;
+}
+
+.zoom-btn {
+    width: 26px;
+}
+
+.zoom-val-btn {
+    min-width: 48px;
+    padding: 0 0.4rem;
+    border-left: 1px solid var(--ctc-border);
+    border-right: 1px solid var(--ctc-border);
+    font-family: var(--ctc-font-mono);
+}
+
+.zoom-btn:hover,
+.zoom-val-btn:hover {
+    background: var(--ctc-primary-tint);
+    color: var(--ctc-primary-text-on-tint);
+}
+
+/* --- 絵文字パネル --- */
+.emoji-picker {
+    position: absolute;
+    left: 62px;
+    top: 46%;
+    transform: translateY(-50%);
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(6, 34px);
+    gap: 3px;
+    padding: 8px;
+    border: 1px solid var(--ctc-border);
+    border-radius: 12px;
+    background: var(--ctc-surface);
+    max-height: calc(100% - 20px);
+    overflow-y: auto;
+    box-shadow: var(--ctc-shadow-md);
+}
+
+.emoji-cell {
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    font-size: 1.3rem;
+    line-height: 1;
+    padding: 5px;
+    cursor: pointer;
+}
+
+.emoji-cell:hover,
+.emoji-cell.selected {
+    background: var(--ctc-primary-tint);
+    border-color: var(--ctc-primary-tint-border);
+}
+
+/* --- タブ閉じる確認モーダル --- */
+.editor-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    background: rgba(15, 23, 42, 0.55);
+    backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.editor-modal-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--ctc-surface);
+    border: 1px solid var(--ctc-border);
+    border-radius: 14px;
+    box-shadow: var(--ctc-shadow-md);
+    padding: 1.25rem 1.35rem;
+}
+
+.editor-modal-title {
+    margin: 0 0 0.5rem 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ctc-text);
+}
+
+.editor-modal-body {
+    margin: 0 0 1.2rem 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--ctc-text-muted);
+}
+
+.editor-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}

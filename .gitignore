@@ -1,0 +1,44 @@
+# === 秘密情報（絶対にコミットしない） ===
+# 社内配布用に埋め込む OpenAI APIキー。ビルド時に難読化して exe へ埋め込まれる。
+embedded-openai-key.txt
+**/embedded-openai-key.txt
+# 配布ビルドへ焼き込む OAuth クライアント/backend URL（値は非機密だが環境ごとに異なるため非追跡）
+embedded-client-config.txt
+**/embedded-client-config.txt
+ctc-prod-secrets.env
+# テンプレート（*.example）は追跡対象（実値は含まない）
+
+# === ビルド成果物・中間生成物 ===
+[Bb]in/
+[Oo]bj/
+# MSBuild/SDK リゾルバの一時バックアップ
+*.Backup.tmp
+# ローカル開発用 SQLite DB（実行時に生成される。コミットしない）
+ctc_local.db
+**/ctc_local.db
+**/ctc_local.db-shm
+**/ctc_local.db-wal
+
+# === リリース成果物（再生成可能・GitHubへはPushしない） ===
+# ビルドスクリプトで再生成できるバイナリは追跡しない（README は残す）
+release/windows/
+release/mac/
+**/*.WebView2/
+
+# === その他 ===
+.vs/
+*.user
+.DS_Store
+**/.DS_Store
+# Windows サムネイルキャッシュ（Mac 共有フォルダ経由で混入する）
+Thumbs.db
+**/Thumbs.db
+
+# === Claude Code / エージェントのローカル個人設定 ===
+# 共有設定（.claude/settings.json）は追跡、ローカル上書きは追跡しない
+.claude/settings.local.json
+
+# === 再生成可能なドキュメント変換物 ===
+release/README.docx
+**/*.docx
+set-ctc-env.cmd

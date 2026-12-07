@@ -1,0 +1,509 @@
+@page "/history"
+@implements IDisposable
+@inject HistoryService HistoryStore
+@inject IImageClipboardService ImageClipboard
+@inject IClipboardMonitor ClipboardMonitor
+@inject EditorSessionService EditorSession
+@inject NavigationManager Nav
+@inject IStringLocalizer<AppStrings> L
+
+<div class="history-shell">
+    <header class="history-header">
+        <div class="history-header-main">
+            <h1 class="history-title">@L["History_Title"]</h1>
+            <p class="history-subtitle">@L["History_Subtitle"]</p>
+        </div>
+        @if (!loading && entries.Count > 0)
+        {
+            <div class="history-header-actions">
+                <span class="history-count-pill">
+                    @(HasActiveFilter
+                        ? string.Format(L["History_FilteredCount"], filteredCount, entries.Count)
+                        : string.Format(L["History_TotalCount"], entries.Count))
+                </span>
+                <button type="button" class="btn btn-outline-danger btn-sm" @onclick="ClearAllAsync">@L["History_ClearAll"]</button>
+            </div>
+        }
+    </header>
+
+    @if (loading)
+    {
+        <div class="history-empty-box">@L["History_Loading"]</div>
+    }
+    else if (entries.Count == 0)
+    {
+        <div class="history-empty-box">@L["History_Empty"]</div>
+    }
+    else
+    {
+        @* 検索＆種別フィルターバーカード *@
+        <section class="history-filter-card">
+            <div class="history-search-wrap">
+                <svg class="history-search-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <line x1="20" y1="20" x2="16.65" y2="16.65" />
+                </svg>
+                <input type="search" class="form-control form-control-sm history-search-input"
+                       placeholder="@L["History_SearchPlaceholder"]" value="@searchText" @oninput="OnSearchInput" />
+            </div>
+
+            <div class="history-type-seg" role="radiogroup" aria-label="@L["History_FilterAllTypes"]">
+                <button type="button" class="type-pill @(string.IsNullOrEmpty(sourceFilter) ? "active" : "")"
+                        @onclick='() => SetSourceFilter("")'>@L["History_FilterAllTypes"]</button>
+                <button type="button" class="type-pill @(sourceFilter == nameof(HistorySource.Capture) ? "active" : "")"
+                        @onclick='() => SetSourceFilter(nameof(HistorySource.Capture))'>@L["History_SourceCapture"]</button>
+                <button type="button" class="type-pill @(sourceFilter == nameof(HistorySource.ClipboardText) ? "active" : "")"
+                        @onclick='() => SetSourceFilter(nameof(HistorySource.ClipboardText))'>@L["History_SourceClipboardText"]</button>
+                <button type="button" class="type-pill @(sourceFilter == nameof(HistorySource.ClipboardImage) ? "active" : "")"
+                        @onclick='() => SetSourceFilter(nameof(HistorySource.ClipboardImage))'>@L["History_SourceClipboardImage"]</button>
+            </div>
+
+            @if (HasActiveFilter)
+            {
+                <button type="button" class="btn btn-outline-secondary btn-sm history-clear-filter-btn" @onclick="ClearFilter">
+                    @L["History_Clear"]
+                </button>
+            }
+        </section>
+
+        @if (actionError is not null)
+        {
+            <div class="alert alert-danger mb-0">@actionError</div>
+        }
+
+        @if (filteredCount == 0)
+        {
+            <div class="history-empty-box">@L["History_NoMatch"]</div>
+        }
+
+        <div class="history-timeline">
+            @foreach (var year in grouped)
+            {
+                <details open class="history-group-year">
+                    <summary class="history-year-summary">@string.Format(L["History_YearGroup"], year.Key, year.Count())</summary>
+                    @foreach (var month in year.GroupBy(e => e.Timestamp.LocalDateTime.Month).OrderByDescending(m => m.Key))
+                    {
+                        <details open class="history-group-month">
+                            <summary class="history-month-summary">@string.Format(L["History_MonthGroup"], month.Key, month.Count())</summary>
+                            @foreach (var day in month.GroupBy(e => e.Timestamp.LocalDateTime.Day).OrderByDescending(d => d.Key))
+                            {
+                                <details open="@IsToday(year.Key, month.Key, day.Key)" class="history-group-day">
+                                    <summary class="history-day-summary">
+                                        <span>@($"{year.Key}/{month.Key:D2}/{day.Key:D2}")</span>
+                                        <span class="history-day-count">@string.Format(L["History_DayCount"], day.Count())</span>
+                                    </summary>
+
+                                    <div class="history-day-cards">
+                                        @foreach (var entry in day.OrderByDescending(e => e.Timestamp))
+                                        {
+                                            <article class="history-card" @key="entry.Id">
+                                                @if (entry.ImageFileName is not null)
+                                                {
+                                                    <div class="history-thumb-wrap">
+                                                        <img class="history-thumb @(copiedKey == ImageKey(entry) ? "history-copied" : "")"
+                                                             src="@ThumbSrc(entry)" alt="@L["History_ImageAlt"]" loading="lazy"
+                                                             title="@L["History_ImageCopyTitle"]"
+                                                             @ondblclick="() => CopyImageAsync(entry)" />
+                                                    </div>
+                                                }
+                                                <div class="history-card-body">
+                                                    <div class="history-card-meta">
+                                                        <span class="source-badge @SourceBadgeClass(entry.Source)">@SourceLabel(entry.Source)</span>
+                                                        <span class="history-time">@entry.Timestamp.LocalDateTime.ToString("HH:mm:ss")</span>
+                                                        @if (copiedKey is not null && (copiedKey == TextKey(entry) || copiedKey == TransKey(entry) || copiedKey == ImageKey(entry)))
+                                                        {
+                                                            <span class="copied-pill">@L["History_Copied"]</span>
+                                                        }
+
+                                                        <div class="history-card-actions">
+                                                            @if (CanCopy(entry))
+                                                            {
+                                                                <button type="button" class="hist-btn hist-btn-primary"
+                                                                        @onclick="() => CopyEntryAsync(entry)">@L["History_Copy"]</button>
+                                                            }
+                                                            @if (entry.ImageFileName is not null)
+                                                            {
+                                                                <button type="button" class="hist-btn"
+                                                                        @onclick="() => OpenImageInEditorAsync(entry)">@L["History_OpenEditor"]</button>
+                                                            }
+                                                            <button type="button" class="hist-btn hist-btn-ghost"
+                                                                    @onclick="() => RemoveAsync(entry.Id)">@L["History_Delete"]</button>
+                                                        </div>
+                                                    </div>
+
+                                                    @if (!string.IsNullOrEmpty(entry.Text))
+                                                    {
+                                                        <pre class="history-text @(copiedKey == TextKey(entry) ? "history-copied" : "")"
+                                                             title="@L["History_TextCopyTitle"]"
+                                                             @ondblclick="() => CopyAsync(entry.Text!, TextKey(entry))">@entry.Text</pre>
+                                                    }
+                                                    @if (!string.IsNullOrEmpty(entry.TranslatedText))
+                                                    {
+                                                        <div class="history-trans-block">
+                                                            <div class="history-trans-label">@L["History_Translation"]</div>
+                                                            <pre class="history-text history-text-trans @(copiedKey == TransKey(entry) ? "history-copied" : "")"
+                                                                 title="@L["History_TextCopyTitle"]"
+                                                                 @ondblclick="() => CopyAsync(entry.TranslatedText!, TransKey(entry))">@entry.TranslatedText</pre>
+                                                        </div>
+                                                    }
+                                                </div>
+                                            </article>
+                                        }
+                                    </div>
+                                </details>
+                            }
+                        </details>
+                    }
+                </details>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    private bool loading = true;
+    private bool disposed;
+    private bool reloadScheduled;
+    private IReadOnlyList<HistoryEntry> entries = Array.Empty<HistoryEntry>();
+    private IEnumerable<IGrouping<int, HistoryEntry>> grouped =
+        Enumerable.Empty<IGrouping<int, HistoryEntry>>();
+    private string? copiedKey;
+    private string? actionError;
+    private readonly Dictionary<string, string> thumbCache = new();
+    private readonly HashSet<string> thumbLoading = new();
+    private CancellationTokenSource? highlightCts;
+
+    private string searchText = "";
+    private string sourceFilter = "";
+    private int filteredCount;
+    private CancellationTokenSource? searchDebounceCts;
+    private bool HasActiveFilter => !string.IsNullOrWhiteSpace(searchText) || !string.IsNullOrEmpty(sourceFilter);
+
+    private static string TextKey(HistoryEntry e) => $"{e.Id}:text";
+    private static string TransKey(HistoryEntry e) => $"{e.Id}:trans";
+    private static string ImageKey(HistoryEntry e) => $"{e.Id}:image";
+
+    protected override async Task OnInitializedAsync()
+    {
+        HistoryStore.Changed += OnHistoryChanged;
+        await ReloadAsync();
+        loading = false;
+    }
+
+    private void SetSourceFilter(string filter)
+    {
+        sourceFilter = filter;
+        ApplyFilter();
+    }
+
+    private async Task ReloadAsync()
+    {
+        entries = await HistoryStore.GetAllAsync();
+
+        var alive = entries.Select(e => e.Id).ToHashSet();
+        foreach (var key in thumbCache.Keys.Where(k => !alive.Contains(k)).ToList())
+            thumbCache.Remove(key);
+
+        ApplyFilter();
+    }
+
+    private void ApplyFilter()
+    {
+        IEnumerable<HistoryEntry> q = entries;
+
+        if (!string.IsNullOrEmpty(sourceFilter)
+            && Enum.TryParse<HistorySource>(sourceFilter, out var src))
+        {
+            q = q.Where(e => e.Source == src);
+        }
+
+        var term = searchText?.Trim();
+        if (!string.IsNullOrEmpty(term))
+        {
+            q = q.Where(e =>
+                (e.Text is not null && e.Text.Contains(term, StringComparison.OrdinalIgnoreCase)) ||
+                (e.TranslatedText is not null && e.TranslatedText.Contains(term, StringComparison.OrdinalIgnoreCase)));
+        }
+
+        var filtered = q.ToList();
+        filteredCount = filtered.Count;
+        grouped = filtered
+            .GroupBy(e => e.Timestamp.LocalDateTime.Year)
+            .OrderByDescending(g => g.Key);
+    }
+
+    private void OnSearchInput(ChangeEventArgs e)
+    {
+        searchText = e.Value?.ToString() ?? "";
+        searchDebounceCts?.Cancel();
+        searchDebounceCts?.Dispose();
+        searchDebounceCts = new CancellationTokenSource();
+        var token = searchDebounceCts.Token;
+        _ = InvokeAsync(async () =>
+        {
+            try
+            {
+                await Task.Delay(300, token);
+                if (token.IsCancellationRequested || disposed)
+                    return;
+                ApplyFilter();
+                StateHasChanged();
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        });
+    }
+
+    private void ClearFilter()
+    {
+        searchText = "";
+        sourceFilter = "";
+        ApplyFilter();
+    }
+
+    private void OnHistoryChanged(object? sender, EventArgs e)
+    {
+        if (reloadScheduled || disposed)
+            return;
+        reloadScheduled = true;
+        InvokeAsync(async () =>
+        {
+            reloadScheduled = false;
+            if (disposed)
+                return;
+            try
+            {
+                await ReloadAsync();
+                if (!disposed)
+                    StateHasChanged();
+            }
+            catch (Exception)
+            {
+            }
+        });
+    }
+
+    private static bool IsToday(int year, int month, int day)
+    {
+        var now = DateTime.Now;
+        return now.Year == year && now.Month == month && now.Day == day;
+    }
+
+    private string ThumbSrc(HistoryEntry entry)
+    {
+        if (thumbCache.TryGetValue(entry.Id, out var cached))
+            return cached;
+
+        if (thumbLoading.Add(entry.Id))
+            _ = LoadThumbAsync(entry);
+        return "";
+    }
+
+    private async Task LoadThumbAsync(HistoryEntry entry)
+    {
+        var path = HistoryStore.GetThumbPath(entry);
+        string src = "";
+        try
+        {
+            if (path is not null && File.Exists(path))
+            {
+                var bytes = await File.ReadAllBytesAsync(path);
+                src = $"data:image/png;base64,{Convert.ToBase64String(bytes)}";
+            }
+        }
+        catch (Exception)
+        {
+            src = "";
+        }
+        finally
+        {
+            thumbLoading.Remove(entry.Id);
+        }
+
+        if (!string.IsNullOrEmpty(src) && !disposed)
+        {
+            thumbCache[entry.Id] = src;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task OpenImageInEditorAsync(HistoryEntry entry)
+    {
+        actionError = null;
+        var path = HistoryStore.GetImagePath(entry);
+        if (path is null || !File.Exists(path))
+        {
+            actionError = L["History_Err_ImageNotFound"];
+            return;
+        }
+        try
+        {
+            var png = await File.ReadAllBytesAsync(path);
+            EditorSession.Load(png, string.Format(L["Editor_Tab_SourceCapture"], entry.Timestamp.LocalDateTime.ToString("HH:mm:ss")));
+            Nav.NavigateTo("/editor");
+        }
+        catch (Exception ex)
+        {
+            actionError = string.Format(L["History_Err_ImageCopyException"], ex.Message);
+        }
+    }
+
+    private static bool CanCopy(HistoryEntry entry)
+        => !string.IsNullOrEmpty(entry.Text)
+           || entry.ImageFileName is not null
+           || !string.IsNullOrEmpty(entry.TranslatedText);
+
+    private Task CopyEntryAsync(HistoryEntry entry)
+    {
+        if (!string.IsNullOrEmpty(entry.Text))
+            return CopyAsync(entry.Text, TextKey(entry));
+        if (entry.ImageFileName is not null)
+            return CopyImageAsync(entry);
+        if (!string.IsNullOrEmpty(entry.TranslatedText))
+            return CopyAsync(entry.TranslatedText, TransKey(entry));
+        return Task.CompletedTask;
+    }
+
+    private async Task CopyAsync(string text, string key)
+    {
+        try
+        {
+            await Clipboard.Default.SetTextAsync(text);
+            ClipboardMonitor.SuppressNextText(text);
+            await ShowCopiedAsync(key);
+        }
+        catch (Exception)
+        {
+        }
+    }
+
+    private async Task CopyImageAsync(HistoryEntry entry)
+    {
+        actionError = null;
+        var path = HistoryStore.GetImagePath(entry);
+        if (path is null || !File.Exists(path))
+        {
+            actionError = L["History_Err_ImageNotFound"];
+            return;
+        }
+        try
+        {
+            var png = await File.ReadAllBytesAsync(path);
+
+            ClipboardMonitor.MarkImageSeen(png);
+            ClipboardMonitor.PauseImageCapture();
+            bool ok;
+            try
+            {
+                ok = await ImageClipboard.SetImageAsync(png);
+            }
+            finally
+            {
+                _ = ResumeImageCaptureLaterAsync();
+            }
+
+            if (ok)
+            {
+                await ShowCopiedAsync(ImageKey(entry));
+            }
+            else
+            {
+                actionError = L["History_Err_ImageCopyFailed"];
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex)
+        {
+            actionError = string.Format(L["History_Err_ImageCopyException"], ex.Message);
+            StateHasChanged();
+        }
+    }
+
+    private async Task ResumeImageCaptureLaterAsync()
+    {
+        try
+        {
+            await Task.Delay(2000);
+        }
+        finally
+        {
+            ClipboardMonitor.ResumeImageCapture();
+        }
+    }
+
+    private async Task ShowCopiedAsync(string key)
+    {
+        copiedKey = key;
+        StateHasChanged();
+
+        highlightCts?.Cancel();
+        highlightCts?.Dispose();
+        highlightCts = new CancellationTokenSource();
+        var token = highlightCts.Token;
+        try
+        {
+            await Task.Delay(1500, token);
+            if (!token.IsCancellationRequested)
+            {
+                copiedKey = null;
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private async Task RemoveAsync(string id)
+    {
+        actionError = null;
+        try
+        {
+            await HistoryStore.RemoveAsync(id);
+        }
+        catch (Exception ex)
+        {
+            actionError = string.Format(L["History_Err_RemoveFailed"], ex.Message);
+        }
+    }
+
+    private async Task ClearAllAsync()
+    {
+        actionError = null;
+        try
+        {
+            await HistoryStore.ClearAsync();
+        }
+        catch (Exception ex)
+        {
+            actionError = string.Format(L["History_Err_ClearFailed"], ex.Message);
+        }
+    }
+
+    private string SourceLabel(HistorySource s) => s switch
+    {
+        HistorySource.Capture => L["History_SourceCapture"],
+        HistorySource.ClipboardText => L["History_SourceClipboardText"],
+        HistorySource.ClipboardImage => L["History_SourceClipboardImage"],
+        _ => L["History_SourceUnknown"],
+    };
+
+    private static string SourceBadgeClass(HistorySource s) => s switch
+    {
+        HistorySource.Capture => "source-capture",
+        HistorySource.ClipboardText => "source-text",
+        HistorySource.ClipboardImage => "source-image",
+        _ => "source-text",
+    };
+
+    public void Dispose()
+    {
+        disposed = true;
+        HistoryStore.Changed -= OnHistoryChanged;
+        highlightCts?.Cancel();
+        highlightCts?.Dispose();
+        searchDebounceCts?.Cancel();
+        searchDebounceCts?.Dispose();
+    }
+}

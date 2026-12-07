@@ -1,0 +1,685 @@
+@page "/"
+@implements IDisposable
+@using Capture2AI.Shared.Abstractions
+@inject CaptureWorkflowService Workflow
+@inject SettingsService Settings
+@inject AppShellEvents Shell
+@inject EditorSessionService EditorSession
+@inject ITextClipboard TextClipboard
+@inject IImageClipboardService ImageClipboard
+@inject IClipboardMonitor ClipboardMonitor
+@inject NavigationManager Nav
+@inject IWindowController WindowController
+@inject IImageFrameDecorator FrameDecorator
+@inject IStringLocalizer<AppStrings> L
+
+<div class="capture-shell">
+    @* ヘッダー: タイトル・説明・現在構成サマリーピル *@
+    <header class="capture-header">
+        <div class="capture-header-main">
+            <h1 class="capture-title">@L["Capture_Title"]</h1>
+            <p class="capture-subtitle">@L["Capture_Intro"]</p>
+        </div>
+        <div class="capture-status-pills">
+            <span class="cap-pill cap-pill-provider">
+                <span class="cap-pill-dot" aria-hidden="true"></span>
+                @Settings.DesktopAiProvider.DisplayName()
+            </span>
+            <span class="cap-pill">
+                @(string.IsNullOrWhiteSpace(ActiveModelName) ? L["AiProvider_DefaultModel"].Value : ActiveModelName)
+            </span>
+            <span class="cap-pill @(Settings.AutoOcr ? "cap-pill-accent" : "")">
+                OCR: @(Settings.AutoOcr ? L["Settings_Status_On"] : L["Settings_Status_Off"])
+            </span>
+            @if (regionCaptureMode == RegionCaptureMode.InstantCopy)
+            {
+                <span class="cap-pill cap-pill-accent">
+                    @L["Capture_RegionMode_InstantCopy"]
+                </span>
+            }
+            @if (frameAlwaysApply && frameMode != CaptureFrameMode.None)
+            {
+                <span class="cap-pill cap-pill-accent">
+                    @(frameMode == CaptureFrameMode.Shadow ? L["Capture_Frame_Shadow"] : L["Capture_Frame_Border"])
+                </span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Settings.CaptureHotkey))
+            {
+                <span class="cap-pill cap-pill-mono">@Settings.CaptureHotkey</span>
+            }
+        </div>
+    </header>
+
+    @* キャプチャ操作ツールバーカード *@
+    <section class="capture-hero-card">
+        <div class="capture-action-row">
+            <button type="button" class="cap-btn cap-btn-primary" @onclick="() => CaptureAsync(delaySeconds)" disabled="@isBusy">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+                    <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                    <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
+                    <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+                    <rect x="8" y="8" width="8" height="8" rx="1.5" />
+                </svg>
+                <span>@L["Capture_RegionButton"]@(delaySeconds > 0 ? string.Format(L["Capture_DelaySuffix"], delaySeconds) : "")</span>
+            </button>
+
+            @if (OperatingSystem.IsWindows())
+            {
+                <button type="button" class="cap-btn cap-btn-secondary" @onclick="() => CaptureAsync(delaySeconds, CaptureSource.FullScreen)" disabled="@isBusy"
+                        title="@L["Capture_FullScreenTooltip"]">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                        <line x1="8" y1="21" x2="16" y2="21" />
+                        <line x1="12" y1="17" x2="12" y2="21" />
+                    </svg>
+                    <span>@L["Capture_FullScreenButton"]</span>
+                </button>
+                <button type="button" class="cap-btn cap-btn-secondary" @onclick="() => CaptureAsync(delaySeconds, CaptureSource.ForegroundWindow)" disabled="@isBusy"
+                        title="@L["Capture_WindowTooltip"]">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <line x1="3" y1="9" x2="21" y2="9" />
+                    </svg>
+                    <span>@L["Capture_WindowButton"]</span>
+                </button>
+            }
+
+            <div class="capture-action-spacer"></div>
+
+            <div class="capture-delay-group">
+                <label for="delaySelect" class="capture-delay-label">@L["Capture_DelayLabel"]</label>
+                <select id="delaySelect" class="form-select form-select-sm capture-delay-select" @bind="delaySeconds" @bind:after="SaveDelaySeconds"
+                        disabled="@isBusy" aria-label="@L["Capture_DelayAriaLabel"]">
+                    @for (var s = 0; s <= SettingsService.MaxCaptureDelaySeconds; s++)
+                    {
+                        <option value="@s">@string.Format(L["Capture_DelaySecondsOption"], s)</option>
+                    }
+                </select>
+            </div>
+
+            @if (isBusy)
+            {
+                <button type="button" class="cap-btn cap-btn-ghost" @onclick="Cancel">@L["Capture_CancelButton"]</button>
+            }
+        </div>
+
+        @* 範囲選択モード切替バー（注釈メニュー表示 / 直接クリップボードコピー） *@
+        <div class="capture-mode-bar">
+            <span class="frame-control-label">@L["Capture_RegionModeLabel"]</span>
+            <div class="frame-mode-group" role="group" aria-label="@L["Capture_RegionModeLabel"]">
+                <button type="button"
+                        class="frame-mode-btn @(regionCaptureMode == RegionCaptureMode.Annotate ? "is-active" : "")"
+                        title="@L["Capture_RegionMode_AnnotateTooltip"]"
+                        @onclick="() => SelectRegionCaptureMode(RegionCaptureMode.Annotate)"
+                        disabled="@isBusy">
+                    @L["Capture_RegionMode_Annotate"]
+                </button>
+                <button type="button"
+                        class="frame-mode-btn @(regionCaptureMode == RegionCaptureMode.InstantCopy ? "is-active" : "")"
+                        title="@L["Capture_RegionMode_InstantCopyTooltip"]"
+                        @onclick="() => SelectRegionCaptureMode(RegionCaptureMode.InstantCopy)"
+                        disabled="@isBusy">
+                    @L["Capture_RegionMode_InstantCopy"]
+                </button>
+            </div>
+            <span class="capture-mode-hint">
+                @(regionCaptureMode == RegionCaptureMode.InstantCopy
+                    ? L["Capture_RegionMode_InstantCopyTooltip"]
+                    : L["Capture_RegionMode_AnnotateTooltip"])
+            </span>
+        </div>
+
+        @* 枠線・影バー（配図感の演出：原図 / 影 / 枠線・強度・色・毎回適用） *@
+        <div class="capture-frame-bar">
+            <div class="frame-mode-group" role="group" aria-label="@L["Capture_FrameLabel"]">
+                <button type="button"
+                        class="frame-mode-btn @(frameMode == CaptureFrameMode.None ? "is-active" : "")"
+                        @onclick="() => SelectFrameModeAsync(CaptureFrameMode.None)"
+                        disabled="@isBusy">
+                    @L["Capture_Frame_None"]
+                </button>
+                <button type="button"
+                        class="frame-mode-btn @(frameMode == CaptureFrameMode.Shadow ? "is-active" : "")"
+                        @onclick="() => SelectFrameModeAsync(CaptureFrameMode.Shadow)"
+                        disabled="@isBusy">
+                    @L["Capture_Frame_Shadow"]
+                </button>
+                <button type="button"
+                        class="frame-mode-btn @(frameMode == CaptureFrameMode.Border ? "is-active" : "")"
+                        @onclick="() => SelectFrameModeAsync(CaptureFrameMode.Border)"
+                        disabled="@isBusy">
+                    @L["Capture_Frame_Border"]
+                </button>
+            </div>
+
+            <div class="frame-slider-group @(frameMode == CaptureFrameMode.None ? "is-muted" : "")">
+                <label for="frameStrengthRange" class="frame-control-label">@L["Capture_Frame_Strength"]</label>
+                <input id="frameStrengthRange"
+                       type="range"
+                       class="frame-strength-slider"
+                       min="@CaptureFrameOptions.MinStrength"
+                       max="@CaptureFrameOptions.MaxStrength"
+                       value="@frameStrength"
+                       disabled="@(isBusy || frameMode == CaptureFrameMode.None)"
+                       @oninput="OnFrameStrengthInputAsync" />
+                <span class="frame-strength-value">
+                    @(frameMode == CaptureFrameMode.Border
+                        ? $"{CaptureFrameOptions.GetBorderThickness(frameStrength)}px"
+                        : $"{frameStrength}%")
+                </span>
+            </div>
+
+            <label class="frame-color-swatch @(frameMode == CaptureFrameMode.None ? "is-muted" : "")"
+                   title="@L["Capture_Frame_Color"]">
+                <input type="color"
+                       class="frame-color-input"
+                       value="@frameColor"
+                       disabled="@(isBusy || frameMode == CaptureFrameMode.None)"
+                       aria-label="@L["Capture_Frame_Color"]"
+                       @oninput="OnFrameColorInputAsync" />
+                <span class="frame-color-chip" style="background-color: @frameColor;"></span>
+            </label>
+
+            <label class="frame-always-check" title="@L["Capture_Frame_AlwaysApplyTooltip"]">
+                <input type="checkbox"
+                       class="frame-always-input"
+                       checked="@frameAlwaysApply"
+                       disabled="@isBusy"
+                       @onchange="OnFrameAlwaysApplyChangedAsync" />
+                <span>@L["Capture_Frame_AlwaysApply"]</span>
+            </label>
+        </div>
+
+        @* ステータスストリップ（処理中・成功・警告・エラー） *@
+        @if (isBusy)
+        {
+            <div class="capture-status-strip is-info" role="status">
+                <span class="cap-spinner" aria-hidden="true"></span>
+                <span>@status</span>
+            </div>
+        }
+        else if (imageCopied && errorMessage is not null)
+        {
+            <div class="capture-status-strip is-warn" role="alert">
+                <span>@L["Capture_ImageCopied"] @errorMessage <a href="settings">@L["Nav_Settings"]</a></span>
+                @if (capturedPng is not null)
+                {
+                    <button type="button" class="cap-strip-btn" @onclick="OpenEditor">@L["Capture_EditImageButton"]</button>
+                }
+            </div>
+        }
+        else if (errorMessage is not null)
+        {
+            <div class="capture-status-strip is-error" role="alert">
+                <span>@errorMessage</span>
+            </div>
+        }
+        else if (imageCopied)
+        {
+            <div class="capture-status-strip is-ok" role="status">
+                <span>@L["Capture_ImageCopied"]</span>
+                @if (capturedPng is not null)
+                {
+                    <button type="button" class="cap-strip-btn" @onclick="OpenEditor">@L["Capture_EditImageButton"]</button>
+                }
+            </div>
+        }
+        else if (resultText is not null)
+        {
+            <div class="capture-status-strip is-ok" role="status">
+                <span>@L["Capture_TextCopied"]</span>
+                @if (capturedPng is not null)
+                {
+                    <button type="button" class="cap-strip-btn" @onclick="OpenEditor">@L["Capture_EditImageButton"]</button>
+                }
+            </div>
+        }
+    </section>
+
+    @* 結果ワークスペース（左: キャプチャ画像プレビュー / 右: 認識結果・翻訳結果） *@
+    @if (!isBusy && (capturedPng is not null || resultText is not null || translatedText is not null))
+    {
+        <div class="capture-results-grid @(capturedPng is not null && (resultText is not null || translatedText is not null) ? "has-two-cols" : "")">
+            @if (capturedPng is not null)
+            {
+                <section class="result-card result-preview-card">
+                    <div class="result-card-head">
+                        <div class="result-card-title-row">
+                            <h2 class="result-card-title">@L["Capture_PreviewTitle"]</h2>
+                        </div>
+                        <button type="button" class="result-link-btn" @onclick="OpenEditor">@L["Capture_EditImageButton"]</button>
+                    </div>
+
+                    <div class="preview-stage">
+                        @if (capturedPreviewUrl is not null)
+                        {
+                            <img src="@capturedPreviewUrl" alt="@L["Capture_PreviewTitle"]"
+                                 class="preview-image @(frameMode != CaptureFrameMode.None && rawCapturedPng is not null ? "is-framed" : "")" />
+                        }
+                    </div>
+
+                    <div class="result-card-foot">
+                        <button type="button" class="cap-mini-btn @(copiedTarget == "image" ? "is-copied" : "")" @onclick="CopyCapturedImageAsync">
+                            @(copiedTarget == "image" ? L["Capture_CopiedButton"] : L["Capture_CopyImageButton"])
+                        </button>
+                        <button type="button" class="cap-mini-btn" @onclick="() => OcrEditedImageAsync(rawCapturedPng ?? capturedPng)">
+                            @L["Capture_ReOcrButton"]
+                        </button>
+                    </div>
+                </section>
+            }
+
+            @if (resultText is not null || translatedText is not null)
+            {
+                <div class="result-text-stack">
+                    @if (resultText is not null)
+                    {
+                        <section class="result-card">
+                            <div class="result-card-head">
+                                <div class="result-card-title-row">
+                                    <h2 class="result-card-title">@L["Capture_RecognitionResult"]</h2>
+                                    <span class="result-meta-badge">@string.Format(L["Capture_CharsCount"], resultText.Length)</span>
+                                </div>
+                                <button type="button" class="cap-mini-btn @(copiedTarget == "ocr" ? "is-copied" : "")"
+                                        @onclick='() => CopyTextAsync(resultText, "ocr")'>
+                                    @(copiedTarget == "ocr" ? L["Capture_CopiedButton"] : L["Capture_CopyTextButton"])
+                                </button>
+                            </div>
+                            <pre class="result-text-box">@resultText</pre>
+                        </section>
+                    }
+
+                    @if (translatedText is not null)
+                    {
+                        <section class="result-card">
+                            <div class="result-card-head">
+                                <div class="result-card-title-row">
+                                    <h2 class="result-card-title">@L["Capture_TranslationResult"]</h2>
+                                    <span class="result-meta-badge result-meta-accent">@Settings.TargetLanguage.ToUpperInvariant()</span>
+                                </div>
+                                <button type="button" class="cap-mini-btn @(copiedTarget == "trans" ? "is-copied" : "")"
+                                        @onclick='() => CopyTextAsync(translatedText, "trans")'>
+                                    @(copiedTarget == "trans" ? L["Capture_CopiedButton"] : L["Capture_CopyTextButton"])
+                                </button>
+                            </div>
+                            <pre class="result-text-box">@translatedText</pre>
+                        </section>
+                    }
+                </div>
+            }
+        </div>
+    }
+    else if (!isBusy && errorMessage is null)
+    {
+        <section class="capture-empty-card">
+            <div class="capture-empty-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+                    <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+                    <path d="M20 16v2a2 2 0 0 1-2 2h-2" />
+                    <path d="M8 20H6a2 2 0 0 1-2-2v-2" />
+                    <rect x="8" y="8" width="8" height="8" rx="1.5" />
+                </svg>
+            </div>
+            <h2 class="capture-empty-title">@L["Capture_EmptyHintTitle"]</h2>
+            <p class="capture-empty-desc">@L["Capture_EmptyHintDesc"]</p>
+            @if (OperatingSystem.IsWindows())
+            {
+                <p class="capture-empty-f5">@L["Capture_Frame_F5Hint"]</p>
+            }
+        </section>
+    }
+</div>
+
+@code {
+    private bool isBusy;
+    private bool imageCopied;
+    private int delaySeconds;
+    private string status = "";
+    private string? resultText;
+    private string? translatedText;
+    private string? errorMessage;
+    private byte[]? rawCapturedPng;
+    private byte[]? capturedPng;
+    private string? capturedPreviewUrl;
+    private string? copiedTarget;
+    private CaptureFrameMode frameMode;
+    private int frameStrength = CaptureFrameOptions.DefaultStrength;
+    private string frameColor = CaptureFrameOptions.DefaultColorHex;
+    private bool frameAlwaysApply;
+    private RegionCaptureMode regionCaptureMode;
+    private CancellationTokenSource? cts;
+    private CancellationTokenSource? copiedCts;
+    private CancellationTokenSource? framePreviewCts;
+
+    private string ActiveModelName => Settings.GetActiveDesktopModel();
+
+    protected override void OnInitialized()
+    {
+        delaySeconds = Settings.CaptureDelaySeconds;
+        frameMode = Settings.CaptureFrameMode;
+        frameStrength = Settings.CaptureFrameStrength;
+        frameColor = Settings.CaptureFrameColor;
+        frameAlwaysApply = Settings.CaptureFrameAlwaysApply;
+        regionCaptureMode = Settings.RegionCaptureMode;
+        Shell.CaptureRequested += OnExternalCaptureRequested;
+
+        // ホットキー／トレイから別ページ経由で来たキャプチャ要求が保留されていれば実行する（取得方法つき）
+        if (Shell.ConsumePendingCapture() is { } pendingSource)
+            _ = CaptureAsync(delaySeconds, pendingSource);
+
+        // エディタ「OCRに送る」で渡された編集後画像があれば、それを OCR する。
+        var ocrPng = EditorSession.TakePendingOcr();
+        if (ocrPng is not null)
+            _ = OcrEditedImageAsync(ocrPng);
+    }
+
+    private void SetCapturedImage(byte[]? png, byte[]? rawPng = null)
+    {
+        rawCapturedPng = rawPng ?? png;
+        capturedPng = png;
+        capturedPreviewUrl = png is { Length: > 0 }
+            ? $"data:image/png;base64,{Convert.ToBase64String(png)}"
+            : null;
+    }
+
+    private void SelectRegionCaptureMode(RegionCaptureMode mode)
+    {
+        regionCaptureMode = mode;
+        Settings.RegionCaptureMode = mode;
+    }
+
+    private async Task SelectFrameModeAsync(CaptureFrameMode mode)
+    {
+        frameMode = mode;
+        Settings.CaptureFrameMode = mode;
+        if (mode == CaptureFrameMode.None && frameAlwaysApply)
+        {
+            frameAlwaysApply = false;
+            Settings.CaptureFrameAlwaysApply = false;
+        }
+        await RefreshDecoratedPreviewAsync(debounceMs: 0);
+    }
+
+    private async Task OnFrameStrengthInputAsync(ChangeEventArgs e)
+    {
+        if (!int.TryParse(e.Value?.ToString(), out var value))
+            return;
+        frameStrength = Math.Clamp(value, CaptureFrameOptions.MinStrength, CaptureFrameOptions.MaxStrength);
+        Settings.CaptureFrameStrength = frameStrength;
+        await RefreshDecoratedPreviewAsync(debounceMs: 90);
+    }
+
+    private async Task OnFrameColorInputAsync(ChangeEventArgs e)
+    {
+        frameColor = CaptureFrameOptions.NormalizeColorHex(e.Value?.ToString());
+        Settings.CaptureFrameColor = frameColor;
+        await RefreshDecoratedPreviewAsync(debounceMs: 90);
+    }
+
+    private async Task OnFrameAlwaysApplyChangedAsync(ChangeEventArgs e)
+    {
+        var enabled = e.Value is bool b ? b : string.Equals(e.Value?.ToString(), "true", StringComparison.OrdinalIgnoreCase);
+        frameAlwaysApply = enabled;
+        Settings.CaptureFrameAlwaysApply = enabled;
+
+        // 「毎回適用」をオンにしたとき原図のままなら、既定で「影」に切り替えて即効果が出るようにする
+        if (enabled && frameMode == CaptureFrameMode.None)
+        {
+            frameMode = CaptureFrameMode.Shadow;
+            Settings.CaptureFrameMode = frameMode;
+        }
+        await RefreshDecoratedPreviewAsync(debounceMs: 0);
+    }
+
+    private async Task RefreshDecoratedPreviewAsync(int debounceMs)
+    {
+        if (rawCapturedPng is null)
+            return;
+
+        framePreviewCts?.Cancel();
+        framePreviewCts?.Dispose();
+        framePreviewCts = new CancellationTokenSource();
+        var token = framePreviewCts.Token;
+        var sourcePng = rawCapturedPng;
+        var options = new CaptureFrameOptions(frameMode, frameStrength, frameColor, frameAlwaysApply);
+
+        try
+        {
+            if (debounceMs > 0)
+                await Task.Delay(debounceMs, token);
+
+            var rendered = options.Mode == CaptureFrameMode.None
+                ? sourcePng
+                : await FrameDecorator.ApplyAsync(sourcePng, options, token);
+
+            if (!token.IsCancellationRequested)
+            {
+                capturedPng = rendered;
+                capturedPreviewUrl = rendered is { Length: > 0 }
+                    ? $"data:image/png;base64,{Convert.ToBase64String(rendered)}"
+                    : null;
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        catch (Exception)
+        {
+        }
+    }
+
+    // エディタから渡された編集後画像（または再認識）に対して OCR を実行する。
+    private async Task OcrEditedImageAsync(byte[] png)
+    {
+        if (isBusy)
+            return;
+        isBusy = true;
+        resultText = null;
+        translatedText = null;
+        errorMessage = null;
+        imageCopied = false;
+        copiedTarget = null;
+        SetCapturedImage(png);
+        cts = new CancellationTokenSource();
+        try
+        {
+            var outcome = await Workflow.OcrImageAsync(png, OnStatus, cts.Token);
+            errorMessage = outcome.ErrorMessage;
+            resultText = outcome.Text;
+            translatedText = outcome.TranslatedText;
+        }
+        catch (OperationCanceledException) when (cts.IsCancellationRequested)
+        {
+        }
+        catch (OcrException ex)
+        {
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = string.Format(L["Capture_Err_Unexpected"], ex.Message);
+        }
+        finally
+        {
+            cts.Dispose();
+            cts = null;
+            isBusy = false;
+            StateHasChanged();
+        }
+    }
+
+    private async Task CaptureAsync(int delay, CaptureSource source = CaptureSource.Region)
+    {
+        if (isBusy)
+            return;
+
+        isBusy = true;
+        resultText = null;
+        translatedText = null;
+        errorMessage = null;
+        imageCopied = false;
+        copiedTarget = null;
+        SetCapturedImage(null);
+        cts = new CancellationTokenSource();
+
+        // 遅延キャプチャ時は、カウントダウン開始前に本体ウィンドウを退避して撮影対象から外す。
+        var windowHidden = false;
+        if (delay > 0 && WindowController.IsSupported)
+        {
+            WindowController.HideToTray();
+            windowHidden = true;
+        }
+        try
+        {
+            var outcome = await Workflow.RunAsync(OnStatus, delay, cts.Token, source);
+            if (!outcome.Cancelled)
+            {
+                errorMessage = outcome.ErrorMessage;
+                resultText = outcome.Text;
+                translatedText = outcome.TranslatedText;
+                imageCopied = outcome.Success && outcome.ImageOnly;
+                SetCapturedImage(outcome.CapturedPng, outcome.RawCapturedPng);
+            }
+
+            if (capturedPng is not null && (outcome.OpenEditor || Settings.AutoLaunchEditorAfterCapture))
+            {
+                EditorSession.Load(
+                    capturedPng,
+                    string.Format(L["Editor_Tab_SourceCapture"], DateTime.Now.ToString("HH:mm:ss")),
+                    outcome.Annotations);
+                Nav.NavigateTo("/editor");
+                return;
+            }
+        }
+        catch (OperationCanceledException)
+        {
+            // ユーザーによるキャンセル
+        }
+        catch (OcrException ex)
+        {
+            errorMessage = ex.Message;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = string.Format(L["Capture_Err_Unexpected"], ex.Message);
+        }
+        finally
+        {
+            if (windowHidden)
+                WindowController.Restore();
+            cts.Dispose();
+            cts = null;
+            isBusy = false;
+        }
+    }
+
+    private async Task CopyTextAsync(string text, string key)
+    {
+        try
+        {
+            await TextClipboard.SetTextAsync(text);
+            ClipboardMonitor.SuppressNextText(text);
+            await ShowCopiedBadgeAsync(key);
+        }
+        catch (Exception)
+        {
+        }
+    }
+
+    private async Task CopyCapturedImageAsync()
+    {
+        if (capturedPng is null)
+            return;
+        try
+        {
+            ClipboardMonitor.MarkImageSeen(capturedPng);
+            ClipboardMonitor.PauseImageCapture();
+            bool ok;
+            try
+            {
+                ok = await ImageClipboard.SetImageAsync(capturedPng);
+            }
+            finally
+            {
+                _ = ResumeImageCaptureLaterAsync();
+            }
+            if (ok)
+                await ShowCopiedBadgeAsync("image");
+        }
+        catch (Exception)
+        {
+        }
+    }
+
+    private async Task ResumeImageCaptureLaterAsync()
+    {
+        try
+        {
+            await Task.Delay(2000);
+        }
+        finally
+        {
+            ClipboardMonitor.ResumeImageCapture();
+        }
+    }
+
+    private async Task ShowCopiedBadgeAsync(string key)
+    {
+        copiedTarget = key;
+        StateHasChanged();
+
+        copiedCts?.Cancel();
+        copiedCts?.Dispose();
+        copiedCts = new CancellationTokenSource();
+        var token = copiedCts.Token;
+        try
+        {
+            await Task.Delay(1500, token);
+            if (!token.IsCancellationRequested)
+            {
+                copiedTarget = null;
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private void OnStatus(string message)
+    {
+        status = message;
+        InvokeAsync(StateHasChanged);
+    }
+
+    private void SaveDelaySeconds() => Settings.CaptureDelaySeconds = delaySeconds;
+
+    private void OpenEditor()
+    {
+        if (capturedPng is null)
+            return;
+        EditorSession.Load(capturedPng, string.Format(L["Editor_Tab_SourceCapture"], DateTime.Now.ToString("HH:mm:ss")));
+        Nav.NavigateTo("/editor");
+    }
+
+    private void Cancel() => cts?.Cancel();
+
+    private void OnExternalCaptureRequested(CaptureSource source)
+    {
+        Shell.ConsumePendingCapture();
+        _ = InvokeAsync(() => CaptureAsync(delaySeconds, source));
+    }
+
+    public void Dispose()
+    {
+        Shell.CaptureRequested -= OnExternalCaptureRequested;
+        cts?.Cancel();
+        copiedCts?.Cancel();
+        copiedCts?.Dispose();
+        framePreviewCts?.Cancel();
+        framePreviewCts?.Dispose();
+    }
+}

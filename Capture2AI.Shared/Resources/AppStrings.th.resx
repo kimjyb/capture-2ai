@@ -1,0 +1,1281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Capture" xml:space="preserve">
+    <value>จับภาพ</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>ประวัติ</value>
+  </data>
+  <data name="Nav_Editor" xml:space="preserve">
+    <value>แก้ไขรูปภาพ</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="Nav_Help" xml:space="preserve">
+    <value>ช่วยเหลือ</value>
+  </data>
+  <data name="Nav_Account" xml:space="preserve">
+    <value>บัญชี</value>
+  </data>
+  <data name="Nav_Ocr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="Nav_EditImage" xml:space="preserve">
+    <value>แก้ไข</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>ผู้ดูแลระบบ</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>เปิด/ปิดเมนู</value>
+  </data>
+  <data name="Nav_LanguageLabel" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="Home_Heading" xml:space="preserve">
+    <value>รู้จำข้อความจากรูปภาพ</value>
+  </data>
+  <data name="Home_NeedSignIn" xml:space="preserve">
+    <value>ต้องลงชื่อเข้าใช้เพื่อใช้งาน OCR</value>
+  </data>
+  <data name="Home_NoOcrPermission" xml:space="preserve">
+    <value>บัญชีนี้ไม่สามารถใช้งาน OCR ได้ (ไม่มีสิทธิ์)</value>
+  </data>
+  <data name="Home_PngHint" xml:space="preserve">
+    <value>เมื่อเลือกรูปภาพ PNG ระบบจะรู้จำข้อความผ่านเซิร์ฟเวอร์ ({0})</value>
+  </data>
+  <data name="Home_PasteButton" xml:space="preserve">
+    <value>📋 วางจากคลิปบอร์ด</value>
+  </data>
+  <data name="Home_Recognizing" xml:space="preserve">
+    <value>กำลังรู้จำ…</value>
+  </data>
+  <data name="Home_ResultHeading" xml:space="preserve">
+    <value>ผลการรู้จำ</value>
+  </data>
+  <data name="Home_TooLarge10" xml:space="preserve">
+    <value>รูปภาพมีขนาดใหญ่เกินไป (สูงสุด 10MB)</value>
+  </data>
+  <data name="Home_NoTextDetected" xml:space="preserve">
+    <value>ไม่พบข้อความในรูปภาพ</value>
+  </data>
+  <data name="Home_RecognizeFailed" xml:space="preserve">
+    <value>การรู้จำล้มเหลว: {0}</value>
+  </data>
+  <data name="Home_Paste_NoImage" xml:space="preserve">
+    <value>ไม่มีรูปภาพในคลิปบอร์ด กรุณาคัดลอกรูปภาพก่อนแล้วลองอีกครั้ง (ต้องได้รับอนุญาตจากเบราว์เซอร์)</value>
+  </data>
+  <data name="Home_Paste_Failed" xml:space="preserve">
+    <value>อ่านจากคลิปบอร์ดล้มเหลว: {0}</value>
+  </data>
+  <data name="Home_CaptureButton" xml:space="preserve">
+    <value>🖥️ จับภาพหน้าจอ</value>
+  </data>
+  <data name="Home_CaptureHint" xml:space="preserve">
+    <value>เลือกหน้าจอ หน้าต่าง หรือแท็บเพื่อจับภาพ ครอบตัดในตัวแก้ไข แล้วจึงทำ OCR</value>
+  </data>
+  <data name="Home_Capture_Failed" xml:space="preserve">
+    <value>ไม่สามารถจับภาพหน้าจอได้ (อาจถูกยกเลิก หรือเบราว์เซอร์ของคุณไม่รองรับ)</value>
+  </data>
+  <data name="EditorEntry_Title" xml:space="preserve">
+    <value>แก้ไขรูปภาพ</value>
+  </data>
+  <data name="EditorEntry_Intro" xml:space="preserve">
+    <value>เลือกรูปภาพที่ต้องการแก้ไข หรือวางจากคลิปบอร์ดเพื่อเปิดเครื่องมือแก้ไข</value>
+  </data>
+  <data name="EditorEntry_FileLabel" xml:space="preserve">
+    <value>ไฟล์รูปภาพ (PNG / JPEG)</value>
+  </data>
+  <data name="EditorEntry_PasteButton" xml:space="preserve">
+    <value>🖼️ วางจากคลิปบอร์ด</value>
+  </data>
+  <data name="EditorEntry_Loading" xml:space="preserve">
+    <value>กำลังโหลด…</value>
+  </data>
+  <data name="EditorEntry_TooLarge15" xml:space="preserve">
+    <value>รูปภาพมีขนาดใหญ่เกินไป (สูงสุด 15MB)</value>
+  </data>
+  <data name="EditorEntry_CannotLoad" xml:space="preserve">
+    <value>ไม่สามารถโหลดรูปภาพได้</value>
+  </data>
+  <data name="EditorEntry_LoadFailed" xml:space="preserve">
+    <value>โหลดรูปภาพล้มเหลว: {0}</value>
+  </data>
+  <data name="Login_SignedInPrefix" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้แล้ว:</value>
+  </data>
+  <data name="Login_AdminSuffix" xml:space="preserve">
+    <value>(ผู้ดูแลระบบ)</value>
+  </data>
+  <data name="Login_SignOut" xml:space="preserve">
+    <value>ออกจากระบบ</value>
+  </data>
+  <data name="Login_Prompt" xml:space="preserve">
+    <value>กรุณาลงชื่อเข้าใช้ด้วย Google เพื่อใช้งาน OCR และการแปล</value>
+  </data>
+  <data name="Login_GoogleSignIn" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด้วย Google</value>
+  </data>
+  <data name="Login_Err_Cancelled" xml:space="preserve">
+    <value>การลงชื่อเข้าใช้ถูกยกเลิก</value>
+  </data>
+  <data name="Login_Err_State" xml:space="preserve">
+    <value>การตรวจสอบการลงชื่อเข้าใช้ล้มเหลว กรุณาลองอีกครั้ง</value>
+  </data>
+  <data name="Login_Err_Exchange" xml:space="preserve">
+    <value>การสื่อสารกับ Google ล้มเหลว</value>
+  </data>
+  <data name="Login_Err_NotConfigured" xml:space="preserve">
+    <value>ยังไม่ได้ตั้งค่าการลงชื่อเข้าใช้ด้วย Google (กรุณาติดต่อผู้ดูแลระบบ)</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>การตั้งค่า</value>
+  </data>
+  <data name="Settings_LanguageRestartNotice" xml:space="preserve">
+    <value>บันทึกภาษาแล้ว การเปลี่ยนแปลงจะมีผลหลังจากรีสตาร์ทแอป</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>ภาษา</value>
+  </data>
+  <data name="Settings_LanguageLabel" xml:space="preserve">
+    <value>ภาษาที่แสดงในแอป</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>เปลี่ยนภาษาที่แสดงทั่วทั้งแอป</value>
+  </data>
+  <data name="WebSettings_Intro" xml:space="preserve">
+    <value>การตั้งค่าส่วนตัว เช่น ภาษาที่แสดงในแอป</value>
+  </data>
+  <data name="WebSettings_LanguageNote" xml:space="preserve">
+    <value>การเปลี่ยนภาษาจะมีผลทันทีและถูกบันทึกไว้ในอุปกรณ์ (เบราว์เซอร์) นี้</value>
+  </data>
+  <data name="Capture_Title" xml:space="preserve">
+    <value>จับภาพหน้าจอ</value>
+  </data>
+  <data name="Capture_Intro" xml:space="preserve">
+    <value>เมื่อเลือกพื้นที่บนหน้าจอด้วยเมาส์ AI จะอ่านข้อความในรูปภาพและคัดลอกไปยังคลิปบอร์ด</value>
+  </data>
+  <data name="Capture_SignInRequired" xml:space="preserve">
+    <value>การใช้ OCR และการแปลต้องลงชื่อเข้าใช้ (แม้ไม่ลงชื่อเข้าใช้ก็ยังจับภาพ คือบันทึก/แก้ไขรูปภาพได้)</value>
+  </data>
+  <data name="Capture_SigningIn" xml:space="preserve">
+    <value>กำลังลงชื่อเข้าใช้…</value>
+  </data>
+  <data name="Capture_SignInWithGoogle" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด้วย Google</value>
+  </data>
+  <data name="Capture_OcrNotEntitled" xml:space="preserve">
+    <value>บัญชีนี้ไม่สามารถใช้ OCR และการแปลได้ (ไม่มีสิทธิ์) คุณสามารถออกจากระบบได้จากแท็บ "บัญชี"</value>
+  </data>
+  <data name="Capture_RegionButton" xml:space="preserve">
+    <value>📷 เลือกพื้นที่แล้วจับภาพ</value>
+  </data>
+  <data name="Capture_DelaySuffix" xml:space="preserve">
+    <value>(หลังจาก {0} วินาที)</value>
+  </data>
+  <data name="Capture_FullScreenTooltip" xml:space="preserve">
+    <value>จับภาพทั้งหน้าจอ (รวมหน้าจอเสมือนแบบหลายจอภาพ)</value>
+  </data>
+  <data name="Capture_FullScreenButton" xml:space="preserve">
+    <value>🖥️ จับภาพเต็มหน้าจอ</value>
+  </data>
+  <data name="Capture_WindowTooltip" xml:space="preserve">
+    <value>จะมีเลเยอร์ซ้อนปกคลุมหน้าจอปรากฏขึ้น เมื่อนำเมาส์ไปวางบนหน้าต่างเป้าหมาย กรอบจะถูกไฮไลต์ และคลิกเพื่อจับภาพหน้าต่างนั้น (กด Esc / คลิกขวาเพื่อยกเลิก)</value>
+  </data>
+  <data name="Capture_WindowButton" xml:space="preserve">
+    <value>🪟 จับภาพหน้าต่าง</value>
+  </data>
+  <data name="Capture_DelayLabel" xml:space="preserve">
+    <value>หน่วงเวลา</value>
+  </data>
+  <data name="Capture_DelayAriaLabel" xml:space="preserve">
+    <value>จำนวนวินาทีที่หน่วงเวลา</value>
+  </data>
+  <data name="Capture_DelaySecondsOption" xml:space="preserve">
+    <value>{0} วินาที</value>
+  </data>
+  <data name="Capture_CancelButton" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="Capture_ImageCopied" xml:space="preserve">
+    <value>✅ คัดลอกรูปภาพไปยังคลิปบอร์ดแล้ว</value>
+  </data>
+  <data name="Capture_TextCopied" xml:space="preserve">
+    <value>✅ คัดลอกข้อความไปยังคลิปบอร์ดแล้ว</value>
+  </data>
+  <data name="Capture_EditImageButton" xml:space="preserve">
+    <value>🖊️ แก้ไขรูปภาพนี้</value>
+  </data>
+  <data name="Capture_RecognitionResult" xml:space="preserve">
+    <value>ผลการอ่านข้อความ</value>
+  </data>
+  <data name="Capture_TranslationResult" xml:space="preserve">
+    <value>ผลการแปล</value>
+  </data>
+  <data name="Capture_Err_AuthRestore" xml:space="preserve">
+    <value>การกู้คืนสถานะการยืนยันตัวตนล้มเหลว: {0}</value>
+  </data>
+  <data name="Capture_Err_SignIn" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ล้มเหลว: {0}</value>
+  </data>
+  <data name="Capture_Err_Unexpected" xml:space="preserve">
+    <value>เกิดข้อผิดพลาดที่ไม่คาดคิด: {0}</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>ประวัติ</value>
+  </data>
+  <data name="History_Loading" xml:space="preserve">
+    <value>กำลังโหลด…</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>ยังไม่มีประวัติ</value>
+  </data>
+  <data name="History_SearchPlaceholder" xml:space="preserve">
+    <value>🔍 ค้นหาข้อความ・คำแปล…</value>
+  </data>
+  <data name="History_FilterAllTypes" xml:space="preserve">
+    <value>ทุกประเภท</value>
+  </data>
+  <data name="History_SourceCapture" xml:space="preserve">
+    <value>จับภาพหน้าจอ</value>
+  </data>
+  <data name="History_SourceClipboardText" xml:space="preserve">
+    <value>คลิปบอร์ด (ข้อความ)</value>
+  </data>
+  <data name="History_SourceClipboardImage" xml:space="preserve">
+    <value>คลิปบอร์ด (รูปภาพ)</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>ล้าง</value>
+  </data>
+  <data name="History_ClearAll" xml:space="preserve">
+    <value>ล้างทั้งหมด</value>
+  </data>
+  <data name="History_FilteredCount" xml:space="preserve">
+    <value>{0} / {1} รายการ (กำลังกรอง)</value>
+  </data>
+  <data name="History_TotalCount" xml:space="preserve">
+    <value>ทั้งหมด {0} รายการ</value>
+  </data>
+  <data name="History_NoMatch" xml:space="preserve">
+    <value>ไม่มีประวัติที่ตรงกับเงื่อนไข</value>
+  </data>
+  <data name="History_YearGroup" xml:space="preserve">
+    <value>ปี {0} ({1} รายการ)</value>
+  </data>
+  <data name="History_MonthGroup" xml:space="preserve">
+    <value>เดือน {0} ({1} รายการ)</value>
+  </data>
+  <data name="History_DayCount" xml:space="preserve">
+    <value>({0} รายการ)</value>
+  </data>
+  <data name="History_ImageAlt" xml:space="preserve">
+    <value>รูปภาพ</value>
+  </data>
+  <data name="History_ImageCopyTitle" xml:space="preserve">
+    <value>ดับเบิลคลิกเพื่อคัดลอกรูปภาพ</value>
+  </data>
+  <data name="History_Copied" xml:space="preserve">
+    <value>คัดลอกแล้ว</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>ลบ</value>
+  </data>
+  <data name="History_TextCopyTitle" xml:space="preserve">
+    <value>ดับเบิลคลิกเพื่อคัดลอก</value>
+  </data>
+  <data name="History_Translation" xml:space="preserve">
+    <value>คำแปล</value>
+  </data>
+  <data name="History_SourceUnknown" xml:space="preserve">
+    <value>ไม่ทราบ</value>
+  </data>
+  <data name="History_Err_ImageNotFound" xml:space="preserve">
+    <value>ไม่พบไฟล์รูปภาพ</value>
+  </data>
+  <data name="History_Err_ImageCopyFailed" xml:space="preserve">
+    <value>การคัดลอกรูปภาพไปยังคลิปบอร์ดล้มเหลว</value>
+  </data>
+  <data name="History_Err_ImageCopyException" xml:space="preserve">
+    <value>การคัดลอกรูปภาพล้มเหลว: {0}</value>
+  </data>
+  <data name="History_Err_RemoveFailed" xml:space="preserve">
+    <value>การลบประวัติล้มเหลว: {0}</value>
+  </data>
+  <data name="History_Err_ClearFailed" xml:space="preserve">
+    <value>การล้างประวัติล้มเหลว: {0}</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>วิธีใช้</value>
+  </data>
+  <data name="Help_Version" xml:space="preserve">
+    <value>เวอร์ชัน: {0}</value>
+  </data>
+  <data name="Help_Intro" xml:space="preserve">
+    <value>เป็นแอปที่จับภาพหน้าจอ แล้วให้ AI (OpenAI Vision) อ่านข้อความในรูปภาพและคัดลอกไปยังคลิปบอร์ด
+    สามารถใส่คำอธิบายประกอบลงในรูปภาพ (แก้ไขรูปภาพ) และจัดการประวัติได้ด้วย แต่ละหัวข้อสามารถคลิกที่ชื่อเรื่องเพื่อเปิด/ปิดได้</value>
+  </data>
+  <data name="Help_S1_Summary" xml:space="preserve">
+    <value>① สิ่งที่แอปนี้ทำได้</value>
+  </data>
+  <data name="Help_S1_Capture" xml:space="preserve">
+    <value>&lt;strong&gt;จับภาพหน้าจอ (3 ประเภท)&lt;/strong&gt;: เลือกพื้นที่ / เต็มหน้าจอ / หน้าต่างที่อยู่ด้านหน้า (เต็มหน้าจอ・หน้าต่างใช้ได้เฉพาะ Windows)</value>
+  </data>
+  <data name="Help_S1_Ocr" xml:space="preserve">
+    <value>&lt;strong&gt;การอ่านข้อความ (OCR)&lt;/strong&gt;: อ่านข้อความจากการจับภาพแบบเลือกพื้นที่ แล้วคัดลอกข้อความไปยังคลิปบอร์ด (ต้องลงชื่อเข้าใช้)</value>
+  </data>
+  <data name="Help_S1_Translate" xml:space="preserve">
+    <value>&lt;strong&gt;แปลอัตโนมัติ&lt;/strong&gt;: สามารถแปลข้อความที่อ่านได้เป็นภาษาที่กำหนด (ต้องลงชื่อเข้าใช้)</value>
+  </data>
+  <data name="Help_S1_Editor" xml:space="preserve">
+    <value>&lt;strong&gt;แก้ไขรูปภาพ&lt;/strong&gt;: สามารถเพิ่มคำอธิบายประกอบ เช่น ลูกศร รูปทรง ข้อความ โมเสก ฯลฯ ลงในภาพที่จับหรือรูปภาพในคลิปบอร์ดได้</value>
+  </data>
+  <data name="Help_S1_ImageOnly" xml:space="preserve">
+    <value>&lt;strong&gt;ใช้เฉพาะรูปภาพ&lt;/strong&gt;: แม้ไม่ลงชื่อเข้าใช้ ก็สามารถบันทึกภาพที่จับลงในคลิปบอร์ด/ประวัติ และแก้ไขได้</value>
+  </data>
+  <data name="Help_S1_History" xml:space="preserve">
+    <value>&lt;strong&gt;ประวัติคลิปบอร์ด&lt;/strong&gt;: เก็บผลการจับภาพ ข้อความ/รูปภาพที่คัดลอกไว้ในประวัติ และเรียกออกมาใช้ภายหลังได้</value>
+  </data>
+  <data name="Help_S1_Hotkey" xml:space="preserve">
+    <value>&lt;strong&gt;ปุ่มลัดทั่วระบบ / ไอคอนค้างในระบบ&lt;/strong&gt;: สามารถเริ่มจับภาพได้แม้หน้าต่างถูกย่อขนาดอยู่</value>
+  </data>
+  <data name="Help_S2_Summary" xml:space="preserve">
+    <value>② การลงชื่อเข้าใช้ (จำเป็นสำหรับ OCR・การแปล)</value>
+  </data>
+  <data name="Help_S2_SignInRequired" xml:space="preserve">
+    <value>&lt;strong&gt;OCR (การอ่านข้อความ) และการแปลต้องลงชื่อเข้าใช้ด้วยบัญชี Google&lt;/strong&gt;
+            ทำได้จาก "ลงชื่อเข้าใช้ด้วย Google" ใน&lt;a href="account"&gt;หน้าบัญชี&lt;/a&gt;</value>
+  </data>
+  <data name="Help_S2_ApiKeyNote" xml:space="preserve">
+    <value>คีย์ API ของ OpenAI &lt;strong&gt;ผู้ดูแลระบบตั้งค่าไว้ที่ฝั่งเซิร์ฟเวอร์&lt;/strong&gt; ไม่จำเป็นต้องป้อนคีย์ลงในแอปนี้
+            OCR・การแปล・การวิเคราะห์ จะดำเนินการผ่านเซิร์ฟเวอร์ (backend)</value>
+  </data>
+  <data name="Help_S2_NoSignInCapture" xml:space="preserve">
+    <value>&lt;strong&gt;การจับภาพ (บันทึก/แก้ไขรูปภาพ) ใช้ได้แม้ไม่ลงชื่อเข้าใช้&lt;/strong&gt; สิ่งที่ต้องลงชื่อเข้าใช้คือ OCR・การแปล・การวิเคราะห์ด้วย AI เท่านั้น</value>
+  </data>
+  <data name="Help_S2_AccountPage" xml:space="preserve">
+    <value>สามารถตรวจสอบและจัดการสถานะการลงชื่อเข้าใช้・ข้อมูลผู้ใช้・การออกจากระบบได้ที่&lt;a href="account"&gt;หน้าบัญชี&lt;/a&gt;</value>
+  </data>
+  <data name="Help_S2_Models" xml:space="preserve">
+    <value>&lt;strong&gt;โมเดล&lt;/strong&gt;ที่ใช้ได้ สามารถดึงจากเซิร์ฟเวอร์และเลือกได้หลังลงชื่อเข้าใช้ ผ่าน "🔄 ดึงโมเดลที่ใช้ได้" ใน&lt;a href="settings"&gt;หน้าตั้งค่า&lt;/a&gt; ค่าเริ่มต้นคือ &lt;code&gt;{0}&lt;/code&gt;</value>
+  </data>
+  <data name="Help_S3_Summary" xml:space="preserve">
+    <value>③ วิธีใช้การจับภาพ</value>
+  </data>
+  <data name="Help_S3_Buttons" xml:space="preserve">
+    <value>&lt;a href=""&gt;หน้าจับภาพ&lt;/a&gt;มีปุ่มต่อไปนี้ (เต็มหน้าจอ・หน้าต่างแสดงเฉพาะบน Windows)</value>
+  </data>
+  <data name="Help_S3_Region" xml:space="preserve">
+    <value>&lt;strong&gt;📷 เลือกพื้นที่แล้วจับภาพ&lt;/strong&gt;: เลือกพื้นที่ด้วยเมาส์
+                หากลงชื่อเข้าใช้แล้วและเปิด OCR อัตโนมัติ ข้อความที่อ่านได้จะถูกใส่เข้าคลิปบอร์ดโดยอัตโนมัติ</value>
+  </data>
+  <data name="Help_S3_RegionWindows" xml:space="preserve">
+    <value>&lt;strong&gt;Windows&lt;/strong&gt;: เครื่องมือตัดภาพ Snipping Tool แบบเลือกพื้นที่จะเริ่มทำงาน (แอปจะถูกย่อขนาดโดยอัตโนมัติ)</value>
+  </data>
+  <data name="Help_S3_RegionMac" xml:space="preserve">
+    <value>&lt;strong&gt;macOS&lt;/strong&gt;: เคอร์เซอร์เลือกพื้นที่มาตรฐานจะปรากฏขึ้น</value>
+  </data>
+  <data name="Help_S3_FullScreen" xml:space="preserve">
+    <value>&lt;strong&gt;🖥️ จับภาพเต็มหน้าจอ&lt;/strong&gt; (Windows): ถ่ายทั้งหน้าจอรวมหลายจอภาพ &lt;strong&gt;ไม่ทำ OCR บันทึกเฉพาะรูปภาพ&lt;/strong&gt;</value>
+  </data>
+  <data name="Help_S3_Window" xml:space="preserve">
+    <value>&lt;strong&gt;🪟 จับภาพหน้าต่าง&lt;/strong&gt; (Windows): ตรวจจับกรอบของหน้าต่างที่อยู่ด้านหน้า (ใช้งานอยู่) โดยอัตโนมัติแล้วถ่าย &lt;strong&gt;ไม่ทำ OCR บันทึกเฉพาะรูปภาพ&lt;/strong&gt;
+                จะแม่นยำหากนำหน้าต่างเป้าหมายมาด้านหน้าก่อนกด (หรือนำมาด้านหน้าระหว่างการหน่วงเวลา)</value>
+  </data>
+  <data name="Help_S3_Flow" xml:space="preserve">
+    <value>ลำดับการทำงาน (กรณีเลือกพื้นที่ + OCR): &lt;strong&gt;เลือก → อ่านข้อความ (ผ่านเซิร์ฟเวอร์) → คัดลอกไปยังคลิปบอร์ด → บันทึกลงประวัติ&lt;/strong&gt; หากเปิดแปลอัตโนมัติก็จะแปลด้วย</value>
+  </data>
+  <data name="Help_S3_WinNote" xml:space="preserve">
+    <value>&lt;strong&gt;ข้อควรระวังบน Windows (เลือกพื้นที่):&lt;/strong&gt; ต้องเปิดการตั้งค่า "คัดลอกพื้นที่ที่ตัดไปยังคลิปบอร์ดโดยอัตโนมัติ" ของ Snipping Tool (เปิดไว้เป็นค่าเริ่มต้น)
+            หากปิดอยู่จะไม่สามารถดึงผลลัพธ์ได้ และจะถือว่ายกเลิกเมื่อหมดเวลา (สูงสุดประมาณ 15 วินาที)</value>
+  </data>
+  <data name="Help_S4_Summary" xml:space="preserve">
+    <value>④ การแก้ไขรูปภาพ</value>
+  </data>
+  <data name="Help_S4_Intro" xml:space="preserve">
+    <value>ที่&lt;a href="editor"&gt;หน้าแก้ไขรูปภาพ&lt;/a&gt; คุณสามารถเพิ่มคำอธิบายประกอบลงในภาพที่จับหรือรูปภาพในคลิปบอร์ดได้</value>
+  </data>
+  <data name="Help_S4_Tools" xml:space="preserve">
+    <value>เครื่องมือ: เลือก / สี่เหลี่ยม / วงรี / เส้นตรง / &lt;strong&gt;ลูกศร&lt;/strong&gt; / วาดอิสระ / ปากกาเน้นข้อความ / ข้อความ / อีโมจิ / หมายเลขขั้นตอน / ไฮไลต์ / โมเสก / ครอบตัด</value>
+  </data>
+  <data name="Help_S4_UndoRedo" xml:space="preserve">
+    <value>รองรับการเลิกทำ・ทำซ้ำ ซูม และเครื่องมือมือ (เลื่อนตำแหน่งขณะซูม)</value>
+  </data>
+  <data name="Help_S4_CopyAi" xml:space="preserve">
+    <value>นำผลการแก้ไขไปยังคลิปบอร์ดด้วย &lt;strong&gt;📋 คัดลอก&lt;/strong&gt; และสามารถใช้ OCR・การวิเคราะห์โดยละเอียด (ต้องลงชื่อเข้าใช้) จาก &lt;strong&gt;🤖 AI&lt;/strong&gt; ได้</value>
+  </data>
+  <data name="Help_S4_OpenClipboard" xml:space="preserve">
+    <value>สามารถเปิดรูปภาพในคลิปบอร์ดได้โดยตรงจาก "แก้ไขรูปภาพในคลิปบอร์ด" ในหน้าจับภาพ หรือจากสถานะว่างของหน้าแก้ไข</value>
+  </data>
+  <data name="Help_S4_AutoOpen" xml:space="preserve">
+    <value>หากเปิด "เริ่มหน้าจอแก้ไขรูปภาพโดยอัตโนมัติหลังจับภาพ" ใน&lt;a href="settings"&gt;การตั้งค่า&lt;/a&gt; โปรแกรมแก้ไขจะเปิดขึ้นทันทีหลังจับภาพ</value>
+  </data>
+  <data name="Help_S5_Summary" xml:space="preserve">
+    <value>⑤ ปุ่มลัด (ทั่วระบบ) และการจับภาพแบบหน่วงเวลา</value>
+  </data>
+  <data name="Help_S5_Global" xml:space="preserve">
+    <value>&lt;strong&gt;ปุ่มลัดทั่วระบบ&lt;/strong&gt;: คลิกที่ช่อง "ปุ่มลัดสำหรับจับภาพ" ใน&lt;a href="settings"&gt;หน้าตั้งค่า&lt;/a&gt;
+            แล้วกดปุ่มร่วมระหว่างปุ่มปรับแต่ง (Ctrl / Alt / Shift / Win・Cmd) กับปุ่มปกติเพื่อลงทะเบียน
+            &lt;strong&gt;แม้แอปถูกย่อขนาด・ไม่ได้ใช้งานอยู่&lt;/strong&gt; ก็สามารถเริ่มจับภาพ (เลือกพื้นที่) ด้วยปุ่มนี้ได้</value>
+  </data>
+  <data name="Help_S5_Delay" xml:space="preserve">
+    <value>&lt;strong&gt;การจับภาพแบบหน่วงเวลา&lt;/strong&gt;: สามารถกำหนด 0〜{0} วินาทีได้ที่ "หน่วงเวลา" ในหน้าจับภาพ
+            ใช้เมื่อต้องเตรียมการก่อนเริ่ม เช่น ถ่ายขณะเปิดเมนูอยู่ (สามารถยกเลิกได้ขณะรอเช่นกัน)</value>
+  </data>
+  <data name="Help_S6_Summary" xml:space="preserve">
+    <value>⑥ แปลอัตโนมัติ</value>
+  </data>
+  <data name="Help_S6_Enable" xml:space="preserve">
+    <value>เปิด "แปลโดยอัตโนมัติหลังอ่านข้อความ" ที่&lt;a href="settings"&gt;หน้าตั้งค่า&lt;/a&gt; แล้วเลือก "ภาษาปลายทางของการแปล" (ต้องลงชื่อเข้าใช้)</value>
+  </data>
+  <data name="Help_S6_Both" xml:space="preserve">
+    <value>เมื่อทำ OCR ด้วยการจับภาพแบบเลือกพื้นที่ นอกจากข้อความต้นฉบับที่อ่านได้ จะแสดงและบันทึกคำแปลลงประวัติด้วย</value>
+  </data>
+  <data name="Help_S6_ClipboardOriginal" xml:space="preserve">
+    <value>ในคลิปบอร์ดจะคัดลอก&lt;strong&gt;ข้อความต้นฉบับที่อ่านได้&lt;/strong&gt; (คำแปลสามารถดับเบิลคลิกเพื่อคัดลอกได้จากหน้าจอ・ประวัติ)</value>
+  </data>
+  <data name="Help_S7_Summary" xml:space="preserve">
+    <value>⑦ ใช้เฉพาะรูปภาพ (ไม่ต้องลงชื่อเข้าใช้)</value>
+  </data>
+  <data name="Help_S7_Intro" xml:space="preserve">
+    <value>ในกรณีต่อไปนี้ จะไม่ทำการอ่านข้อความ และบันทึก&lt;strong&gt;เฉพาะรูปภาพ&lt;/strong&gt;ลงในคลิปบอร์ดและประวัติ (ไม่ต้องลงชื่อเข้าใช้)</value>
+  </data>
+  <data name="Help_S7_OffOcr" xml:space="preserve">
+    <value>เมื่อ&lt;strong&gt;ปิด&lt;/strong&gt; "ทำ OCR โดยอัตโนมัติหลังจับภาพ…" ใน&lt;a href="settings"&gt;การตั้งค่า&lt;/a&gt;</value>
+  </data>
+  <data name="Help_S7_NoSignIn" xml:space="preserve">
+    <value>เมื่อจับภาพแบบเลือกพื้นที่ขณะยังไม่ลงชื่อเข้าใช้ (ข้าม OCR)</value>
+  </data>
+  <data name="Help_S7_FullWindow" xml:space="preserve">
+    <value>จับภาพเต็มหน้าจอ・หน้าต่าง (สองอย่างนี้เป็นเฉพาะรูปภาพเสมอ)</value>
+  </data>
+  <data name="Help_S7_NoSend" xml:space="preserve">
+    <value>เนื่องจากไม่ส่งไปยังเซิร์ฟเวอร์จึงไม่มีค่าใช้จ่าย สะดวกเมื่อต้องการวางรูปภาพไปยังแอปอื่นโดยตรง</value>
+  </data>
+  <data name="Help_S8_Summary" xml:space="preserve">
+    <value>⑧ การตรวจสอบคลิปบอร์ดและประวัติ</value>
+  </data>
+  <data name="Help_S8_Monitor" xml:space="preserve">
+    <value>&lt;strong&gt;การตรวจสอบคลิปบอร์ด&lt;/strong&gt;: หากเปิด "บันทึกเนื้อหาในคลิปบอร์ดลงประวัติโดยอัตโนมัติ" ที่&lt;a href="settings"&gt;หน้าตั้งค่า&lt;/a&gt;
+            ขณะแอปเปิดอยู่ &lt;strong&gt;ข้อความ・รูปภาพ&lt;/strong&gt;ที่คัดลอกในแอปอื่นก็จะถูกบันทึกลงประวัติโดยอัตโนมัติด้วย</value>
+  </data>
+  <data name="Help_S8_HistoryPage" xml:space="preserve">
+    <value>สิ่งที่ทำได้ใน&lt;strong&gt;หน้าประวัติ&lt;/strong&gt;:</value>
+  </data>
+  <data name="Help_S8_Group" xml:space="preserve">
+    <value>แสดงแบบจัดกลุ่มตามปี / เดือน / วัน (วันปัจจุบันจะเปิดอยู่โดยอัตโนมัติ)</value>
+  </data>
+  <data name="Help_S8_TextCopy" xml:space="preserve">
+    <value>&lt;strong&gt;ดับเบิลคลิกเพื่อคัดลอก&lt;/strong&gt;ข้อความ・คำแปล</value>
+  </data>
+  <data name="Help_S8_ImageCopy" xml:space="preserve">
+    <value>&lt;strong&gt;ดับเบิลคลิกที่ภาพย่อเพื่อคัดลอกรูปภาพ&lt;/strong&gt;</value>
+  </data>
+  <data name="Help_S8_Delete" xml:space="preserve">
+    <value>"ลบ" ของแต่ละรายการ หรือ "ล้างทั้งหมด"</value>
+  </data>
+  <data name="Help_S8_Badge" xml:space="preserve">
+    <value>ประเภทของรายการแสดงด้วยป้าย: จับภาพ / คลิปบอร์ด (ข้อความ) / คลิปบอร์ด (รูปภาพ)</value>
+  </data>
+  <data name="Help_S9_Summary" xml:space="preserve">
+    <value>⑨ ไอคอนค้างในระบบ (ถาดระบบ / แถบเมนู)</value>
+  </data>
+  <data name="Help_S9_Tray" xml:space="preserve">
+    <value>Windows จะแสดงไอคอนค้างในพื้นที่แจ้งเตือน และ macOS ที่แถบเมนู
+            สามารถสั่ง&lt;strong&gt;จับภาพ・ประวัติ・ตั้งค่า・แสดงหน้าต่าง・ออก&lt;/strong&gt;จากเมนูของไอคอนได้</value>
+  </data>
+  <data name="Help_S9_Persist" xml:space="preserve">
+    <value>แม้ย่อขนาด/ปิดหน้าต่าง แอปก็ยังคงค้างอยู่ในระบบ และสามารถจับภาพได้ทันทีจากปุ่มลัดหรือไอคอนค้างในระบบ
+            เมื่อคลิกที่ไอคอน หน้าต่างจะถูกกู้คืนมาด้านหน้า</value>
+  </data>
+  <data name="Help_S10_Summary" xml:space="preserve">
+    <value>⑩ รายการการตั้งค่า</value>
+  </data>
+  <data name="Help_S10_ColItem" xml:space="preserve">
+    <value>รายการ</value>
+  </data>
+  <data name="Help_S10_ColDesc" xml:space="preserve">
+    <value>คำอธิบาย</value>
+  </data>
+  <data name="Help_S10_Model" xml:space="preserve">
+    <value>โมเดล</value>
+  </data>
+  <data name="Help_S10_ModelDesc" xml:space="preserve">
+    <value>โมเดลที่ใช้สำหรับ OCR・การแปล เลือกจากรายการที่เซิร์ฟเวอร์อนุญาตด้วย "ดึง" หลังลงชื่อเข้าใช้</value>
+  </data>
+  <data name="Help_S10_Prompt" xml:space="preserve">
+    <value>พรอมต์เพิ่มเติมขณะทำ OCR</value>
+  </data>
+  <data name="Help_S10_PromptDesc" xml:space="preserve">
+    <value>ข้อมูลเสริมที่เพิ่มเข้าในคำสั่งอ่านข้อความ (เช่น "ใช้ตัวเลขครึ่งความกว้าง") เว้นว่างได้</value>
+  </data>
+  <data name="Help_S10_AutoOcr" xml:space="preserve">
+    <value>ทำ OCR อัตโนมัติ</value>
+  </data>
+  <data name="Help_S10_AutoOcrDesc" xml:space="preserve">
+    <value>หากปิดจะบันทึกเฉพาะรูปภาพ (ไม่ต้องลงชื่อเข้าใช้) มีผลเฉพาะกับการจับภาพแบบเลือกพื้นที่</value>
+  </data>
+  <data name="Help_S10_AutoTranslate" xml:space="preserve">
+    <value>แปลอัตโนมัติ</value>
+  </data>
+  <data name="Help_S10_AutoTranslateDesc" xml:space="preserve">
+    <value>สร้างคำแปลด้วยหลังอ่านข้อความ เลือกภาษาปลายทางของการแปล (ต้องลงชื่อเข้าใช้)</value>
+  </data>
+  <data name="Help_S10_Monitor" xml:space="preserve">
+    <value>การตรวจสอบคลิปบอร์ด</value>
+  </data>
+  <data name="Help_S10_MonitorDesc" xml:space="preserve">
+    <value>บันทึกข้อความ・รูปภาพที่คัดลอกลงประวัติโดยอัตโนมัติ</value>
+  </data>
+  <data name="Help_S10_AutoEditor" xml:space="preserve">
+    <value>เริ่มแก้ไขรูปภาพอัตโนมัติหลังจับภาพ</value>
+  </data>
+  <data name="Help_S10_AutoEditorDesc" xml:space="preserve">
+    <value>เปิดโปรแกรมแก้ไขทันทีหลังจับภาพ (ค่าเริ่มต้นปิด)</value>
+  </data>
+  <data name="Help_S10_Hotkey" xml:space="preserve">
+    <value>ปุ่มลัด</value>
+  </data>
+  <data name="Help_S10_HotkeyDesc" xml:space="preserve">
+    <value>ปุ่มจับภาพทั่วระบบที่ใช้ได้แม้ขณะย่อขนาด</value>
+  </data>
+  <data name="Help_S10_Delay" xml:space="preserve">
+    <value>หน่วงเวลา (หน้าจับภาพ)</value>
+  </data>
+  <data name="Help_S10_DelayDesc" xml:space="preserve">
+    <value>จำนวนวินาทีที่รอจนกว่าจะเริ่มจับภาพ (0〜{0})</value>
+  </data>
+  <data name="Help_S10_AccountNote" xml:space="preserve">
+    <value>※ การลงชื่อเข้าใช้・การออกจากระบบ・ข้อมูลผู้ใช้ ทำได้ที่&lt;a href="account"&gt;หน้าบัญชี&lt;/a&gt;</value>
+  </data>
+  <data name="Help_S11_Summary" xml:space="preserve">
+    <value>⑪ ความปลอดภัยและความเป็นส่วนตัว</value>
+  </data>
+  <data name="Help_S11_ApiKey" xml:space="preserve">
+    <value>&lt;strong&gt;คีย์ API&lt;/strong&gt;: คีย์ของ OpenAI ผู้ดูแลระบบเก็บรักษาไว้อย่างปลอดภัยที่ฝั่งเซิร์ฟเวอร์ ไม่ถูกบันทึกในแอปนี้ (อุปกรณ์)</value>
+  </data>
+  <data name="Help_S11_SignIn" xml:space="preserve">
+    <value>&lt;strong&gt;การลงชื่อเข้าใช้&lt;/strong&gt;: ยืนยันตัวตนด้วยบัญชี Google OCR・การแปลดำเนินการผ่านเซิร์ฟเวอร์ และเฉพาะบัญชีที่ได้รับอนุญาตเท่านั้นที่ใช้ได้</value>
+  </data>
+  <data name="Help_S11_ImageSend" xml:space="preserve">
+    <value>&lt;strong&gt;การส่งรูปภาพ&lt;/strong&gt;: เมื่อทำ OCR・การวิเคราะห์ด้วย AI รูปภาพเป้าหมายจะถูกส่งไปยัง OpenAI ผ่านเซิร์ฟเวอร์เพื่อการอ่าน
+                โปรดระมัดระวังในการจัดการข้อมูลที่เป็นความลับ (หากใช้เฉพาะรูปภาพจะไม่ถูกส่ง)</value>
+  </data>
+  <data name="Help_S11_Injection" xml:space="preserve">
+    <value>&lt;strong&gt;ความทนทานต่อข้อความคำสั่ง&lt;/strong&gt;: แม้ในรูปภาพจะมี "ข้อความที่ดูเหมือนเป็นคำสั่ง" เราก็มีมาตรการให้คัดลอกเป็นข้อมูลเท่านั้น แต่
+                ไม่สามารถป้องกันได้อย่างสมบูรณ์ ผลการอ่านจะแสดงบนหน้าจอ ดังนั้นสำหรับการใช้งานสำคัญ โปรดตรวจสอบเนื้อหาก่อนวาง</value>
+  </data>
+  <data name="Help_S12_Summary" xml:space="preserve">
+    <value>⑫ เมื่อใช้งานไม่ได้ตามต้องการ</value>
+  </data>
+  <data name="Help_S12_SignInNeeded" xml:space="preserve">
+    <value>&lt;strong&gt;เมื่อขึ้นว่า "ต้องลงชื่อเข้าใช้"&lt;/strong&gt;: โปรดลงชื่อเข้าใช้ด้วย Google ที่&lt;a href="account"&gt;หน้าบัญชี&lt;/a&gt; เป็นสิ่งจำเป็นสำหรับ OCR・การแปล</value>
+  </data>
+  <data name="Help_S12_NoPermission" xml:space="preserve">
+    <value>&lt;strong&gt;เมื่อขึ้นว่า "ไม่มีสิทธิ์"&lt;/strong&gt;: บัญชีนั้นไม่ได้รับอนุญาตให้ใช้ OCR・การแปล โปรดตรวจสอบกับผู้ดูแลระบบ</value>
+  </data>
+  <data name="Help_S12_NoModels" xml:space="preserve">
+    <value>&lt;strong&gt;ดึงรายการโมเดลไม่ได้&lt;/strong&gt;: โปรดตรวจสอบว่าลงชื่อเข้าใช้แล้วหรือไม่ หากยังไม่ลงชื่อเข้าใช้จะดึงไม่ได้</value>
+  </data>
+  <data name="Help_S12_WinClip" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) การตัดภาพไม่แสดงผล・หมดเวลา&lt;/strong&gt;: โปรดเปิด "คัดลอกพื้นที่ที่ตัดไปยังคลิปบอร์ดโดยอัตโนมัติ" ของ Snipping Tool</value>
+  </data>
+  <data name="Help_S12_WinDpi" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) จับภาพเต็มหน้าจอ・หน้าต่างเพี้ยน/ถ่ายไม่ได้&lt;/strong&gt;: อาจเป็นข้อจำกัดที่ทราบกันในการตั้งค่า DPI สูง (แสดงผลแบบขยาย) หรือหลายจอภาพ โปรดลองจับภาพแบบเลือกพื้นที่ด้วย</value>
+  </data>
+  <data name="Help_S12_WinSmartScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) คำเตือนแอปที่ไม่ได้ลงนาม (SmartScreen)&lt;/strong&gt;: เนื่องจากเวอร์ชันที่แจกจ่ายไม่ได้ลงนาม ในครั้งแรกโปรดเริ่มด้วย "ข้อมูลเพิ่มเติม → เรียกใช้"</value>
+  </data>
+  <data name="Help_S12_MacScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(macOS) ถ่ายหน้าจอไม่ได้&lt;/strong&gt;: ที่ การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย → การบันทึกหน้าจอ โปรดอนุญาตแอปแล้วรีสตาร์ต</value>
+  </data>
+  <data name="Account_Title" xml:space="preserve">
+    <value>บัญชี</value>
+  </data>
+  <data name="Account_SignedInTitle" xml:space="preserve">
+    <value>กำลังลงชื่อเข้าใช้อยู่</value>
+  </data>
+  <data name="Account_AdminSuffix" xml:space="preserve">
+    <value>(ผู้ดูแลระบบ)</value>
+  </data>
+  <data name="Account_OcrUsageLabel" xml:space="preserve">
+    <value>การใช้ OCR・การแปล: </value>
+  </data>
+  <data name="Account_OcrAvailable" xml:space="preserve">
+    <value>ใช้งานได้</value>
+  </data>
+  <data name="Account_OcrNoPermission" xml:space="preserve">
+    <value>ไม่มีสิทธิ์</value>
+  </data>
+  <data name="Account_SignOutButton" xml:space="preserve">
+    <value>ออกจากระบบ</value>
+  </data>
+  <data name="Account_SignInTitle" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้</value>
+  </data>
+  <data name="Account_SignInDescription" xml:space="preserve">
+    <value>หากต้องการใช้ OCR・การแปล โปรดลงชื่อเข้าใช้ด้วย Google การจับภาพ (บันทึก/แก้ไขรูปภาพ) ใช้ได้แม้ไม่ลงชื่อเข้าใช้</value>
+  </data>
+  <data name="Account_SigningIn" xml:space="preserve">
+    <value>กำลังลงชื่อเข้าใช้…</value>
+  </data>
+  <data name="Account_SignInWithGoogle" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ด้วย Google</value>
+  </data>
+  <data name="Account_Err_RestoreFailed" xml:space="preserve">
+    <value>การกู้คืนสถานะการยืนยันตัวตนล้มเหลว: {0}</value>
+  </data>
+  <data name="Account_Err_SignInFailed" xml:space="preserve">
+    <value>ลงชื่อเข้าใช้ล้มเหลว: {0}</value>
+  </data>
+  <data name="Settings_ModelSection" xml:space="preserve">
+    <value>โมเดล</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Pre" xml:space="preserve">
+    <value>คีย์ API ของ OpenAI</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Strong" xml:space="preserve">
+    <value>ผู้ดูแลระบบตั้งค่าไว้ที่ฝั่งเซิร์ฟเวอร์</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Post" xml:space="preserve">
+    <value>(ไม่ต้องป้อนลงในแอปนี้) OCR・การแปล・การวิเคราะห์ดำเนินการผ่าน backend และการใช้งานต้องลงชื่อเข้าใช้</value>
+  </data>
+  <data name="Settings_ModelLabel" xml:space="preserve">
+    <value>โมเดล</value>
+  </data>
+  <data name="Settings_ModelDefaultHint" xml:space="preserve">
+    <value>ค่าเริ่มต้น: {0} สามารถเลือกจากโมเดลที่เซิร์ฟเวอร์อนุญาตได้</value>
+  </data>
+  <data name="Settings_ModelFetching" xml:space="preserve">
+    <value>กำลังดึง…</value>
+  </data>
+  <data name="Settings_ModelFetchButton" xml:space="preserve">
+    <value>🔄 ดึงโมเดลที่ใช้ได้</value>
+  </data>
+  <data name="Settings_ModelFetchHint" xml:space="preserve">
+    <value>เมื่อกดในสถานะที่ลงชื่อเข้าใช้แล้ว จะสามารถเลือกจากรายการโมเดลที่เซิร์ฟเวอร์อนุญาตได้</value>
+  </data>
+  <data name="Settings_OcrSection" xml:space="preserve">
+    <value>OCR・การแปล</value>
+  </data>
+  <data name="Settings_AdditionalPromptLabel" xml:space="preserve">
+    <value>พรอมต์ที่ต้องการเพิ่มให้ AI ขณะทำ OCR</value>
+  </data>
+  <data name="Settings_AdditionalPromptPlaceholder" xml:space="preserve">
+    <value>เช่น: โปรดแสดงผลโดยไม่ทำให้ตารางผิดเพี้ยน และใช้ตัวเลขครึ่งความกว้าง</value>
+  </data>
+  <data name="Settings_AdditionalPromptHint" xml:space="preserve">
+    <value>จะถูกเพิ่มเข้าในคำสั่งอ่านข้อความ เว้นว่างได้</value>
+  </data>
+  <data name="Settings_AutoOcrLabel" xml:space="preserve">
+    <value>ทำ OCR (การอ่านข้อความ) โดยอัตโนมัติหลังจับภาพ</value>
+  </data>
+  <data name="Settings_AutoOcrHint" xml:space="preserve">
+    <value>หากปิด จะจับพื้นที่และบันทึกเฉพาะรูปภาพลงในคลิปบอร์ดและประวัติ (ไม่ต้องลงชื่อเข้าใช้)</value>
+  </data>
+  <data name="Settings_AutoTranslateLabel" xml:space="preserve">
+    <value>แปลโดยอัตโนมัติหลังอ่านข้อความ</value>
+  </data>
+  <data name="Settings_TargetLanguageLabel" xml:space="preserve">
+    <value>ภาษาปลายทางของการแปล</value>
+  </data>
+  <data name="Settings_StartupSection" xml:space="preserve">
+    <value>เริ่มต้นอัตโนมัติ</value>
+  </data>
+  <data name="Settings_StartupLabel" xml:space="preserve">
+    <value>เปิดโดยอัตโนมัติเมื่อ Windows เริ่มทำงาน</value>
+  </data>
+  <data name="Settings_StartupHint" xml:space="preserve">
+    <value>เริ่มทำงานอัตโนมัติเมื่อคุณลงชื่อเข้าใช้ Windows การย่อหน้าต่างจะทำให้แอปทำงานในซิสเต็มเทรย์</value>
+  </data>
+  <data name="Settings_CaptureSection" xml:space="preserve">
+    <value>จับภาพ・แก้ไข</value>
+  </data>
+  <data name="Settings_ClipboardMonitorLabel" xml:space="preserve">
+    <value>บันทึกเนื้อหาในคลิปบอร์ดลงประวัติโดยอัตโนมัติ</value>
+  </data>
+  <data name="Settings_ClipboardMonitorHint" xml:space="preserve">
+    <value>เมื่อบันทึกจะมีผลทันที</value>
+  </data>
+  <data name="Settings_ClipboardMonitorMacNote" xml:space="preserve">
+    <value>(บน Mac จะบันทึกเฉพาะขณะแอปใช้งานอยู่เท่านั้น)</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorLabel" xml:space="preserve">
+    <value>เริ่มหน้าจอแก้ไขรูปภาพโดยอัตโนมัติหลังจับภาพ</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorHint" xml:space="preserve">
+    <value>หากเปิด หน้าจอแก้ไขรูปภาพจะเปิดขึ้นทันทีหลังจับพื้นที่ (ค่าเริ่มต้น: ปิด)</value>
+  </data>
+  <data name="Settings_HotkeyLabel" xml:space="preserve">
+    <value>ปุ่มลัดสำหรับจับภาพ (ทั่วระบบ)</value>
+  </data>
+  <data name="Settings_HotkeyPlaceholder" xml:space="preserve">
+    <value>คลิกที่นี่แล้วกดปุ่มผสม</value>
+  </data>
+  <data name="Settings_HotkeyClear" xml:space="preserve">
+    <value>ล้าง</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>โปรดผสม Ctrl / Alt / Shift / {0} กับปุ่มปกติ ใช้ได้แม้ขณะแอปถูกย่อขนาด</value>
+  </data>
+  <data name="Settings_AutoSaveHint" xml:space="preserve">
+    <value>การเปลี่ยนแปลงจะถูกบันทึกโดยอัตโนมัติ</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>✅ บันทึกแล้ว</value>
+  </data>
+  <data name="Settings_Err_SignInRequired" xml:space="preserve">
+    <value>การดึงรายการโมเดลต้องลงชื่อเข้าใช้ (โปรดเข้าสู่ระบบที่หน้าจับภาพ)</value>
+  </data>
+  <data name="Settings_Err_ModelFetchFailed" xml:space="preserve">
+    <value>การดึงรายการโมเดลล้มเหลว: {0}</value>
+  </data>
+  <data name="Settings_Err_HotkeyRegisterFailed" xml:space="preserve">
+    <value>ไม่สามารถลงทะเบียนปุ่มลัดนี้ได้ (อาจมีแอปอื่นใช้งานอยู่ หรือเป็นการผสมที่ไม่ถูกต้อง)</value>
+  </data>
+  <data name="Settings_Err_SaveFailed" xml:space="preserve">
+    <value>บันทึกล้มเหลว: {0}</value>
+  </data>
+  <data name="Settings_Err_KeyNotUsable" xml:space="preserve">
+    <value>ปุ่มนั้นไม่สามารถใช้เป็นปุ่มลัดได้</value>
+  </data>
+  <data name="Settings_Err_ModifierRequired" xml:space="preserve">
+    <value>โปรดผสมกับปุ่มปรับแต่ง เช่น Ctrl / Alt / Shift</value>
+  </data>
+  <data name="Settings_AutoSaveCapture" xml:space="preserve">
+    <value>บันทึกรูปภาพที่จับหน้าจอโดยอัตโนมัติ</value>
+  </data>
+  <data name="Settings_AutoSaveCapture_Hint" xml:space="preserve">
+    <value>ทุกครั้งที่จับภาพหน้าจอ ระบบจะบันทึกไฟล์รูปภาพลงในโฟลเดอร์ที่ระบุไว้ รูปภาพที่แก้ไขแล้วจะไม่ถูกบันทึก (โปรดใช้ “บันทึกเป็น” ในหน้าจอแก้ไขรูปภาพ)</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Label" xml:space="preserve">
+    <value>โฟลเดอร์ปลายทาง</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Placeholder" xml:space="preserve">
+    <value>เส้นทางโฟลเดอร์</value>
+  </data>
+  <data name="Settings_Browse" xml:space="preserve">
+    <value>เรียกดู…</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Label" xml:space="preserve">
+    <value>รูปแบบการบันทึก</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Png" xml:space="preserve">
+    <value>PNG (ไม่สูญเสียคุณภาพ / คุณภาพสูง)</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Jpeg" xml:space="preserve">
+    <value>JPEG (ขนาดเล็ก)</value>
+  </data>
+  <data name="Settings_Err_FolderNotFound" xml:space="preserve">
+    <value>ไม่พบโฟลเดอร์ที่ระบุ</value>
+  </data>
+  <data name="Settings_Err_FolderRequired" xml:space="preserve">
+    <value>โปรดระบุโฟลเดอร์ปลายทาง</value>
+  </data>
+  <data name="TargetLang_en" xml:space="preserve">
+    <value>อังกฤษ</value>
+  </data>
+  <data name="TargetLang_ja" xml:space="preserve">
+    <value>ญี่ปุ่น</value>
+  </data>
+  <data name="TargetLang_zh-Hans" xml:space="preserve">
+    <value>จีน (ตัวย่อ)</value>
+  </data>
+  <data name="TargetLang_ko" xml:space="preserve">
+    <value>เกาหลี</value>
+  </data>
+  <data name="TargetLang_th" xml:space="preserve">
+    <value>ไทย</value>
+  </data>
+  <data name="TargetLang_vi" xml:space="preserve">
+    <value>เวียดนาม</value>
+  </data>
+  <data name="TargetLang_id" xml:space="preserve">
+    <value>อินโดนีเซีย</value>
+  </data>
+  <data name="TargetLang_ru" xml:space="preserve">
+    <value>รัสเซีย</value>
+  </data>
+  <data name="TargetLang_zh-Hant-TW" xml:space="preserve">
+    <value>จีน (ตัวเต็ม・ไต้หวัน)</value>
+  </data>
+  <data name="Admin_PageTitle" xml:space="preserve">
+    <value>การจัดการ</value>
+  </data>
+  <data name="Admin_Checking" xml:space="preserve">
+    <value>กำลังตรวจสอบ…</value>
+  </data>
+  <data name="Admin_Heading" xml:space="preserve">
+    <value>หน้าจอผู้ดูแลระบบ</value>
+  </data>
+  <data name="Admin_OpenAiKeyTitle" xml:space="preserve">
+    <value>คีย์ API ของ OpenAI</value>
+  </data>
+  <data name="Admin_OpenAiKeyDesc" xml:space="preserve">
+    <value>จะถูกเข้ารหัสและบันทึกไว้ที่เซิร์ฟเวอร์ หลังบันทึกจะไม่แสดงอีก (แสดงเพียงว่าตั้งค่าแล้วหรือไม่)</value>
+  </data>
+  <data name="Admin_Configured" xml:space="preserve">
+    <value>ตั้งค่าแล้ว</value>
+  </data>
+  <data name="Admin_Saving" xml:space="preserve">
+    <value>กำลังบันทึก…</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>ผู้ใช้</value>
+  </data>
+  <data name="Admin_Loading" xml:space="preserve">
+    <value>กำลังโหลด…</value>
+  </data>
+  <data name="Admin_ColEmail" xml:space="preserve">
+    <value>อีเมล</value>
+  </data>
+  <data name="Admin_ColName" xml:space="preserve">
+    <value>ชื่อ</value>
+  </data>
+  <data name="Admin_ColAdmin" xml:space="preserve">
+    <value>ผู้ดูแลระบบ</value>
+  </data>
+  <data name="Admin_RevokeAdmin" xml:space="preserve">
+    <value>ยกเลิกผู้ดูแลระบบ</value>
+  </data>
+  <data name="Admin_MakeAdmin" xml:space="preserve">
+    <value>ตั้งเป็นผู้ดูแลระบบ</value>
+  </data>
+  <data name="Admin_Err_LoadFailed" xml:space="preserve">
+    <value>โหลดล้มเหลว: {0}</value>
+  </data>
+  <data name="Admin_Err_EnterKey" xml:space="preserve">
+    <value>โปรดป้อนคีย์</value>
+  </data>
+  <data name="Admin_Saved" xml:space="preserve">
+    <value>บันทึกแล้ว</value>
+  </data>
+  <data name="Admin_Err_SaveFailed" xml:space="preserve">
+    <value>บันทึกล้มเหลว: {0}</value>
+  </data>
+  <data name="Admin_Err_UpdateFailed" xml:space="preserve">
+    <value>อัปเดตล้มเหลว: {0}</value>
+  </data>
+  <data name="Editor_Title" xml:space="preserve">
+    <value>โปรแกรมแก้ไขรูปภาพ</value>
+  </data>
+  <data name="Editor_NoImage_Before" xml:space="preserve">
+    <value>ไม่มีรูปภาพให้แก้ไข</value>
+  </data>
+  <data name="Editor_NoImage_CaptureLink" xml:space="preserve">
+    <value>หน้าจอจับภาพ</value>
+  </data>
+  <data name="Editor_NoImage_After" xml:space="preserve">
+    <value>เพื่อจับภาพแล้วกด "แก้ไข" หรือจะแก้ไขรูปภาพที่อยู่ในคลิปบอร์ดได้โดยตรง</value>
+  </data>
+  <data name="Editor_EditClipboard" xml:space="preserve">
+    <value>📋🖊️ แก้ไขรูปภาพในคลิปบอร์ด</value>
+  </data>
+  <data name="Editor_EditClipboard_Title" xml:space="preserve">
+    <value>เปิดรูปภาพในคลิปบอร์ดด้วยโปรแกรมแก้ไขรูปภาพ</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>↶ เลิกทำ</value>
+  </data>
+  <data name="Editor_Undo_Title" xml:space="preserve">
+    <value>เลิกทำ (⌘Z / Ctrl+Z)</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>↷ ทำซ้ำ</value>
+  </data>
+  <data name="Editor_Redo_Title" xml:space="preserve">
+    <value>ทำซ้ำ (⌘Y / Ctrl+Y)</value>
+  </data>
+  <data name="Editor_ClearAll" xml:space="preserve">
+    <value>ล้างทั้งหมด</value>
+  </data>
+  <data name="Editor_ZoomOut" xml:space="preserve">
+    <value>ย่อ</value>
+  </data>
+  <data name="Editor_ZoomIn" xml:space="preserve">
+    <value>ขยาย</value>
+  </data>
+  <data name="Editor_ZoomFit" xml:space="preserve">
+    <value>พอดีหน้าจอ</value>
+  </data>
+  <data name="Editor_Hand" xml:space="preserve">
+    <value>✋ มือลาก</value>
+  </data>
+  <data name="Editor_Hand_Title" xml:space="preserve">
+    <value>เครื่องมือมือลาก (เลื่อน) ใช้ได้ขณะขยายภาพ และเลื่อนชั่วคราวได้ขณะกดปุ่ม Space ค้างไว้</value>
+  </data>
+  <data name="Editor_Ai_Menu" xml:space="preserve">
+    <value>🤖 AI ▾</value>
+  </data>
+  <data name="Editor_Ai_SignInRequired_Title" xml:space="preserve">
+    <value>ต้องลงชื่อเข้าใช้เพื่อใช้ OCR และการวิเคราะห์ (หน้าจอจับภาพ)</value>
+  </data>
+  <data name="Editor_Ai_SendToOcr" xml:space="preserve">
+    <value>🔤 ส่งไปยัง OCR</value>
+  </data>
+  <data name="Editor_Ai_Analyze" xml:space="preserve">
+    <value>🧠 ให้ AI วิเคราะห์เชิงลึก (คัดลอก md)</value>
+  </data>
+  <data name="Editor_Copy" xml:space="preserve">
+    <value>📋 คัดลอก</value>
+  </data>
+  <data name="Editor_PasteImage" xml:space="preserve">
+    <value>🖼️ วางรูปภาพ</value>
+  </data>
+  <data name="Editor_PasteImage_Title" xml:space="preserve">
+    <value>ซ้อนรูปภาพจากคลิปบอร์ดเป็นเลเยอร์</value>
+  </data>
+  <data name="Editor_Close" xml:space="preserve">
+    <value>ปิด</value>
+  </data>
+  <data name="Editor_Layer_Editing" xml:space="preserve">
+    <value>🖼️ กำลังแก้ไขเลเยอร์รูปภาพ</value>
+  </data>
+  <data name="Editor_Layer_Transform" xml:space="preserve">
+    <value>↔ ย้าย / ปรับขนาด</value>
+  </data>
+  <data name="Editor_Layer_Erase" xml:space="preserve">
+    <value>🧽 ยางลบ</value>
+  </data>
+  <data name="Editor_Layer_EraseSize" xml:space="preserve">
+    <value>ขนาดยางลบ</value>
+  </data>
+  <data name="Editor_Layer_Commit" xml:space="preserve">
+    <value>✅ ยืนยัน</value>
+  </data>
+  <data name="Editor_Cancel" xml:space="preserve">
+    <value>ยกเลิก</value>
+  </data>
+  <data name="Editor_Select_Hint" xml:space="preserve">
+    <value>คลิกที่คำอธิบายเพื่อเลือก แล้วลากเพื่อย้ายได้</value>
+  </data>
+  <data name="Editor_Select_Hint_Selected" xml:space="preserve">
+    <value>(กำลังเลือก: กดปุ่ม Delete เพื่อลบ)</value>
+  </data>
+  <data name="Editor_Rotation" xml:space="preserve">
+    <value>หมุน</value>
+  </data>
+  <data name="Editor_Rotate_Left90" xml:space="preserve">
+    <value>หมุนซ้าย 90°</value>
+  </data>
+  <data name="Editor_Rotate_Right90" xml:space="preserve">
+    <value>หมุนขวา 90°</value>
+  </data>
+  <data name="Editor_Rotate_Reset" xml:space="preserve">
+    <value>กลับเป็น 0°</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>สี</value>
+  </data>
+  <data name="Editor_Width" xml:space="preserve">
+    <value>ความหนา</value>
+  </data>
+  <data name="Editor_Fill" xml:space="preserve">
+    <value>เติมสี</value>
+  </data>
+  <data name="Editor_Arrow_Head" xml:space="preserve">
+    <value>หัวลูกศร</value>
+  </data>
+  <data name="Editor_Arrow_EndOnly" xml:space="preserve">
+    <value>ปลายทางเท่านั้น</value>
+  </data>
+  <data name="Editor_Arrow_StartOnly" xml:space="preserve">
+    <value>จุดเริ่มต้นเท่านั้น</value>
+  </data>
+  <data name="Editor_Arrow_Both" xml:space="preserve">
+    <value>ทั้งสองด้าน</value>
+  </data>
+  <data name="Editor_Arrow_Tip" xml:space="preserve">
+    <value>ปลาย</value>
+  </data>
+  <data name="Editor_Arrow_Triangle30" xml:space="preserve">
+    <value>สามเหลี่ยม (30°)</value>
+  </data>
+  <data name="Editor_Arrow_Triangle45" xml:space="preserve">
+    <value>สามเหลี่ยม (45°)</value>
+  </data>
+  <data name="Editor_Arrow_FilledCircle" xml:space="preserve">
+    <value>● วงกลมทึบ</value>
+  </data>
+  <data name="Editor_Arrow_OpenCircle" xml:space="preserve">
+    <value>○ วงกลมโปร่ง</value>
+  </data>
+  <data name="Editor_Arrow_Square" xml:space="preserve">
+    <value>■ สี่เหลี่ยม</value>
+  </data>
+  <data name="Editor_Text_Color" xml:space="preserve">
+    <value>สีตัวอักษร</value>
+  </data>
+  <data name="Editor_Text_Size" xml:space="preserve">
+    <value>ขนาดตัวอักษร</value>
+  </data>
+  <data name="Editor_Highlight_Color" xml:space="preserve">
+    <value>สีไฮไลต์</value>
+  </data>
+  <data name="Editor_Highlight_Rainbow_Title" xml:space="preserve">
+    <value>สีรุ้ง (ปากกาสีรุ้ง OneNote)</value>
+  </data>
+  <data name="Editor_Opacity" xml:space="preserve">
+    <value>ความโปร่งใส</value>
+  </data>
+  <data name="Editor_Step_Size" xml:space="preserve">
+    <value>ขนาด</value>
+  </data>
+  <data name="Editor_Step_BgColor" xml:space="preserve">
+    <value>สีพื้นหลัง</value>
+  </data>
+  <data name="Editor_Mosaic_Granularity" xml:space="preserve">
+    <value>ความละเอียด</value>
+  </data>
+  <data name="Editor_Emoji_Size" xml:space="preserve">
+    <value>ขนาด</value>
+  </data>
+  <data name="Editor_Crop_Apply" xml:space="preserve">
+    <value>✂️ ยืนยันการครอบตัด</value>
+  </data>
+  <data name="Editor_Tool_Select" xml:space="preserve">
+    <value>เลือก / ย้าย</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>สี่เหลี่ยม</value>
+  </data>
+  <data name="Editor_Tool_Ellipse" xml:space="preserve">
+    <value>วงรี</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>ลูกศร</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>เส้น</value>
+  </data>
+  <data name="Editor_Tool_Freehand" xml:space="preserve">
+    <value>วาดอิสระ</value>
+  </data>
+  <data name="Editor_Tool_FreehandHighlight" xml:space="preserve">
+    <value>ปากกาไฮไลต์ (วาดมือ)</value>
+  </data>
+  <data name="Editor_Tool_Highlight" xml:space="preserve">
+    <value>ไฮไลต์ (สี่เหลี่ยม)</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>ข้อความ</value>
+  </data>
+  <data name="Editor_Tool_Emoji" xml:space="preserve">
+    <value>อิโมจิ</value>
+  </data>
+  <data name="Editor_Tool_Step" xml:space="preserve">
+    <value>หมายเลขลำดับ</value>
+  </data>
+  <data name="Editor_Tool_Mosaic" xml:space="preserve">
+    <value>โมเสก</value>
+  </data>
+  <data name="Editor_Tool_Crop" xml:space="preserve">
+    <value>ครอบตัด</value>
+  </data>
+  <data name="Editor_Err_InitFailed" xml:space="preserve">
+    <value>เริ่มต้นโปรแกรมแก้ไขไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Err_NoClipboardImage" xml:space="preserve">
+    <value>ไม่มีรูปภาพในคลิปบอร์ด กรุณาคัดลอกรูปภาพก่อนแล้วลองอีกครั้ง</value>
+  </data>
+  <data name="Editor_Err_ClipboardLoadFailed" xml:space="preserve">
+    <value>โหลดรูปภาพจากคลิปบอร์ดไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Err_CropTooSmall" xml:space="preserve">
+    <value>พื้นที่ครอบตัดเล็กเกินไป</value>
+  </data>
+  <data name="Editor_Status_Cropped" xml:space="preserve">
+    <value>✅ ครอบตัดแล้ว</value>
+  </data>
+  <data name="Editor_Err_CropFailed" xml:space="preserve">
+    <value>ครอบตัดไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Err_ExportFailed" xml:space="preserve">
+    <value>ส่งออกรูปภาพไม่สำเร็จ</value>
+  </data>
+  <data name="Editor_Status_Copied" xml:space="preserve">
+    <value>✅ คัดลอกไปยังคลิปบอร์ดแล้ว</value>
+  </data>
+  <data name="Editor_Err_CopyFailed" xml:space="preserve">
+    <value>คัดลอกไปยังคลิปบอร์ดไม่สำเร็จ</value>
+  </data>
+  <data name="Editor_Err_CopyFailedEx" xml:space="preserve">
+    <value>คัดลอกไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Err_OcrHandoffFailed" xml:space="preserve">
+    <value>ส่งต่อไปยัง OCR ไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Err_AiSignInRequired" xml:space="preserve">
+    <value>ต้องลงชื่อเข้าใช้เพื่อใช้การวิเคราะห์ด้วย AI (กรุณาเข้าสู่ระบบที่หน้าจอจับภาพ)</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzing" xml:space="preserve">
+    <value>AI กำลังวิเคราะห์รูปภาพ…</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzed" xml:space="preserve">
+    <value>✅ คัดลอกผลการวิเคราะห์ (Markdown) ไปยังคลิปบอร์ดแล้ว</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailed" xml:space="preserve">
+    <value>วิเคราะห์ไม่สำเร็จ</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailedEx" xml:space="preserve">
+    <value>การวิเคราะห์ด้วย AI ไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Err_LayerAddFailed" xml:space="preserve">
+    <value>เพิ่มเลเยอร์รูปภาพไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Status_ImagePasted" xml:space="preserve">
+    <value>✅ วางรูปภาพแล้ว</value>
+  </data>
+  <data name="Editor_Err_LayerCommitFailed" xml:space="preserve">
+    <value>ยืนยันเลเยอร์ไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Web_NoImage_OpenLink" xml:space="preserve">
+    <value>เปิดรูปภาพ</value>
+  </data>
+  <data name="Editor_Web_NoImage_After" xml:space="preserve">
+    <value>เพื่อเลือกไฟล์ หรือวางจากคลิปบอร์ด</value>
+  </data>
+  <data name="Admin_LogsTitle" xml:space="preserve">
+    <value>บันทึก</value>
+  </data>
+  <data name="Admin_LogsDesc" xml:space="preserve">
+    <value>ดูและดาวน์โหลดไฟล์บันทึกของเซิร์ฟเวอร์</value>
+  </data>
+  <data name="Admin_LogsColFile" xml:space="preserve">
+    <value>ชื่อไฟล์</value>
+  </data>
+  <data name="Admin_LogsColSize" xml:space="preserve">
+    <value>ขนาด</value>
+  </data>
+  <data name="Admin_LogsColModified" xml:space="preserve">
+    <value>แก้ไขล่าสุด</value>
+  </data>
+  <data name="Admin_LogsDownload" xml:space="preserve">
+    <value>ดาวน์โหลด</value>
+  </data>
+  <data name="Admin_LogsRefresh" xml:space="preserve">
+    <value>รีเฟรช</value>
+  </data>
+  <data name="Admin_LogsEmpty" xml:space="preserve">
+    <value>ไม่มีไฟล์บันทึก</value>
+  </data>
+  <data name="Admin_Err_LogsLoadFailed" xml:space="preserve">
+    <value>โหลดบันทึกไม่สำเร็จ: {0}</value>
+  </data>
+  <data name="Editor_Text_Font" xml:space="preserve">
+    <value>ฟอนต์</value>
+  </data>
+  <data name="Editor_Font_Gothic" xml:space="preserve">
+    <value>โกธิก (Sans)</value>
+  </data>
+  <data name="Editor_Font_Mincho" xml:space="preserve">
+    <value>มินโช (Serif)</value>
+  </data>
+  <data name="Editor_Font_Serif" xml:space="preserve">
+    <value>เซริฟ (ละติน)</value>
+  </data>
+  <data name="Editor_Font_Mono" xml:space="preserve">
+    <value>โมโนสเปซ</value>
+  </data>
+  <data name="Editor_Font_Hand" xml:space="preserve">
+    <value>ลายมือ</value>
+  </data>
+  <data name="Editor_Font_Impact" xml:space="preserve">
+    <value>Impact</value>
+  </data>
+  <data name="Editor_Text_Bg" xml:space="preserve">
+    <value>สีพื้นหลัง</value>
+  </data>
+  <data name="Editor_BringToFront" xml:space="preserve">
+    <value>ไปหน้าสุด</value>
+  </data>
+  <data name="Editor_BringToFront_Title" xml:space="preserve">
+    <value>ย้ายวัตถุที่เลือกไปไว้หน้าสุด</value>
+  </data>
+  <data name="Editor_SaveAs" xml:space="preserve">
+    <value>💾 บันทึกเป็น</value>
+  </data>
+  <data name="Editor_SaveAs_Title" xml:space="preserve">
+    <value>บันทึกรูปภาพโดยระบุชื่อไฟล์และตำแหน่งที่จัดเก็บ</value>
+  </data>
+  <data name="Editor_SaveAs_Png" xml:space="preserve">
+    <value>บันทึกเป็น PNG</value>
+  </data>
+  <data name="Editor_SaveAs_Jpeg" xml:space="preserve">
+    <value>บันทึกเป็น JPEG</value>
+  </data>
+  <data name="Editor_Status_Saved" xml:space="preserve">
+    <value>บันทึกแล้ว</value>
+  </data>
+  <data name="Editor_Err_SaveFailed" xml:space="preserve">
+    <value>บันทึกไม่สำเร็จ: {0}</value>
+  </data>
+</root>

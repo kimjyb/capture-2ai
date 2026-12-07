@@ -1,0 +1,1281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Capture" xml:space="preserve">
+    <value>擷取</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>歷史記錄</value>
+  </data>
+  <data name="Nav_Editor" xml:space="preserve">
+    <value>圖片編輯</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Nav_Help" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="Nav_Account" xml:space="preserve">
+    <value>帳戶</value>
+  </data>
+  <data name="Nav_Ocr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="Nav_EditImage" xml:space="preserve">
+    <value>編輯</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>開關選單</value>
+  </data>
+  <data name="Nav_LanguageLabel" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="Home_Heading" xml:space="preserve">
+    <value>從圖片辨識文字</value>
+  </data>
+  <data name="Home_NeedSignIn" xml:space="preserve">
+    <value>使用 OCR 前需要先登入。</value>
+  </data>
+  <data name="Home_NoOcrPermission" xml:space="preserve">
+    <value>此帳戶無法使用 OCR（沒有權限）。</value>
+  </data>
+  <data name="Home_PngHint" xml:space="preserve">
+    <value>選擇 PNG 圖片後，會透過伺服器辨識文字（{0}）。</value>
+  </data>
+  <data name="Home_PasteButton" xml:space="preserve">
+    <value>📋 從剪貼簿貼上</value>
+  </data>
+  <data name="Home_Recognizing" xml:space="preserve">
+    <value>辨識中…</value>
+  </data>
+  <data name="Home_ResultHeading" xml:space="preserve">
+    <value>辨識結果</value>
+  </data>
+  <data name="Home_TooLarge10" xml:space="preserve">
+    <value>圖片太大了（最大 10MB）。</value>
+  </data>
+  <data name="Home_NoTextDetected" xml:space="preserve">
+    <value>無法從圖片偵測到文字。</value>
+  </data>
+  <data name="Home_RecognizeFailed" xml:space="preserve">
+    <value>辨識失敗：{0}</value>
+  </data>
+  <data name="Home_Paste_NoImage" xml:space="preserve">
+    <value>剪貼簿中沒有圖片。請先複製圖片後再試一次（需要瀏覽器授權）。</value>
+  </data>
+  <data name="Home_Paste_Failed" xml:space="preserve">
+    <value>從剪貼簿讀取失敗：{0}</value>
+  </data>
+  <data name="Home_CaptureButton" xml:space="preserve">
+    <value>🖥️ 螢幕擷取</value>
+  </data>
+  <data name="Home_CaptureHint" xml:space="preserve">
+    <value>選擇要擷取的螢幕／視窗／分頁，在編輯器中裁切後再進行 OCR。</value>
+  </data>
+  <data name="Home_Capture_Failed" xml:space="preserve">
+    <value>無法擷取螢幕（可能已取消，或您的瀏覽器不支援）。</value>
+  </data>
+  <data name="EditorEntry_Title" xml:space="preserve">
+    <value>編輯圖片</value>
+  </data>
+  <data name="EditorEntry_Intro" xml:space="preserve">
+    <value>選擇要編輯的圖片，或從剪貼簿貼上以開啟編輯器。</value>
+  </data>
+  <data name="EditorEntry_FileLabel" xml:space="preserve">
+    <value>圖片檔案（PNG / JPEG）</value>
+  </data>
+  <data name="EditorEntry_PasteButton" xml:space="preserve">
+    <value>🖼️ 從剪貼簿貼上</value>
+  </data>
+  <data name="EditorEntry_Loading" xml:space="preserve">
+    <value>載入中…</value>
+  </data>
+  <data name="EditorEntry_TooLarge15" xml:space="preserve">
+    <value>圖片太大了（最大 15MB）。</value>
+  </data>
+  <data name="EditorEntry_CannotLoad" xml:space="preserve">
+    <value>無法載入圖片。</value>
+  </data>
+  <data name="EditorEntry_LoadFailed" xml:space="preserve">
+    <value>圖片載入失敗：{0}</value>
+  </data>
+  <data name="Login_SignedInPrefix" xml:space="preserve">
+    <value>已登入：</value>
+  </data>
+  <data name="Login_AdminSuffix" xml:space="preserve">
+    <value>（管理員）</value>
+  </data>
+  <data name="Login_SignOut" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="Login_Prompt" xml:space="preserve">
+    <value>使用 OCR 及翻譯前，請使用 Google 登入。</value>
+  </data>
+  <data name="Login_GoogleSignIn" xml:space="preserve">
+    <value>使用 Google 登入</value>
+  </data>
+  <data name="Login_Err_Cancelled" xml:space="preserve">
+    <value>登入已取消。</value>
+  </data>
+  <data name="Login_Err_State" xml:space="preserve">
+    <value>登入驗證失敗。請再試一次。</value>
+  </data>
+  <data name="Login_Err_Exchange" xml:space="preserve">
+    <value>與 Google 的通訊失敗。</value>
+  </data>
+  <data name="Login_Err_NotConfigured" xml:space="preserve">
+    <value>尚未設定 Google 登入（請聯絡管理員）。</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>設定</value>
+  </data>
+  <data name="Settings_LanguageRestartNotice" xml:space="preserve">
+    <value>已儲存語言設定。重新啟動應用程式後生效。</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>語言</value>
+  </data>
+  <data name="Settings_LanguageLabel" xml:space="preserve">
+    <value>應用程式顯示語言</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>切換整個應用程式的顯示語言。</value>
+  </data>
+  <data name="WebSettings_Intro" xml:space="preserve">
+    <value>應用程式顯示語言等個人設定。</value>
+  </data>
+  <data name="WebSettings_LanguageNote" xml:space="preserve">
+    <value>語言變更會立即生效，並儲存在此裝置（瀏覽器）上。</value>
+  </data>
+  <data name="Capture_Title" xml:space="preserve">
+    <value>擷取</value>
+  </data>
+  <data name="Capture_Intro" xml:space="preserve">
+    <value>用滑鼠選取畫面範圍後，AI 會辨識圖片中的文字並複製到剪貼簿。</value>
+  </data>
+  <data name="Capture_SignInRequired" xml:space="preserve">
+    <value>OCR 與翻譯需要登入（未登入時仍可使用擷取，即儲存與編輯圖片）。</value>
+  </data>
+  <data name="Capture_SigningIn" xml:space="preserve">
+    <value>登入中…</value>
+  </data>
+  <data name="Capture_SignInWithGoogle" xml:space="preserve">
+    <value>使用 Google 登入</value>
+  </data>
+  <data name="Capture_OcrNotEntitled" xml:space="preserve">
+    <value>此帳戶無法使用 OCR 與翻譯（沒有權限）。可在「帳戶」分頁中登出。</value>
+  </data>
+  <data name="Capture_RegionButton" xml:space="preserve">
+    <value>📷 選取範圍並擷取</value>
+  </data>
+  <data name="Capture_DelaySuffix" xml:space="preserve">
+    <value>（{0} 秒後）</value>
+  </data>
+  <data name="Capture_FullScreenTooltip" xml:space="preserve">
+    <value>擷取整個畫面（包含多螢幕的虛擬螢幕）。</value>
+  </data>
+  <data name="Capture_FullScreenButton" xml:space="preserve">
+    <value>🖥️ 全螢幕擷取</value>
+  </data>
+  <data name="Capture_WindowTooltip" xml:space="preserve">
+    <value>會出現覆蓋整個畫面的遮罩。將滑鼠移到目標視窗上時會以外框標示，點擊即可擷取該視窗（Esc／右鍵可取消）。</value>
+  </data>
+  <data name="Capture_WindowButton" xml:space="preserve">
+    <value>🪟 視窗擷取</value>
+  </data>
+  <data name="Capture_DelayLabel" xml:space="preserve">
+    <value>延遲</value>
+  </data>
+  <data name="Capture_DelayAriaLabel" xml:space="preserve">
+    <value>延遲秒數</value>
+  </data>
+  <data name="Capture_DelaySecondsOption" xml:space="preserve">
+    <value>{0} 秒</value>
+  </data>
+  <data name="Capture_CancelButton" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Capture_ImageCopied" xml:space="preserve">
+    <value>✅ 已將圖片複製到剪貼簿</value>
+  </data>
+  <data name="Capture_TextCopied" xml:space="preserve">
+    <value>✅ 已將文字複製到剪貼簿</value>
+  </data>
+  <data name="Capture_EditImageButton" xml:space="preserve">
+    <value>🖊️ 編輯這張圖片</value>
+  </data>
+  <data name="Capture_RecognitionResult" xml:space="preserve">
+    <value>辨識結果</value>
+  </data>
+  <data name="Capture_TranslationResult" xml:space="preserve">
+    <value>翻譯結果</value>
+  </data>
+  <data name="Capture_Err_AuthRestore" xml:space="preserve">
+    <value>還原驗證狀態失敗：{0}</value>
+  </data>
+  <data name="Capture_Err_SignIn" xml:space="preserve">
+    <value>登入失敗：{0}</value>
+  </data>
+  <data name="Capture_Err_Unexpected" xml:space="preserve">
+    <value>發生未預期的錯誤：{0}</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>紀錄</value>
+  </data>
+  <data name="History_Loading" xml:space="preserve">
+    <value>載入中…</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>目前尚無紀錄。</value>
+  </data>
+  <data name="History_SearchPlaceholder" xml:space="preserve">
+    <value>🔍 搜尋文字與翻譯…</value>
+  </data>
+  <data name="History_FilterAllTypes" xml:space="preserve">
+    <value>所有類型</value>
+  </data>
+  <data name="History_SourceCapture" xml:space="preserve">
+    <value>擷取</value>
+  </data>
+  <data name="History_SourceClipboardText" xml:space="preserve">
+    <value>剪貼簿（文字）</value>
+  </data>
+  <data name="History_SourceClipboardImage" xml:space="preserve">
+    <value>剪貼簿（圖片）</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="History_ClearAll" xml:space="preserve">
+    <value>全部清除</value>
+  </data>
+  <data name="History_FilteredCount" xml:space="preserve">
+    <value>{0} / {1} 筆（篩選中）</value>
+  </data>
+  <data name="History_TotalCount" xml:space="preserve">
+    <value>共 {0} 筆</value>
+  </data>
+  <data name="History_NoMatch" xml:space="preserve">
+    <value>沒有符合條件的紀錄。</value>
+  </data>
+  <data name="History_YearGroup" xml:space="preserve">
+    <value>{0} 年（{1} 筆）</value>
+  </data>
+  <data name="History_MonthGroup" xml:space="preserve">
+    <value>{0} 月（{1} 筆）</value>
+  </data>
+  <data name="History_DayCount" xml:space="preserve">
+    <value>（{0} 筆）</value>
+  </data>
+  <data name="History_ImageAlt" xml:space="preserve">
+    <value>圖片</value>
+  </data>
+  <data name="History_ImageCopyTitle" xml:space="preserve">
+    <value>雙擊以複製圖片</value>
+  </data>
+  <data name="History_Copied" xml:space="preserve">
+    <value>已複製</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>刪除</value>
+  </data>
+  <data name="History_TextCopyTitle" xml:space="preserve">
+    <value>雙擊以複製</value>
+  </data>
+  <data name="History_Translation" xml:space="preserve">
+    <value>翻譯</value>
+  </data>
+  <data name="History_SourceUnknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="History_Err_ImageNotFound" xml:space="preserve">
+    <value>找不到圖片檔案。</value>
+  </data>
+  <data name="History_Err_ImageCopyFailed" xml:space="preserve">
+    <value>將圖片複製到剪貼簿失敗。</value>
+  </data>
+  <data name="History_Err_ImageCopyException" xml:space="preserve">
+    <value>複製圖片失敗：{0}</value>
+  </data>
+  <data name="History_Err_RemoveFailed" xml:space="preserve">
+    <value>刪除紀錄失敗：{0}</value>
+  </data>
+  <data name="History_Err_ClearFailed" xml:space="preserve">
+    <value>清除紀錄失敗：{0}</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="Help_Version" xml:space="preserve">
+    <value>版本：{0}</value>
+  </data>
+  <data name="Help_Intro" xml:space="preserve">
+    <value>這是一款擷取畫面後，由 AI（OpenAI Vision）辨識圖片中文字並複製到剪貼簿的應用程式。
+    也可以為圖片加上註解（圖片編輯）與管理紀錄。各項目可點擊標題展開或收合。</value>
+  </data>
+  <data name="Help_S1_Summary" xml:space="preserve">
+    <value>① 這款應用程式能做什麼</value>
+  </data>
+  <data name="Help_S1_Capture" xml:space="preserve">
+    <value>&lt;strong&gt;擷取（3 種）&lt;/strong&gt;：範圍選取／全螢幕／前景視窗（全螢幕與視窗僅限 Windows）。</value>
+  </data>
+  <data name="Help_S1_Ocr" xml:space="preserve">
+    <value>&lt;strong&gt;文字辨識（OCR）&lt;/strong&gt;：辨識範圍選取擷取的文字，並將文字複製到剪貼簿（需登入）。</value>
+  </data>
+  <data name="Help_S1_Translate" xml:space="preserve">
+    <value>&lt;strong&gt;自動翻譯&lt;/strong&gt;：可將辨識到的文字翻譯成指定語言（需登入）。</value>
+  </data>
+  <data name="Help_S1_Editor" xml:space="preserve">
+    <value>&lt;strong&gt;圖片編輯&lt;/strong&gt;：可為擷取或剪貼簿中的圖片加上箭頭、圖形、文字、馬賽克等註解。</value>
+  </data>
+  <data name="Help_S1_ImageOnly" xml:space="preserve">
+    <value>&lt;strong&gt;僅使用圖片&lt;/strong&gt;：即使未登入，也可將擷取的圖片儲存到剪貼簿／紀錄並進行編輯。</value>
+  </data>
+  <data name="Help_S1_History" xml:space="preserve">
+    <value>&lt;strong&gt;剪貼簿紀錄&lt;/strong&gt;：將擷取結果與複製的文字、圖片保留於紀錄中，方便日後取用。</value>
+  </data>
+  <data name="Help_S1_Hotkey" xml:space="preserve">
+    <value>&lt;strong&gt;全域快速鍵／常駐圖示&lt;/strong&gt;：即使視窗已最小化，也能啟動擷取。</value>
+  </data>
+  <data name="Help_S2_Summary" xml:space="preserve">
+    <value>② 登入（OCR 與翻譯所需）</value>
+  </data>
+  <data name="Help_S2_SignInRequired" xml:space="preserve">
+    <value>&lt;strong&gt;OCR（文字辨識）與翻譯需要使用 Google 帳戶登入&lt;/strong&gt;。
+            可從&lt;a href="account"&gt;帳戶頁面&lt;/a&gt;的「使用 Google 登入」進行。</value>
+  </data>
+  <data name="Help_S2_ApiKeyNote" xml:space="preserve">
+    <value>OpenAI 的 API 金鑰由&lt;strong&gt;管理員在伺服器端設定&lt;/strong&gt;。您不需要在這款應用程式中輸入金鑰。
+            OCR、翻譯與分析皆透過伺服器（backend）執行。</value>
+  </data>
+  <data name="Help_S2_NoSignInCapture" xml:space="preserve">
+    <value>&lt;strong&gt;擷取（儲存與編輯圖片）即使未登入也可使用。&lt;/strong&gt;需要登入的只有 OCR、翻譯與 AI 分析。</value>
+  </data>
+  <data name="Help_S2_AccountPage" xml:space="preserve">
+    <value>登入狀態、使用者資訊與登出皆可在&lt;a href="account"&gt;帳戶頁面&lt;/a&gt;確認與操作。</value>
+  </data>
+  <data name="Help_S2_Models" xml:space="preserve">
+    <value>可使用的&lt;strong&gt;模型&lt;/strong&gt;於登入後，在&lt;a href="settings"&gt;設定頁面&lt;/a&gt;的「🔄 取得可用的模型」從伺服器取得並選擇。預設為 &lt;code&gt;{0}&lt;/code&gt;。</value>
+  </data>
+  <data name="Help_S3_Summary" xml:space="preserve">
+    <value>③ 擷取的使用方式</value>
+  </data>
+  <data name="Help_S3_Buttons" xml:space="preserve">
+    <value>&lt;a href=""&gt;擷取頁面&lt;/a&gt;有下列按鈕（全螢幕與視窗僅在 Windows 顯示）。</value>
+  </data>
+  <data name="Help_S3_Region" xml:space="preserve">
+    <value>&lt;strong&gt;📷 選取範圍並擷取&lt;/strong&gt;：用滑鼠選取範圍。
+                若已登入且開啟自動 OCR，辨識到的文字會自動進入剪貼簿。</value>
+  </data>
+  <data name="Help_S3_RegionWindows" xml:space="preserve">
+    <value>&lt;strong&gt;Windows&lt;/strong&gt;：會啟動剪取工具（Snipping Tool）的範圍剪取（應用程式會自動最小化）。</value>
+  </data>
+  <data name="Help_S3_RegionMac" xml:space="preserve">
+    <value>&lt;strong&gt;macOS&lt;/strong&gt;：會顯示標準的範圍選取游標。</value>
+  </data>
+  <data name="Help_S3_FullScreen" xml:space="preserve">
+    <value>&lt;strong&gt;🖥️ 全螢幕擷取&lt;/strong&gt;（Windows）：拍攝包含多螢幕的整個畫面。&lt;strong&gt;不進行 OCR，僅儲存圖片&lt;/strong&gt;。</value>
+  </data>
+  <data name="Help_S3_Window" xml:space="preserve">
+    <value>&lt;strong&gt;🪟 視窗擷取&lt;/strong&gt;（Windows）：自動偵測前景（作用中）視窗的外框並拍攝。&lt;strong&gt;不進行 OCR，僅儲存圖片&lt;/strong&gt;。
+                先將目標視窗置於前景再按下（或在延遲期間將其置於前景）會更可靠。</value>
+  </data>
+  <data name="Help_S3_Flow" xml:space="preserve">
+    <value>處理流程（範圍＋OCR 時）：&lt;strong&gt;選取 → 文字辨識（透過伺服器）→ 複製到剪貼簿 → 儲存到紀錄&lt;/strong&gt;。若開啟自動翻譯也會進行翻譯。</value>
+  </data>
+  <data name="Help_S3_WinNote" xml:space="preserve">
+    <value>&lt;strong&gt;Windows 注意事項（範圍選取）：&lt;/strong&gt;需要開啟剪取工具的「自動將剪取區域複製到剪貼簿」設定（預設開啟）。
+            若關閉則無法取得結果，會因逾時（最長約 15 秒）而被視為取消。</value>
+  </data>
+  <data name="Help_S4_Summary" xml:space="preserve">
+    <value>④ 圖片編輯</value>
+  </data>
+  <data name="Help_S4_Intro" xml:space="preserve">
+    <value>可在&lt;a href="editor"&gt;圖片編輯頁面&lt;/a&gt;為擷取的圖片或剪貼簿中的圖片加上註解。</value>
+  </data>
+  <data name="Help_S4_Tools" xml:space="preserve">
+    <value>工具：選取／矩形／橢圓／直線／&lt;strong&gt;箭頭&lt;/strong&gt;／手繪／螢光筆／文字／表情符號／編號步驟／強調／馬賽克／裁切。</value>
+  </data>
+  <data name="Help_S4_UndoRedo" xml:space="preserve">
+    <value>支援復原、重做、縮放、手形工具（放大時的平移）。</value>
+  </data>
+  <data name="Help_S4_CopyAi" xml:space="preserve">
+    <value>編輯結果可用 &lt;strong&gt;📋 複製&lt;/strong&gt; 複製到剪貼簿。也可從 &lt;strong&gt;🤖 AI&lt;/strong&gt; 執行 OCR 與詳細分析（需登入）。</value>
+  </data>
+  <data name="Help_S4_OpenClipboard" xml:space="preserve">
+    <value>可在擷取畫面點選「編輯剪貼簿圖片」，或從編輯頁面的空白狀態直接開啟剪貼簿圖片。</value>
+  </data>
+  <data name="Help_S4_AutoOpen" xml:space="preserve">
+    <value>若在&lt;a href="settings"&gt;設定&lt;/a&gt;中開啟「擷取後自動啟動圖片編輯畫面」，擷取後編輯器會立即開啟。</value>
+  </data>
+  <data name="Help_S5_Summary" xml:space="preserve">
+    <value>⑤ 快速鍵（全域）與延遲擷取</value>
+  </data>
+  <data name="Help_S5_Global" xml:space="preserve">
+    <value>&lt;strong&gt;全域快速鍵&lt;/strong&gt;：點擊&lt;a href="settings"&gt;設定頁面&lt;/a&gt;的「擷取快速鍵」欄位，
+            按下修飾鍵（Ctrl／Alt／Shift／Win・Cmd）與一般按鍵的組合即可註冊。
+            &lt;strong&gt;即使應用程式已最小化或未在作用中&lt;/strong&gt;，也能用此鍵啟動擷取（範圍選取）。</value>
+  </data>
+  <data name="Help_S5_Delay" xml:space="preserve">
+    <value>&lt;strong&gt;延遲擷取&lt;/strong&gt;：可在擷取頁面的「延遲」指定 0〜{0} 秒。
+            適用於需要在開始前先做準備的情況，例如拍攝已開啟選單的狀態（等待期間也可取消）。</value>
+  </data>
+  <data name="Help_S6_Summary" xml:space="preserve">
+    <value>⑥ 自動翻譯</value>
+  </data>
+  <data name="Help_S6_Enable" xml:space="preserve">
+    <value>在&lt;a href="settings"&gt;設定頁面&lt;/a&gt;開啟「辨識後自動翻譯」，並選擇「翻譯目標語言」（需登入）。</value>
+  </data>
+  <data name="Help_S6_Both" xml:space="preserve">
+    <value>以範圍選取擷取進行 OCR 後，除了辨識到的原文，也會顯示譯文並儲存到紀錄。</value>
+  </data>
+  <data name="Help_S6_ClipboardOriginal" xml:space="preserve">
+    <value>複製到剪貼簿的是&lt;strong&gt;辨識到的原文&lt;/strong&gt;（譯文可在畫面或紀錄中雙擊複製）。</value>
+  </data>
+  <data name="Help_S7_Summary" xml:space="preserve">
+    <value>⑦ 僅使用圖片（不需登入）</value>
+  </data>
+  <data name="Help_S7_Intro" xml:space="preserve">
+    <value>下列任一情況都不會進行文字辨識，&lt;strong&gt;僅將圖片&lt;/strong&gt;儲存到剪貼簿與紀錄（不需登入）。</value>
+  </data>
+  <data name="Help_S7_OffOcr" xml:space="preserve">
+    <value>在&lt;a href="settings"&gt;設定&lt;/a&gt;中將「擷取後自動執行 OCR…」&lt;strong&gt;關閉&lt;/strong&gt;時。</value>
+  </data>
+  <data name="Help_S7_NoSignIn" xml:space="preserve">
+    <value>未登入時進行範圍選取擷取（會略過 OCR）。</value>
+  </data>
+  <data name="Help_S7_FullWindow" xml:space="preserve">
+    <value>全螢幕與視窗擷取（這些一律僅圖片）。</value>
+  </data>
+  <data name="Help_S7_NoSend" xml:space="preserve">
+    <value>因不會傳送到伺服器，所以也不會產生費用。當您想直接將圖片貼到其他應用程式時很方便。</value>
+  </data>
+  <data name="Help_S8_Summary" xml:space="preserve">
+    <value>⑧ 剪貼簿監看與紀錄</value>
+  </data>
+  <data name="Help_S8_Monitor" xml:space="preserve">
+    <value>&lt;strong&gt;剪貼簿監看&lt;/strong&gt;：在&lt;a href="settings"&gt;設定頁面&lt;/a&gt;開啟「自動將剪貼簿內容記錄到紀錄」後，
+            應用程式執行期間，在其他應用程式中複製的&lt;strong&gt;文字與圖片&lt;/strong&gt;也會自動記錄到紀錄。</value>
+  </data>
+  <data name="Help_S8_HistoryPage" xml:space="preserve">
+    <value>&lt;strong&gt;紀錄頁面&lt;/strong&gt;可進行的操作：</value>
+  </data>
+  <data name="Help_S8_Group" xml:space="preserve">
+    <value>以年／月／日分組顯示（當天會自動展開）。</value>
+  </data>
+  <data name="Help_S8_TextCopy" xml:space="preserve">
+    <value>&lt;strong&gt;雙擊複製&lt;/strong&gt;文字與譯文。</value>
+  </data>
+  <data name="Help_S8_ImageCopy" xml:space="preserve">
+    <value>&lt;strong&gt;雙擊圖片縮圖即可複製圖片&lt;/strong&gt;。</value>
+  </data>
+  <data name="Help_S8_Delete" xml:space="preserve">
+    <value>各項目的「刪除」，或「全部清除」。</value>
+  </data>
+  <data name="Help_S8_Badge" xml:space="preserve">
+    <value>項目類型會以標籤顯示：擷取／剪貼簿（文字）／剪貼簿（圖片）。</value>
+  </data>
+  <data name="Help_S9_Summary" xml:space="preserve">
+    <value>⑨ 常駐（系統匣／選單列）圖示</value>
+  </data>
+  <data name="Help_S9_Tray" xml:space="preserve">
+    <value>Windows 會在通知區域、macOS 會在選單列顯示常駐圖示。
+            可從圖示的選單執行&lt;strong&gt;擷取、紀錄、設定、顯示視窗、結束&lt;/strong&gt;。</value>
+  </data>
+  <data name="Help_S9_Persist" xml:space="preserve">
+    <value>即使將視窗最小化或關閉，應用程式仍會持續常駐，可從快速鍵或常駐圖示立即擷取。
+            點擊圖示會將視窗還原至前景。</value>
+  </data>
+  <data name="Help_S10_Summary" xml:space="preserve">
+    <value>⑩ 設定項目一覽</value>
+  </data>
+  <data name="Help_S10_ColItem" xml:space="preserve">
+    <value>項目</value>
+  </data>
+  <data name="Help_S10_ColDesc" xml:space="preserve">
+    <value>說明</value>
+  </data>
+  <data name="Help_S10_Model" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Help_S10_ModelDesc" xml:space="preserve">
+    <value>用於 OCR 與翻譯的模型。登入後按「取得」可從伺服器允許的清單中選擇。</value>
+  </data>
+  <data name="Help_S10_Prompt" xml:space="preserve">
+    <value>OCR 時的額外提示詞</value>
+  </data>
+  <data name="Help_S10_PromptDesc" xml:space="preserve">
+    <value>附加於辨識指示的補充內容（例如「數字請用半形」）。可留空。</value>
+  </data>
+  <data name="Help_S10_AutoOcr" xml:space="preserve">
+    <value>自動 OCR</value>
+  </data>
+  <data name="Help_S10_AutoOcrDesc" xml:space="preserve">
+    <value>關閉時僅儲存圖片（不需登入）。僅對範圍選取擷取生效。</value>
+  </data>
+  <data name="Help_S10_AutoTranslate" xml:space="preserve">
+    <value>自動翻譯</value>
+  </data>
+  <data name="Help_S10_AutoTranslateDesc" xml:space="preserve">
+    <value>辨識後也會產生譯文。請選擇翻譯目標語言（需登入）。</value>
+  </data>
+  <data name="Help_S10_Monitor" xml:space="preserve">
+    <value>剪貼簿監看</value>
+  </data>
+  <data name="Help_S10_MonitorDesc" xml:space="preserve">
+    <value>自動將複製的文字與圖片記錄到紀錄。</value>
+  </data>
+  <data name="Help_S10_AutoEditor" xml:space="preserve">
+    <value>擷取後自動啟動圖片編輯</value>
+  </data>
+  <data name="Help_S10_AutoEditorDesc" xml:space="preserve">
+    <value>擷取後立即開啟編輯器（預設關閉）。</value>
+  </data>
+  <data name="Help_S10_Hotkey" xml:space="preserve">
+    <value>快速鍵</value>
+  </data>
+  <data name="Help_S10_HotkeyDesc" xml:space="preserve">
+    <value>即使最小化也有效的全域擷取按鍵。</value>
+  </data>
+  <data name="Help_S10_Delay" xml:space="preserve">
+    <value>延遲（擷取頁面）</value>
+  </data>
+  <data name="Help_S10_DelayDesc" xml:space="preserve">
+    <value>擷取開始前的等待秒數（0〜{0}）。</value>
+  </data>
+  <data name="Help_S10_AccountNote" xml:space="preserve">
+    <value>※ 登入、登出與使用者資訊請在&lt;a href="account"&gt;帳戶頁面&lt;/a&gt;進行。</value>
+  </data>
+  <data name="Help_S11_Summary" xml:space="preserve">
+    <value>⑪ 安全性與隱私權</value>
+  </data>
+  <data name="Help_S11_ApiKey" xml:space="preserve">
+    <value>&lt;strong&gt;API 金鑰&lt;/strong&gt;：OpenAI 的金鑰由管理員在伺服器端安全保管。不會儲存在這款應用程式（裝置）中。</value>
+  </data>
+  <data name="Help_S11_SignIn" xml:space="preserve">
+    <value>&lt;strong&gt;登入&lt;/strong&gt;：以 Google 帳戶進行身分驗證。OCR 與翻譯透過伺服器執行，只有獲准的帳戶才能執行。</value>
+  </data>
+  <data name="Help_S11_ImageSend" xml:space="preserve">
+    <value>&lt;strong&gt;圖片傳送&lt;/strong&gt;：進行 OCR 與 AI 分析時，目標圖片會為了辨識而透過伺服器傳送給 OpenAI。
+                請注意機密資訊的處理（若僅使用圖片則不會傳送）。</value>
+  </data>
+  <data name="Help_S11_Injection" xml:space="preserve">
+    <value>&lt;strong&gt;對指示文字的抵抗力&lt;/strong&gt;：即使圖片中含有「看似指示的文句」，我們也已採取措施使其僅作為資料轉錄，
+                但無法完全防範。辨識結果會顯示在畫面上，因此在重要用途中請確認內容後再貼上。</value>
+  </data>
+  <data name="Help_S12_Summary" xml:space="preserve">
+    <value>⑫ 遇到問題時</value>
+  </data>
+  <data name="Help_S12_SignInNeeded" xml:space="preserve">
+    <value>&lt;strong&gt;出現「需要登入」&lt;/strong&gt;：請在&lt;a href="account"&gt;帳戶頁面&lt;/a&gt;使用 Google 登入。OCR 與翻譯為必要條件。</value>
+  </data>
+  <data name="Help_S12_NoPermission" xml:space="preserve">
+    <value>&lt;strong&gt;出現「沒有權限」&lt;/strong&gt;：該帳戶未獲准使用 OCR 與翻譯。請洽詢管理員。</value>
+  </data>
+  <data name="Help_S12_NoModels" xml:space="preserve">
+    <value>&lt;strong&gt;無法取得模型清單&lt;/strong&gt;：請確認是否已登入。未登入時無法取得。</value>
+  </data>
+  <data name="Help_S12_WinClip" xml:space="preserve">
+    <value>&lt;strong&gt;（Windows）剪取未反映或逾時&lt;/strong&gt;：請開啟剪取工具的「自動將剪取區域複製到剪貼簿」。</value>
+  </data>
+  <data name="Help_S12_WinDpi" xml:space="preserve">
+    <value>&lt;strong&gt;（Windows）全螢幕或視窗擷取偏移／無法擷取&lt;/strong&gt;：在高 DPI（縮放顯示）或多螢幕設定下可能有已知限制。請也試試範圍選取擷取。</value>
+  </data>
+  <data name="Help_S12_WinSmartScreen" xml:space="preserve">
+    <value>&lt;strong&gt;（Windows）未簽署的警告（SmartScreen）&lt;/strong&gt;：發行版未簽署，首次請以「其他資訊 → 執行」啟動。</value>
+  </data>
+  <data name="Help_S12_MacScreen" xml:space="preserve">
+    <value>&lt;strong&gt;（macOS）無法擷取畫面&lt;/strong&gt;：請至系統設定 → 隱私權與安全性 → 螢幕錄製 中允許此應用程式，並重新啟動。</value>
+  </data>
+  <data name="Account_Title" xml:space="preserve">
+    <value>帳戶</value>
+  </data>
+  <data name="Account_SignedInTitle" xml:space="preserve">
+    <value>已登入</value>
+  </data>
+  <data name="Account_AdminSuffix" xml:space="preserve">
+    <value>（管理員）</value>
+  </data>
+  <data name="Account_OcrUsageLabel" xml:space="preserve">
+    <value>OCR 與翻譯的使用：</value>
+  </data>
+  <data name="Account_OcrAvailable" xml:space="preserve">
+    <value>可使用</value>
+  </data>
+  <data name="Account_OcrNoPermission" xml:space="preserve">
+    <value>沒有權限</value>
+  </data>
+  <data name="Account_SignOutButton" xml:space="preserve">
+    <value>登出</value>
+  </data>
+  <data name="Account_SignInTitle" xml:space="preserve">
+    <value>登入</value>
+  </data>
+  <data name="Account_SignInDescription" xml:space="preserve">
+    <value>要使用 OCR 與翻譯，請使用 Google 登入。擷取（儲存與編輯圖片）即使未登入也可使用。</value>
+  </data>
+  <data name="Account_SigningIn" xml:space="preserve">
+    <value>登入中…</value>
+  </data>
+  <data name="Account_SignInWithGoogle" xml:space="preserve">
+    <value>使用 Google 登入</value>
+  </data>
+  <data name="Account_Err_RestoreFailed" xml:space="preserve">
+    <value>還原驗證狀態失敗：{0}</value>
+  </data>
+  <data name="Account_Err_SignInFailed" xml:space="preserve">
+    <value>登入失敗：{0}</value>
+  </data>
+  <data name="Settings_ModelSection" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Pre" xml:space="preserve">
+    <value>OpenAI API 金鑰由</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Strong" xml:space="preserve">
+    <value>管理員在伺服器端設定</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Post" xml:space="preserve">
+    <value>（不需在這款應用程式中輸入）。OCR、翻譯與分析皆透過 backend 執行，使用時需要登入。</value>
+  </data>
+  <data name="Settings_ModelLabel" xml:space="preserve">
+    <value>模型</value>
+  </data>
+  <data name="Settings_ModelDefaultHint" xml:space="preserve">
+    <value>預設：{0}。可從伺服器允許的模型中選擇。</value>
+  </data>
+  <data name="Settings_ModelFetching" xml:space="preserve">
+    <value>取得中…</value>
+  </data>
+  <data name="Settings_ModelFetchButton" xml:space="preserve">
+    <value>🔄 取得可用的模型</value>
+  </data>
+  <data name="Settings_ModelFetchHint" xml:space="preserve">
+    <value>在已登入的狀態下按下，即可從伺服器允許的模型清單中選擇。</value>
+  </data>
+  <data name="Settings_OcrSection" xml:space="preserve">
+    <value>OCR 與翻譯</value>
+  </data>
+  <data name="Settings_AdditionalPromptLabel" xml:space="preserve">
+    <value>OCR 時想額外提供給 AI 的提示詞</value>
+  </data>
+  <data name="Settings_AdditionalPromptPlaceholder" xml:space="preserve">
+    <value>例如：請勿打亂表格，數字請以半形輸出</value>
+  </data>
+  <data name="Settings_AdditionalPromptHint" xml:space="preserve">
+    <value>會附加於辨識指示。留空也無妨。</value>
+  </data>
+  <data name="Settings_AutoOcrLabel" xml:space="preserve">
+    <value>擷取後自動執行 OCR（文字辨識）</value>
+  </data>
+  <data name="Settings_AutoOcrHint" xml:space="preserve">
+    <value>關閉時，擷取範圍後只會將圖片儲存到剪貼簿與紀錄（不需登入）。</value>
+  </data>
+  <data name="Settings_AutoTranslateLabel" xml:space="preserve">
+    <value>辨識後自動翻譯</value>
+  </data>
+  <data name="Settings_TargetLanguageLabel" xml:space="preserve">
+    <value>翻譯目標語言</value>
+  </data>
+  <data name="Settings_StartupSection" xml:space="preserve">
+    <value>開機啟動</value>
+  </data>
+  <data name="Settings_StartupLabel" xml:space="preserve">
+    <value>Windows 啟動時自動執行</value>
+  </data>
+  <data name="Settings_StartupHint" xml:space="preserve">
+    <value>登入 Windows 時自動啟動。最小化後會常駐系統匣。</value>
+  </data>
+  <data name="Settings_CaptureSection" xml:space="preserve">
+    <value>擷取與編輯</value>
+  </data>
+  <data name="Settings_ClipboardMonitorLabel" xml:space="preserve">
+    <value>自動將剪貼簿內容記錄到紀錄</value>
+  </data>
+  <data name="Settings_ClipboardMonitorHint" xml:space="preserve">
+    <value>儲存後會立即反映。</value>
+  </data>
+  <data name="Settings_ClipboardMonitorMacNote" xml:space="preserve">
+    <value>（在 Mac 上僅在應用程式作用中時記錄）</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorLabel" xml:space="preserve">
+    <value>擷取後自動啟動圖片編輯畫面</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorHint" xml:space="preserve">
+    <value>開啟後，擷取範圍後會立即開啟圖片編輯畫面（預設：關閉）。</value>
+  </data>
+  <data name="Settings_HotkeyLabel" xml:space="preserve">
+    <value>擷取快速鍵（全域）</value>
+  </data>
+  <data name="Settings_HotkeyPlaceholder" xml:space="preserve">
+    <value>點擊這裡並按下按鍵組合</value>
+  </data>
+  <data name="Settings_HotkeyClear" xml:space="preserve">
+    <value>清除</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>請將 Ctrl / Alt / Shift / {0} 與一般按鍵組合使用。即使應用程式已最小化也有效。</value>
+  </data>
+  <data name="Settings_AutoSaveHint" xml:space="preserve">
+    <value>變更將自動儲存</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>✅ 已儲存</value>
+  </data>
+  <data name="Settings_Err_SignInRequired" xml:space="preserve">
+    <value>取得模型清單需要登入（請在擷取畫面登入）。</value>
+  </data>
+  <data name="Settings_Err_ModelFetchFailed" xml:space="preserve">
+    <value>取得模型清單失敗：{0}</value>
+  </data>
+  <data name="Settings_Err_HotkeyRegisterFailed" xml:space="preserve">
+    <value>無法註冊此快速鍵（可能正被其他應用程式使用，或為無效的組合）。</value>
+  </data>
+  <data name="Settings_Err_SaveFailed" xml:space="preserve">
+    <value>儲存失敗：{0}</value>
+  </data>
+  <data name="Settings_Err_KeyNotUsable" xml:space="preserve">
+    <value>該按鍵無法用於快速鍵。</value>
+  </data>
+  <data name="Settings_Err_ModifierRequired" xml:space="preserve">
+    <value>請與 Ctrl / Alt / Shift 等修飾鍵組合使用。</value>
+  </data>
+  <data name="Settings_AutoSaveCapture" xml:space="preserve">
+    <value>自動儲存擷取的圖片</value>
+  </data>
+  <data name="Settings_AutoSaveCapture_Hint" xml:space="preserve">
+    <value>每次擷取畫面時，都會將圖片檔儲存至指定的資料夾。編輯後的圖片不會儲存（請使用圖片編輯畫面的「另存新檔」）。</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Label" xml:space="preserve">
+    <value>儲存資料夾</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Placeholder" xml:space="preserve">
+    <value>資料夾路徑</value>
+  </data>
+  <data name="Settings_Browse" xml:space="preserve">
+    <value>瀏覽…</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Label" xml:space="preserve">
+    <value>儲存格式</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Png" xml:space="preserve">
+    <value>PNG（無損・高畫質）</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Jpeg" xml:space="preserve">
+    <value>JPEG（輕量）</value>
+  </data>
+  <data name="Settings_Err_FolderNotFound" xml:space="preserve">
+    <value>找不到指定的資料夾。</value>
+  </data>
+  <data name="Settings_Err_FolderRequired" xml:space="preserve">
+    <value>請指定儲存資料夾。</value>
+  </data>
+  <data name="TargetLang_en" xml:space="preserve">
+    <value>英文</value>
+  </data>
+  <data name="TargetLang_ja" xml:space="preserve">
+    <value>日文</value>
+  </data>
+  <data name="TargetLang_zh-Hans" xml:space="preserve">
+    <value>中文（簡體）</value>
+  </data>
+  <data name="TargetLang_ko" xml:space="preserve">
+    <value>韓文</value>
+  </data>
+  <data name="TargetLang_th" xml:space="preserve">
+    <value>泰文</value>
+  </data>
+  <data name="TargetLang_vi" xml:space="preserve">
+    <value>越南文</value>
+  </data>
+  <data name="TargetLang_id" xml:space="preserve">
+    <value>印尼文</value>
+  </data>
+  <data name="TargetLang_ru" xml:space="preserve">
+    <value>俄文</value>
+  </data>
+  <data name="TargetLang_zh-Hant-TW" xml:space="preserve">
+    <value>中文（繁體・台灣）</value>
+  </data>
+  <data name="Admin_PageTitle" xml:space="preserve">
+    <value>管理</value>
+  </data>
+  <data name="Admin_Checking" xml:space="preserve">
+    <value>確認中…</value>
+  </data>
+  <data name="Admin_Heading" xml:space="preserve">
+    <value>管理員畫面</value>
+  </data>
+  <data name="Admin_OpenAiKeyTitle" xml:space="preserve">
+    <value>OpenAI API 金鑰</value>
+  </data>
+  <data name="Admin_OpenAiKeyDesc" xml:space="preserve">
+    <value>會加密後儲存於伺服器。儲存後不會再次顯示（僅顯示是否已設定）。</value>
+  </data>
+  <data name="Admin_Configured" xml:space="preserve">
+    <value>已設定</value>
+  </data>
+  <data name="Admin_Saving" xml:space="preserve">
+    <value>儲存中…</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>儲存</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>使用者</value>
+  </data>
+  <data name="Admin_Loading" xml:space="preserve">
+    <value>載入中…</value>
+  </data>
+  <data name="Admin_ColEmail" xml:space="preserve">
+    <value>電子郵件</value>
+  </data>
+  <data name="Admin_ColName" xml:space="preserve">
+    <value>名稱</value>
+  </data>
+  <data name="Admin_ColAdmin" xml:space="preserve">
+    <value>管理員</value>
+  </data>
+  <data name="Admin_RevokeAdmin" xml:space="preserve">
+    <value>解除管理員</value>
+  </data>
+  <data name="Admin_MakeAdmin" xml:space="preserve">
+    <value>設為管理員</value>
+  </data>
+  <data name="Admin_Err_LoadFailed" xml:space="preserve">
+    <value>載入失敗：{0}</value>
+  </data>
+  <data name="Admin_Err_EnterKey" xml:space="preserve">
+    <value>請輸入金鑰。</value>
+  </data>
+  <data name="Admin_Saved" xml:space="preserve">
+    <value>已儲存</value>
+  </data>
+  <data name="Admin_Err_SaveFailed" xml:space="preserve">
+    <value>儲存失敗：{0}</value>
+  </data>
+  <data name="Admin_Err_UpdateFailed" xml:space="preserve">
+    <value>更新失敗：{0}</value>
+  </data>
+  <data name="Editor_Title" xml:space="preserve">
+    <value>圖片編輯器</value>
+  </data>
+  <data name="Editor_NoImage_Before" xml:space="preserve">
+    <value>沒有可編輯的圖片。</value>
+  </data>
+  <data name="Editor_NoImage_CaptureLink" xml:space="preserve">
+    <value>擷取畫面</value>
+  </data>
+  <data name="Editor_NoImage_After" xml:space="preserve">
+    <value>中擷取後按「編輯」，或直接編輯剪貼簿中的圖片。</value>
+  </data>
+  <data name="Editor_EditClipboard" xml:space="preserve">
+    <value>📋🖊️ 編輯剪貼簿圖片</value>
+  </data>
+  <data name="Editor_EditClipboard_Title" xml:space="preserve">
+    <value>以圖片編輯器開啟剪貼簿中的圖片</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>↶ 復原</value>
+  </data>
+  <data name="Editor_Undo_Title" xml:space="preserve">
+    <value>復原（⌘Z / Ctrl+Z）</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>↷ 重做</value>
+  </data>
+  <data name="Editor_Redo_Title" xml:space="preserve">
+    <value>重做（⌘Y / Ctrl+Y）</value>
+  </data>
+  <data name="Editor_ClearAll" xml:space="preserve">
+    <value>全部清除</value>
+  </data>
+  <data name="Editor_ZoomOut" xml:space="preserve">
+    <value>縮小</value>
+  </data>
+  <data name="Editor_ZoomIn" xml:space="preserve">
+    <value>放大</value>
+  </data>
+  <data name="Editor_ZoomFit" xml:space="preserve">
+    <value>符合畫面</value>
+  </data>
+  <data name="Editor_Hand" xml:space="preserve">
+    <value>✋ 手形</value>
+  </data>
+  <data name="Editor_Hand_Title" xml:space="preserve">
+    <value>手形工具（移動）。放大檢視時可用。按住空白鍵時也可暫時移動。</value>
+  </data>
+  <data name="Editor_Ai_Menu" xml:space="preserve">
+    <value>🤖 AI ▾</value>
+  </data>
+  <data name="Editor_Ai_SignInRequired_Title" xml:space="preserve">
+    <value>使用 OCR 與分析需要先登入（擷取畫面）</value>
+  </data>
+  <data name="Editor_Ai_SendToOcr" xml:space="preserve">
+    <value>🔤 傳送至 OCR</value>
+  </data>
+  <data name="Editor_Ai_Analyze" xml:space="preserve">
+    <value>🧠 由 AI 詳細分析（複製 md）</value>
+  </data>
+  <data name="Editor_Copy" xml:space="preserve">
+    <value>📋 複製</value>
+  </data>
+  <data name="Editor_PasteImage" xml:space="preserve">
+    <value>🖼️ 貼上圖片</value>
+  </data>
+  <data name="Editor_PasteImage_Title" xml:space="preserve">
+    <value>將剪貼簿中的圖片以圖層方式疊加</value>
+  </data>
+  <data name="Editor_Close" xml:space="preserve">
+    <value>關閉</value>
+  </data>
+  <data name="Editor_Layer_Editing" xml:space="preserve">
+    <value>🖼️ 圖片圖層編輯中</value>
+  </data>
+  <data name="Editor_Layer_Transform" xml:space="preserve">
+    <value>↔ 移動・調整大小</value>
+  </data>
+  <data name="Editor_Layer_Erase" xml:space="preserve">
+    <value>🧽 橡皮擦</value>
+  </data>
+  <data name="Editor_Layer_EraseSize" xml:space="preserve">
+    <value>橡皮擦大小</value>
+  </data>
+  <data name="Editor_Layer_Commit" xml:space="preserve">
+    <value>✅ 確定</value>
+  </data>
+  <data name="Editor_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Editor_Select_Hint" xml:space="preserve">
+    <value>點選註解即可選取 → 拖曳即可移動。</value>
+  </data>
+  <data name="Editor_Select_Hint_Selected" xml:space="preserve">
+    <value>（已選取：按 Delete 鍵刪除）</value>
+  </data>
+  <data name="Editor_Rotation" xml:space="preserve">
+    <value>旋轉</value>
+  </data>
+  <data name="Editor_Rotate_Left90" xml:space="preserve">
+    <value>向左 90°</value>
+  </data>
+  <data name="Editor_Rotate_Right90" xml:space="preserve">
+    <value>向右 90°</value>
+  </data>
+  <data name="Editor_Rotate_Reset" xml:space="preserve">
+    <value>歸零至 0°</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>顏色</value>
+  </data>
+  <data name="Editor_Width" xml:space="preserve">
+    <value>粗細</value>
+  </data>
+  <data name="Editor_Fill" xml:space="preserve">
+    <value>填滿</value>
+  </data>
+  <data name="Editor_Arrow_Head" xml:space="preserve">
+    <value>箭頭</value>
+  </data>
+  <data name="Editor_Arrow_EndOnly" xml:space="preserve">
+    <value>僅終點</value>
+  </data>
+  <data name="Editor_Arrow_StartOnly" xml:space="preserve">
+    <value>僅起點</value>
+  </data>
+  <data name="Editor_Arrow_Both" xml:space="preserve">
+    <value>兩端</value>
+  </data>
+  <data name="Editor_Arrow_Tip" xml:space="preserve">
+    <value>末端</value>
+  </data>
+  <data name="Editor_Arrow_Triangle30" xml:space="preserve">
+    <value>三角形（30°）</value>
+  </data>
+  <data name="Editor_Arrow_Triangle45" xml:space="preserve">
+    <value>三角形（45°）</value>
+  </data>
+  <data name="Editor_Arrow_FilledCircle" xml:space="preserve">
+    <value>● 實心圓</value>
+  </data>
+  <data name="Editor_Arrow_OpenCircle" xml:space="preserve">
+    <value>○ 空心圓</value>
+  </data>
+  <data name="Editor_Arrow_Square" xml:space="preserve">
+    <value>■ 方形</value>
+  </data>
+  <data name="Editor_Text_Color" xml:space="preserve">
+    <value>文字顏色</value>
+  </data>
+  <data name="Editor_Text_Size" xml:space="preserve">
+    <value>文字大小</value>
+  </data>
+  <data name="Editor_Highlight_Color" xml:space="preserve">
+    <value>螢光色</value>
+  </data>
+  <data name="Editor_Highlight_Rainbow_Title" xml:space="preserve">
+    <value>彩虹色（OneNote 彩虹筆）</value>
+  </data>
+  <data name="Editor_Opacity" xml:space="preserve">
+    <value>透明度</value>
+  </data>
+  <data name="Editor_Step_Size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Editor_Step_BgColor" xml:space="preserve">
+    <value>背景色</value>
+  </data>
+  <data name="Editor_Mosaic_Granularity" xml:space="preserve">
+    <value>粒度</value>
+  </data>
+  <data name="Editor_Emoji_Size" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Editor_Crop_Apply" xml:space="preserve">
+    <value>✂️ 確定裁切</value>
+  </data>
+  <data name="Editor_Tool_Select" xml:space="preserve">
+    <value>選取・移動</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>矩形</value>
+  </data>
+  <data name="Editor_Tool_Ellipse" xml:space="preserve">
+    <value>橢圓</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>箭頭</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>直線</value>
+  </data>
+  <data name="Editor_Tool_Freehand" xml:space="preserve">
+    <value>手繪</value>
+  </data>
+  <data name="Editor_Tool_FreehandHighlight" xml:space="preserve">
+    <value>螢光筆（手繪）</value>
+  </data>
+  <data name="Editor_Tool_Highlight" xml:space="preserve">
+    <value>標示（矩形）</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>文字</value>
+  </data>
+  <data name="Editor_Tool_Emoji" xml:space="preserve">
+    <value>表情符號</value>
+  </data>
+  <data name="Editor_Tool_Step" xml:space="preserve">
+    <value>編號標記</value>
+  </data>
+  <data name="Editor_Tool_Mosaic" xml:space="preserve">
+    <value>馬賽克</value>
+  </data>
+  <data name="Editor_Tool_Crop" xml:space="preserve">
+    <value>裁切</value>
+  </data>
+  <data name="Editor_Err_InitFailed" xml:space="preserve">
+    <value>編輯器初始化失敗：{0}</value>
+  </data>
+  <data name="Editor_Err_NoClipboardImage" xml:space="preserve">
+    <value>剪貼簿中沒有圖片。請先複製圖片後再試一次。</value>
+  </data>
+  <data name="Editor_Err_ClipboardLoadFailed" xml:space="preserve">
+    <value>剪貼簿圖片讀取失敗：{0}</value>
+  </data>
+  <data name="Editor_Err_CropTooSmall" xml:space="preserve">
+    <value>裁切範圍太小了。</value>
+  </data>
+  <data name="Editor_Status_Cropped" xml:space="preserve">
+    <value>✅ 已裁切</value>
+  </data>
+  <data name="Editor_Err_CropFailed" xml:space="preserve">
+    <value>裁切失敗：{0}</value>
+  </data>
+  <data name="Editor_Err_ExportFailed" xml:space="preserve">
+    <value>圖片匯出失敗。</value>
+  </data>
+  <data name="Editor_Status_Copied" xml:space="preserve">
+    <value>✅ 已複製到剪貼簿</value>
+  </data>
+  <data name="Editor_Err_CopyFailed" xml:space="preserve">
+    <value>複製到剪貼簿失敗。</value>
+  </data>
+  <data name="Editor_Err_CopyFailedEx" xml:space="preserve">
+    <value>複製失敗：{0}</value>
+  </data>
+  <data name="Editor_Err_OcrHandoffFailed" xml:space="preserve">
+    <value>傳送至 OCR 失敗：{0}</value>
+  </data>
+  <data name="Editor_Err_AiSignInRequired" xml:space="preserve">
+    <value>使用 AI 分析需要先登入（請在擷取畫面登入）。</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzing" xml:space="preserve">
+    <value>AI 分析圖片中…</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzed" xml:space="preserve">
+    <value>✅ 已將分析結果（Markdown）複製到剪貼簿</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailed" xml:space="preserve">
+    <value>分析失敗。</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailedEx" xml:space="preserve">
+    <value>AI 分析失敗：{0}</value>
+  </data>
+  <data name="Editor_Err_LayerAddFailed" xml:space="preserve">
+    <value>新增圖片圖層失敗：{0}</value>
+  </data>
+  <data name="Editor_Status_ImagePasted" xml:space="preserve">
+    <value>✅ 已貼上圖片</value>
+  </data>
+  <data name="Editor_Err_LayerCommitFailed" xml:space="preserve">
+    <value>圖層確定失敗：{0}</value>
+  </data>
+  <data name="Editor_Web_NoImage_OpenLink" xml:space="preserve">
+    <value>開啟圖片</value>
+  </data>
+  <data name="Editor_Web_NoImage_After" xml:space="preserve">
+    <value>選擇檔案，或從剪貼簿貼上。</value>
+  </data>
+  <data name="Admin_LogsTitle" xml:space="preserve">
+    <value>日誌</value>
+  </data>
+  <data name="Admin_LogsDesc" xml:space="preserve">
+    <value>檢視並下載伺服器日誌檔案。</value>
+  </data>
+  <data name="Admin_LogsColFile" xml:space="preserve">
+    <value>檔案名稱</value>
+  </data>
+  <data name="Admin_LogsColSize" xml:space="preserve">
+    <value>大小</value>
+  </data>
+  <data name="Admin_LogsColModified" xml:space="preserve">
+    <value>最後修改</value>
+  </data>
+  <data name="Admin_LogsDownload" xml:space="preserve">
+    <value>下載</value>
+  </data>
+  <data name="Admin_LogsRefresh" xml:space="preserve">
+    <value>重新整理</value>
+  </data>
+  <data name="Admin_LogsEmpty" xml:space="preserve">
+    <value>沒有日誌檔案。</value>
+  </data>
+  <data name="Admin_Err_LogsLoadFailed" xml:space="preserve">
+    <value>載入日誌失敗：{0}</value>
+  </data>
+  <data name="Editor_Text_Font" xml:space="preserve">
+    <value>字型</value>
+  </data>
+  <data name="Editor_Font_Gothic" xml:space="preserve">
+    <value>黑體</value>
+  </data>
+  <data name="Editor_Font_Mincho" xml:space="preserve">
+    <value>明體</value>
+  </data>
+  <data name="Editor_Font_Serif" xml:space="preserve">
+    <value>襯線（西文）</value>
+  </data>
+  <data name="Editor_Font_Mono" xml:space="preserve">
+    <value>等寬</value>
+  </data>
+  <data name="Editor_Font_Hand" xml:space="preserve">
+    <value>手寫風</value>
+  </data>
+  <data name="Editor_Font_Impact" xml:space="preserve">
+    <value>Impact</value>
+  </data>
+  <data name="Editor_Text_Bg" xml:space="preserve">
+    <value>背景色</value>
+  </data>
+  <data name="Editor_BringToFront" xml:space="preserve">
+    <value>移至最前</value>
+  </data>
+  <data name="Editor_BringToFront_Title" xml:space="preserve">
+    <value>將選取的物件移到最前面</value>
+  </data>
+  <data name="Editor_SaveAs" xml:space="preserve">
+    <value>💾 另存新檔</value>
+  </data>
+  <data name="Editor_SaveAs_Title" xml:space="preserve">
+    <value>指定檔案名稱與儲存位置來儲存圖片</value>
+  </data>
+  <data name="Editor_SaveAs_Png" xml:space="preserve">
+    <value>儲存為 PNG</value>
+  </data>
+  <data name="Editor_SaveAs_Jpeg" xml:space="preserve">
+    <value>儲存為 JPEG</value>
+  </data>
+  <data name="Editor_Status_Saved" xml:space="preserve">
+    <value>已儲存</value>
+  </data>
+  <data name="Editor_Err_SaveFailed" xml:space="preserve">
+    <value>儲存失敗：{0}</value>
+  </data>
+</root>

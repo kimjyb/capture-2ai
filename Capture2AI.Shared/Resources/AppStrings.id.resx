@@ -1,0 +1,1281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Capture" xml:space="preserve">
+    <value>Tangkap</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Riwayat</value>
+  </data>
+  <data name="Nav_Editor" xml:space="preserve">
+    <value>Edit Gambar</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="Nav_Help" xml:space="preserve">
+    <value>Bantuan</value>
+  </data>
+  <data name="Nav_Account" xml:space="preserve">
+    <value>Akun</value>
+  </data>
+  <data name="Nav_Ocr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="Nav_EditImage" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Admin</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>Buka/tutup menu</value>
+  </data>
+  <data name="Nav_LanguageLabel" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Home_Heading" xml:space="preserve">
+    <value>Kenali teks dari gambar</value>
+  </data>
+  <data name="Home_NeedSignIn" xml:space="preserve">
+    <value>Anda perlu masuk untuk menggunakan OCR.</value>
+  </data>
+  <data name="Home_NoOcrPermission" xml:space="preserve">
+    <value>Akun ini tidak dapat menggunakan OCR (tidak memiliki izin).</value>
+  </data>
+  <data name="Home_PngHint" xml:space="preserve">
+    <value>Pilih gambar PNG untuk mengenali teks melalui server ({0}).</value>
+  </data>
+  <data name="Home_PasteButton" xml:space="preserve">
+    <value>📋 Tempel dari clipboard</value>
+  </data>
+  <data name="Home_Recognizing" xml:space="preserve">
+    <value>Mengenali…</value>
+  </data>
+  <data name="Home_ResultHeading" xml:space="preserve">
+    <value>Hasil pengenalan</value>
+  </data>
+  <data name="Home_TooLarge10" xml:space="preserve">
+    <value>Gambar terlalu besar (maksimal 10MB).</value>
+  </data>
+  <data name="Home_NoTextDetected" xml:space="preserve">
+    <value>Tidak ada teks yang terdeteksi dari gambar.</value>
+  </data>
+  <data name="Home_RecognizeFailed" xml:space="preserve">
+    <value>Pengenalan gagal: {0}</value>
+  </data>
+  <data name="Home_Paste_NoImage" xml:space="preserve">
+    <value>Tidak ada gambar di clipboard. Salin gambar terlebih dahulu lalu coba lagi (memerlukan izin browser).</value>
+  </data>
+  <data name="Home_Paste_Failed" xml:space="preserve">
+    <value>Gagal membaca dari clipboard: {0}</value>
+  </data>
+  <data name="Home_CaptureButton" xml:space="preserve">
+    <value>🖥️ Tangkapan layar</value>
+  </data>
+  <data name="Home_CaptureHint" xml:space="preserve">
+    <value>Pilih layar, jendela, atau tab untuk ditangkap, pangkas di editor, lalu jalankan OCR.</value>
+  </data>
+  <data name="Home_Capture_Failed" xml:space="preserve">
+    <value>Tidak dapat menangkap layar (mungkin dibatalkan, atau browser Anda tidak mendukungnya).</value>
+  </data>
+  <data name="EditorEntry_Title" xml:space="preserve">
+    <value>Edit gambar</value>
+  </data>
+  <data name="EditorEntry_Intro" xml:space="preserve">
+    <value>Pilih gambar yang ingin diedit atau tempel dari clipboard untuk membuka editor.</value>
+  </data>
+  <data name="EditorEntry_FileLabel" xml:space="preserve">
+    <value>Berkas gambar (PNG / JPEG)</value>
+  </data>
+  <data name="EditorEntry_PasteButton" xml:space="preserve">
+    <value>🖼️ Tempel dari clipboard</value>
+  </data>
+  <data name="EditorEntry_Loading" xml:space="preserve">
+    <value>Memuat…</value>
+  </data>
+  <data name="EditorEntry_TooLarge15" xml:space="preserve">
+    <value>Gambar terlalu besar (maksimal 15MB).</value>
+  </data>
+  <data name="EditorEntry_CannotLoad" xml:space="preserve">
+    <value>Gambar tidak dapat dimuat.</value>
+  </data>
+  <data name="EditorEntry_LoadFailed" xml:space="preserve">
+    <value>Gagal memuat gambar: {0}</value>
+  </data>
+  <data name="Login_SignedInPrefix" xml:space="preserve">
+    <value>Sudah masuk:</value>
+  </data>
+  <data name="Login_AdminSuffix" xml:space="preserve">
+    <value>(Admin)</value>
+  </data>
+  <data name="Login_SignOut" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="Login_Prompt" xml:space="preserve">
+    <value>Masuk dengan Google untuk menggunakan OCR dan terjemahan.</value>
+  </data>
+  <data name="Login_GoogleSignIn" xml:space="preserve">
+    <value>Masuk dengan Google</value>
+  </data>
+  <data name="Login_Err_Cancelled" xml:space="preserve">
+    <value>Proses masuk dibatalkan.</value>
+  </data>
+  <data name="Login_Err_State" xml:space="preserve">
+    <value>Verifikasi proses masuk gagal. Silakan coba lagi.</value>
+  </data>
+  <data name="Login_Err_Exchange" xml:space="preserve">
+    <value>Komunikasi dengan Google gagal.</value>
+  </data>
+  <data name="Login_Err_NotConfigured" xml:space="preserve">
+    <value>Masuk dengan Google belum dikonfigurasi (silakan hubungi administrator).</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Pengaturan</value>
+  </data>
+  <data name="Settings_LanguageRestartNotice" xml:space="preserve">
+    <value>Bahasa disimpan. Akan diterapkan setelah Anda memulai ulang aplikasi.</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>Bahasa</value>
+  </data>
+  <data name="Settings_LanguageLabel" xml:space="preserve">
+    <value>Bahasa tampilan aplikasi</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>Mengganti bahasa tampilan untuk seluruh aplikasi.</value>
+  </data>
+  <data name="WebSettings_Intro" xml:space="preserve">
+    <value>Pengaturan pribadi seperti bahasa tampilan aplikasi.</value>
+  </data>
+  <data name="WebSettings_LanguageNote" xml:space="preserve">
+    <value>Perubahan bahasa langsung diterapkan dan disimpan di perangkat (browser) ini.</value>
+  </data>
+  <data name="Capture_Title" xml:space="preserve">
+    <value>Tangkap</value>
+  </data>
+  <data name="Capture_Intro" xml:space="preserve">
+    <value>Pilih area layar dengan mouse, lalu AI akan mengenali teks di dalam gambar dan menyalinnya ke clipboard.</value>
+  </data>
+  <data name="Capture_SignInRequired" xml:space="preserve">
+    <value>OCR dan terjemahan memerlukan masuk (tanpa masuk pun, tangkapan = menyimpan dan mengedit gambar tetap dapat digunakan).</value>
+  </data>
+  <data name="Capture_SigningIn" xml:space="preserve">
+    <value>Sedang masuk…</value>
+  </data>
+  <data name="Capture_SignInWithGoogle" xml:space="preserve">
+    <value>Masuk dengan Google</value>
+  </data>
+  <data name="Capture_OcrNotEntitled" xml:space="preserve">
+    <value>Akun ini tidak dapat menggunakan OCR dan terjemahan (tidak memiliki izin). Keluar dapat dilakukan dari tab "Akun".</value>
+  </data>
+  <data name="Capture_RegionButton" xml:space="preserve">
+    <value>📷 Pilih area dan tangkap</value>
+  </data>
+  <data name="Capture_DelaySuffix" xml:space="preserve">
+    <value>(setelah {0} detik)</value>
+  </data>
+  <data name="Capture_FullScreenTooltip" xml:space="preserve">
+    <value>Menangkap seluruh layar (layar virtual termasuk multi-monitor).</value>
+  </data>
+  <data name="Capture_FullScreenButton" xml:space="preserve">
+    <value>🖥️ Tangkap layar penuh</value>
+  </data>
+  <data name="Capture_WindowTooltip" xml:space="preserve">
+    <value>Akan muncul overlay yang menutupi layar. Arahkan mouse ke jendela target untuk menyorot bingkainya, lalu klik untuk menangkap jendela tersebut (Esc/klik kanan untuk membatalkan).</value>
+  </data>
+  <data name="Capture_WindowButton" xml:space="preserve">
+    <value>🪟 Tangkap jendela</value>
+  </data>
+  <data name="Capture_DelayLabel" xml:space="preserve">
+    <value>Tunda</value>
+  </data>
+  <data name="Capture_DelayAriaLabel" xml:space="preserve">
+    <value>Detik penundaan</value>
+  </data>
+  <data name="Capture_DelaySecondsOption" xml:space="preserve">
+    <value>{0} detik</value>
+  </data>
+  <data name="Capture_CancelButton" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Capture_ImageCopied" xml:space="preserve">
+    <value>✅ Gambar disalin ke clipboard</value>
+  </data>
+  <data name="Capture_TextCopied" xml:space="preserve">
+    <value>✅ Teks disalin ke clipboard</value>
+  </data>
+  <data name="Capture_EditImageButton" xml:space="preserve">
+    <value>🖊️ Edit gambar ini</value>
+  </data>
+  <data name="Capture_RecognitionResult" xml:space="preserve">
+    <value>Hasil pengenalan</value>
+  </data>
+  <data name="Capture_TranslationResult" xml:space="preserve">
+    <value>Hasil terjemahan</value>
+  </data>
+  <data name="Capture_Err_AuthRestore" xml:space="preserve">
+    <value>Gagal memulihkan status autentikasi: {0}</value>
+  </data>
+  <data name="Capture_Err_SignIn" xml:space="preserve">
+    <value>Gagal masuk: {0}</value>
+  </data>
+  <data name="Capture_Err_Unexpected" xml:space="preserve">
+    <value>Terjadi kesalahan yang tidak terduga: {0}</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Riwayat</value>
+  </data>
+  <data name="History_Loading" xml:space="preserve">
+    <value>Memuat…</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Belum ada riwayat.</value>
+  </data>
+  <data name="History_SearchPlaceholder" xml:space="preserve">
+    <value>🔍 Cari teks atau terjemahan…</value>
+  </data>
+  <data name="History_FilterAllTypes" xml:space="preserve">
+    <value>Semua jenis</value>
+  </data>
+  <data name="History_SourceCapture" xml:space="preserve">
+    <value>Tangkapan</value>
+  </data>
+  <data name="History_SourceClipboardText" xml:space="preserve">
+    <value>Clipboard (teks)</value>
+  </data>
+  <data name="History_SourceClipboardImage" xml:space="preserve">
+    <value>Clipboard (gambar)</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="History_ClearAll" xml:space="preserve">
+    <value>Hapus semua</value>
+  </data>
+  <data name="History_FilteredCount" xml:space="preserve">
+    <value>{0} / {1} item (terfilter)</value>
+  </data>
+  <data name="History_TotalCount" xml:space="preserve">
+    <value>Total {0} item</value>
+  </data>
+  <data name="History_NoMatch" xml:space="preserve">
+    <value>Tidak ada riwayat yang cocok dengan kriteria.</value>
+  </data>
+  <data name="History_YearGroup" xml:space="preserve">
+    <value>Tahun {0} ({1} item)</value>
+  </data>
+  <data name="History_MonthGroup" xml:space="preserve">
+    <value>Bulan {0} ({1} item)</value>
+  </data>
+  <data name="History_DayCount" xml:space="preserve">
+    <value>({0} item)</value>
+  </data>
+  <data name="History_ImageAlt" xml:space="preserve">
+    <value>Gambar</value>
+  </data>
+  <data name="History_ImageCopyTitle" xml:space="preserve">
+    <value>Klik ganda untuk menyalin gambar</value>
+  </data>
+  <data name="History_Copied" xml:space="preserve">
+    <value>Disalin</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="History_TextCopyTitle" xml:space="preserve">
+    <value>Klik ganda untuk menyalin</value>
+  </data>
+  <data name="History_Translation" xml:space="preserve">
+    <value>Terjemahan</value>
+  </data>
+  <data name="History_SourceUnknown" xml:space="preserve">
+    <value>Tidak diketahui</value>
+  </data>
+  <data name="History_Err_ImageNotFound" xml:space="preserve">
+    <value>Berkas gambar tidak ditemukan.</value>
+  </data>
+  <data name="History_Err_ImageCopyFailed" xml:space="preserve">
+    <value>Gagal menyalin gambar ke clipboard.</value>
+  </data>
+  <data name="History_Err_ImageCopyException" xml:space="preserve">
+    <value>Gagal menyalin gambar: {0}</value>
+  </data>
+  <data name="History_Err_RemoveFailed" xml:space="preserve">
+    <value>Gagal menghapus riwayat: {0}</value>
+  </data>
+  <data name="History_Err_ClearFailed" xml:space="preserve">
+    <value>Gagal membersihkan riwayat: {0}</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Bantuan</value>
+  </data>
+  <data name="Help_Version" xml:space="preserve">
+    <value>Versi: {0}</value>
+  </data>
+  <data name="Help_Intro" xml:space="preserve">
+    <value>Aplikasi untuk menangkap layar, mengenali teks di dalam gambar dengan AI (OpenAI Vision), dan menyalinnya ke clipboard.
+    Anda juga dapat menambahkan anotasi pada gambar (pengeditan gambar) dan mengelola riwayat. Setiap item dapat dibuka/ditutup dengan mengklik judulnya.</value>
+  </data>
+  <data name="Help_S1_Summary" xml:space="preserve">
+    <value>① Yang dapat dilakukan aplikasi ini</value>
+  </data>
+  <data name="Help_S1_Capture" xml:space="preserve">
+    <value>&lt;strong&gt;Tangkapan (3 jenis)&lt;/strong&gt;: pilih area / layar penuh / jendela depan (layar penuh dan jendela hanya di Windows).</value>
+  </data>
+  <data name="Help_S1_Ocr" xml:space="preserve">
+    <value>&lt;strong&gt;Pengenalan teks (OCR)&lt;/strong&gt;: mengenali teks dari tangkapan area terpilih dan menyalin teks ke clipboard (perlu masuk).</value>
+  </data>
+  <data name="Help_S1_Translate" xml:space="preserve">
+    <value>&lt;strong&gt;Terjemahan otomatis&lt;/strong&gt;: teks yang dikenali dapat diterjemahkan ke bahasa yang ditentukan (perlu masuk).</value>
+  </data>
+  <data name="Help_S1_Editor" xml:space="preserve">
+    <value>&lt;strong&gt;Pengeditan gambar&lt;/strong&gt;: Anda dapat menambahkan anotasi seperti panah, bentuk, teks, mozaik, dan lainnya pada gambar tangkapan atau clipboard.</value>
+  </data>
+  <data name="Help_S1_ImageOnly" xml:space="preserve">
+    <value>&lt;strong&gt;Hanya gunakan gambar&lt;/strong&gt;: tanpa masuk pun, Anda dapat menyimpan gambar yang ditangkap ke clipboard/riwayat dan mengeditnya.</value>
+  </data>
+  <data name="Help_S1_History" xml:space="preserve">
+    <value>&lt;strong&gt;Riwayat clipboard&lt;/strong&gt;: hasil tangkapan serta teks/gambar yang disalin disimpan dalam riwayat dan dapat diambil kembali nanti.</value>
+  </data>
+  <data name="Help_S1_Hotkey" xml:space="preserve">
+    <value>&lt;strong&gt;Pintasan global / ikon tetap&lt;/strong&gt;: Anda dapat memulai tangkapan bahkan saat jendela diminimalkan.</value>
+  </data>
+  <data name="Help_S2_Summary" xml:space="preserve">
+    <value>② Masuk (diperlukan untuk OCR dan terjemahan)</value>
+  </data>
+  <data name="Help_S2_SignInRequired" xml:space="preserve">
+    <value>&lt;strong&gt;OCR (pengenalan teks) dan terjemahan memerlukan masuk dengan akun Google&lt;/strong&gt;.
+            Lakukan melalui "Masuk dengan Google" di &lt;a href="account"&gt;halaman akun&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S2_ApiKeyNote" xml:space="preserve">
+    <value>Kunci API OpenAI &lt;strong&gt;diatur oleh administrator di sisi server&lt;/strong&gt;. Anda tidak perlu memasukkan kunci ke aplikasi ini.
+            OCR, terjemahan, dan analisis dijalankan melalui server (backend).</value>
+  </data>
+  <data name="Help_S2_NoSignInCapture" xml:space="preserve">
+    <value>&lt;strong&gt;Tangkapan (menyimpan dan mengedit gambar) dapat digunakan tanpa masuk.&lt;/strong&gt; Yang memerlukan masuk hanyalah OCR, terjemahan, dan analisis AI.</value>
+  </data>
+  <data name="Help_S2_AccountPage" xml:space="preserve">
+    <value>Status masuk, informasi pengguna, dan keluar dapat diperiksa dan dilakukan di &lt;a href="account"&gt;halaman akun&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S2_Models" xml:space="preserve">
+    <value>&lt;strong&gt;Model&lt;/strong&gt; yang tersedia dapat diambil dari server melalui "🔄 Ambil model yang tersedia" di &lt;a href="settings"&gt;halaman pengaturan&lt;/a&gt; setelah masuk, lalu dipilih. Bawaannya adalah &lt;code&gt;{0}&lt;/code&gt;.</value>
+  </data>
+  <data name="Help_S3_Summary" xml:space="preserve">
+    <value>③ Cara menggunakan tangkapan</value>
+  </data>
+  <data name="Help_S3_Buttons" xml:space="preserve">
+    <value>&lt;a href=""&gt;Halaman tangkapan&lt;/a&gt; memiliki tombol-tombol berikut (layar penuh dan jendela hanya tampil di Windows).</value>
+  </data>
+  <data name="Help_S3_Region" xml:space="preserve">
+    <value>&lt;strong&gt;📷 Pilih area dan tangkap&lt;/strong&gt;: pilih area dengan mouse.
+                Jika sudah masuk dan OCR otomatis aktif, teks yang dikenali akan otomatis masuk ke clipboard.</value>
+  </data>
+  <data name="Help_S3_RegionWindows" xml:space="preserve">
+    <value>&lt;strong&gt;Windows&lt;/strong&gt;: pemotongan area Snipping Tool akan dijalankan (aplikasi otomatis diminimalkan).</value>
+  </data>
+  <data name="Help_S3_RegionMac" xml:space="preserve">
+    <value>&lt;strong&gt;macOS&lt;/strong&gt;: kursor pemilihan area standar akan ditampilkan.</value>
+  </data>
+  <data name="Help_S3_FullScreen" xml:space="preserve">
+    <value>&lt;strong&gt;🖥️ Tangkap layar penuh&lt;/strong&gt; (Windows): menangkap seluruh layar termasuk multi-monitor. &lt;strong&gt;Tidak melakukan OCR, hanya menyimpan gambar&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S3_Window" xml:space="preserve">
+    <value>&lt;strong&gt;🪟 Tangkap jendela&lt;/strong&gt; (Windows): mendeteksi otomatis bingkai jendela depan (aktif) lalu menangkapnya. &lt;strong&gt;Tidak melakukan OCR, hanya menyimpan gambar&lt;/strong&gt;.
+                Lebih andal jika Anda membawa jendela target ke depan sebelum menekan (atau membawanya ke depan selama penundaan).</value>
+  </data>
+  <data name="Help_S3_Flow" xml:space="preserve">
+    <value>Alur pemrosesan (saat area + OCR): &lt;strong&gt;pilih → pengenalan teks (melalui server) → salin ke clipboard → simpan ke riwayat&lt;/strong&gt;. Jika terjemahan otomatis aktif, terjemahan juga dilakukan.</value>
+  </data>
+  <data name="Help_S3_WinNote" xml:space="preserve">
+    <value>&lt;strong&gt;Catatan Windows (pilih area):&lt;/strong&gt; pengaturan Snipping Tool "salin otomatis area potongan ke clipboard" (aktif secara bawaan) diperlukan.
+            Jika nonaktif, hasil tidak dapat diambil dan akan dianggap dibatalkan karena waktu habis (maksimal sekitar 15 detik).</value>
+  </data>
+  <data name="Help_S4_Summary" xml:space="preserve">
+    <value>④ Pengeditan gambar</value>
+  </data>
+  <data name="Help_S4_Intro" xml:space="preserve">
+    <value>Di &lt;a href="editor"&gt;halaman pengeditan gambar&lt;/a&gt;, Anda dapat menambahkan anotasi pada gambar tangkapan atau gambar clipboard.</value>
+  </data>
+  <data name="Help_S4_Tools" xml:space="preserve">
+    <value>Alat: pilih / persegi panjang / elips / garis lurus / &lt;strong&gt;panah&lt;/strong&gt; / freehand / stabilo / teks / emoji / langkah bernomor / sorotan / mozaik / pemangkasan.</value>
+  </data>
+  <data name="Help_S4_UndoRedo" xml:space="preserve">
+    <value>Mendukung Undo dan Redo, zoom, serta alat tangan (memindahkan saat diperbesar).</value>
+  </data>
+  <data name="Help_S4_CopyAi" xml:space="preserve">
+    <value>Hasil pengeditan dapat disalin ke clipboard dengan &lt;strong&gt;📋 Salin&lt;/strong&gt;. Anda juga dapat menjalankan OCR dan analisis terperinci (perlu masuk) dari &lt;strong&gt;🤖 AI&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S4_OpenClipboard" xml:space="preserve">
+    <value>Anda dapat membuka gambar clipboard langsung melalui "Edit gambar clipboard" di layar tangkapan, atau dari kondisi kosong di halaman pengeditan.</value>
+  </data>
+  <data name="Help_S4_AutoOpen" xml:space="preserve">
+    <value>Jika Anda mengaktifkan "Jalankan layar pengeditan gambar otomatis setelah menangkap" di &lt;a href="settings"&gt;pengaturan&lt;/a&gt;, editor akan terbuka segera setelah menangkap.</value>
+  </data>
+  <data name="Help_S5_Summary" xml:space="preserve">
+    <value>⑤ Tombol pintasan (global) dan tangkapan tertunda</value>
+  </data>
+  <data name="Help_S5_Global" xml:space="preserve">
+    <value>&lt;strong&gt;Pintasan global&lt;/strong&gt;: klik kolom "Tombol pintasan tangkapan" di &lt;a href="settings"&gt;halaman pengaturan&lt;/a&gt;,
+            lalu tekan kombinasi tombol pengubah (Ctrl/Alt/Shift/Win·Cmd) dan tombol biasa untuk mendaftarkannya.
+            &lt;strong&gt;Bahkan saat aplikasi diminimalkan atau tidak aktif&lt;/strong&gt;, Anda dapat memulai tangkapan (pilih area) dengan tombol ini.</value>
+  </data>
+  <data name="Help_S5_Delay" xml:space="preserve">
+    <value>&lt;strong&gt;Tangkapan tertunda&lt;/strong&gt;: di "Tunda" pada halaman tangkapan, Anda dapat menentukan 0–{0} detik.
+            Digunakan ketika perlu persiapan sebelum mulai, seperti menangkap menu yang terbuka (juga dapat dibatalkan saat menunggu).</value>
+  </data>
+  <data name="Help_S6_Summary" xml:space="preserve">
+    <value>⑥ Terjemahan otomatis</value>
+  </data>
+  <data name="Help_S6_Enable" xml:space="preserve">
+    <value>Di &lt;a href="settings"&gt;halaman pengaturan&lt;/a&gt;, aktifkan "Terjemahkan otomatis setelah pengenalan" dan pilih "Bahasa tujuan terjemahan" (perlu masuk).</value>
+  </data>
+  <data name="Help_S6_Both" xml:space="preserve">
+    <value>Saat OCR dilakukan dengan tangkapan pilih area, selain teks asli yang dikenali, teks terjemahan juga ditampilkan dan disimpan ke riwayat.</value>
+  </data>
+  <data name="Help_S6_ClipboardOriginal" xml:space="preserve">
+    <value>&lt;strong&gt;Teks asli yang dikenali&lt;/strong&gt; disalin ke clipboard (teks terjemahan dapat disalin dengan klik ganda dari layar atau riwayat).</value>
+  </data>
+  <data name="Help_S7_Summary" xml:space="preserve">
+    <value>⑦ Hanya gunakan gambar (tidak perlu masuk)</value>
+  </data>
+  <data name="Help_S7_Intro" xml:space="preserve">
+    <value>Dalam salah satu kondisi berikut, tanpa pengenalan teks, &lt;strong&gt;hanya gambar&lt;/strong&gt; yang disimpan ke clipboard dan riwayat (tidak perlu masuk).</value>
+  </data>
+  <data name="Help_S7_OffOcr" xml:space="preserve">
+    <value>Saat "OCR otomatis setelah menangkap…" di &lt;a href="settings"&gt;pengaturan&lt;/a&gt; dinonaktifkan (&lt;strong&gt;OFF&lt;/strong&gt;).</value>
+  </data>
+  <data name="Help_S7_NoSignIn" xml:space="preserve">
+    <value>Saat menangkap pilih area tanpa masuk (OCR dilewati).</value>
+  </data>
+  <data name="Help_S7_FullWindow" xml:space="preserve">
+    <value>Tangkapan layar penuh dan jendela (keduanya selalu hanya gambar).</value>
+  </data>
+  <data name="Help_S7_NoSend" xml:space="preserve">
+    <value>Karena tidak dikirim ke server, tidak ada biaya. Berguna saat Anda ingin menempelkan gambar langsung ke aplikasi lain.</value>
+  </data>
+  <data name="Help_S8_Summary" xml:space="preserve">
+    <value>⑧ Pemantauan clipboard dan riwayat</value>
+  </data>
+  <data name="Help_S8_Monitor" xml:space="preserve">
+    <value>&lt;strong&gt;Pemantauan clipboard&lt;/strong&gt;: jika Anda mengaktifkan "Catat otomatis konten clipboard ke riwayat" di &lt;a href="settings"&gt;halaman pengaturan&lt;/a&gt;,
+            &lt;strong&gt;teks dan gambar&lt;/strong&gt; yang disalin di aplikasi lain selama aplikasi berjalan juga otomatis dicatat ke riwayat.</value>
+  </data>
+  <data name="Help_S8_HistoryPage" xml:space="preserve">
+    <value>Yang dapat dilakukan di &lt;strong&gt;halaman riwayat&lt;/strong&gt;:</value>
+  </data>
+  <data name="Help_S8_Group" xml:space="preserve">
+    <value>Tampilan grup berdasarkan tahun/bulan/hari (hari ini otomatis terbuka).</value>
+  </data>
+  <data name="Help_S8_TextCopy" xml:space="preserve">
+    <value>&lt;strong&gt;Klik ganda untuk menyalin&lt;/strong&gt; teks dan terjemahan.</value>
+  </data>
+  <data name="Help_S8_ImageCopy" xml:space="preserve">
+    <value>&lt;strong&gt;Klik ganda untuk menyalin gambar&lt;/strong&gt; dari thumbnail gambar.</value>
+  </data>
+  <data name="Help_S8_Delete" xml:space="preserve">
+    <value>"Hapus" pada setiap item, atau "Hapus semua".</value>
+  </data>
+  <data name="Help_S8_Badge" xml:space="preserve">
+    <value>Jenis item ditampilkan dengan badge: tangkapan / clipboard (teks) / clipboard (gambar).</value>
+  </data>
+  <data name="Help_S9_Summary" xml:space="preserve">
+    <value>⑨ Ikon tetap (tray / bilah menu)</value>
+  </data>
+  <data name="Help_S9_Tray" xml:space="preserve">
+    <value>Windows menampilkan ikon tetap di area notifikasi, macOS di bilah menu.
+            Dari menu ikon, Anda dapat menjalankan &lt;strong&gt;tangkap, riwayat, pengaturan, tampilkan jendela, dan keluar&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S9_Persist" xml:space="preserve">
+    <value>Meskipun jendela diminimalkan/ditutup, aplikasi tetap berjalan di latar belakang, dan Anda dapat segera menangkap dari pintasan atau ikon tetap.
+            Mengklik ikon akan memulihkan jendela ke depan.</value>
+  </data>
+  <data name="Help_S10_Summary" xml:space="preserve">
+    <value>⑩ Daftar item pengaturan</value>
+  </data>
+  <data name="Help_S10_ColItem" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="Help_S10_ColDesc" xml:space="preserve">
+    <value>Keterangan</value>
+  </data>
+  <data name="Help_S10_Model" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Help_S10_ModelDesc" xml:space="preserve">
+    <value>Model yang digunakan untuk OCR dan terjemahan. Setelah masuk, pilih dari daftar yang diizinkan server melalui "Ambil".</value>
+  </data>
+  <data name="Help_S10_Prompt" xml:space="preserve">
+    <value>Prompt tambahan saat OCR</value>
+  </data>
+  <data name="Help_S10_PromptDesc" xml:space="preserve">
+    <value>Tambahan instruksi pada perintah pengenalan (contoh "tulis angka dengan setengah lebar"). Boleh dikosongkan.</value>
+  </data>
+  <data name="Help_S10_AutoOcr" xml:space="preserve">
+    <value>OCR otomatis</value>
+  </data>
+  <data name="Help_S10_AutoOcrDesc" xml:space="preserve">
+    <value>Jika dinonaktifkan, hanya menyimpan gambar (tidak perlu masuk). Hanya berlaku pada tangkapan pilih area.</value>
+  </data>
+  <data name="Help_S10_AutoTranslate" xml:space="preserve">
+    <value>Terjemahan otomatis</value>
+  </data>
+  <data name="Help_S10_AutoTranslateDesc" xml:space="preserve">
+    <value>Membuat teks terjemahan juga setelah pengenalan. Pilih bahasa tujuan terjemahan (perlu masuk).</value>
+  </data>
+  <data name="Help_S10_Monitor" xml:space="preserve">
+    <value>Pemantauan clipboard</value>
+  </data>
+  <data name="Help_S10_MonitorDesc" xml:space="preserve">
+    <value>Mencatat otomatis teks dan gambar yang disalin ke riwayat.</value>
+  </data>
+  <data name="Help_S10_AutoEditor" xml:space="preserve">
+    <value>Jalankan pengeditan gambar otomatis setelah menangkap</value>
+  </data>
+  <data name="Help_S10_AutoEditorDesc" xml:space="preserve">
+    <value>Membuka editor segera setelah menangkap (bawaan nonaktif).</value>
+  </data>
+  <data name="Help_S10_Hotkey" xml:space="preserve">
+    <value>Tombol pintasan</value>
+  </data>
+  <data name="Help_S10_HotkeyDesc" xml:space="preserve">
+    <value>Tombol tangkapan global yang berfungsi bahkan saat diminimalkan.</value>
+  </data>
+  <data name="Help_S10_Delay" xml:space="preserve">
+    <value>Tunda (halaman tangkapan)</value>
+  </data>
+  <data name="Help_S10_DelayDesc" xml:space="preserve">
+    <value>Detik tunggu sebelum tangkapan dimulai (0–{0}).</value>
+  </data>
+  <data name="Help_S10_AccountNote" xml:space="preserve">
+    <value>* Masuk, keluar, dan informasi pengguna dilakukan di &lt;a href="account"&gt;halaman akun&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S11_Summary" xml:space="preserve">
+    <value>⑪ Keamanan dan privasi</value>
+  </data>
+  <data name="Help_S11_ApiKey" xml:space="preserve">
+    <value>&lt;strong&gt;Kunci API&lt;/strong&gt;: kunci OpenAI disimpan dengan aman oleh administrator di sisi server. Tidak disimpan di aplikasi ini (perangkat).</value>
+  </data>
+  <data name="Help_S11_SignIn" xml:space="preserve">
+    <value>&lt;strong&gt;Masuk&lt;/strong&gt;: verifikasi identitas dengan akun Google. OCR dan terjemahan dijalankan melalui server, dan hanya dapat dilakukan oleh akun yang diizinkan.</value>
+  </data>
+  <data name="Help_S11_ImageSend" xml:space="preserve">
+    <value>&lt;strong&gt;Pengiriman gambar&lt;/strong&gt;: saat melakukan OCR dan analisis AI, gambar target dikirim ke OpenAI melalui server untuk pengenalan.
+                Mohon berhati-hati dalam menangani informasi rahasia (jika hanya menggunakan gambar, tidak dikirim).</value>
+  </data>
+  <data name="Help_S11_Injection" xml:space="preserve">
+    <value>&lt;strong&gt;Ketahanan terhadap teks instruksi&lt;/strong&gt;: meskipun gambar mengandung "kalimat yang terlihat seperti instruksi", kami sudah menerapkan langkah untuk menyalinnya sebagai data, namun tidak dapat dicegah sepenuhnya.
+                Hasil pengenalan ditampilkan di layar, jadi untuk penggunaan penting, periksa kontennya sebelum menempelkan.</value>
+  </data>
+  <data name="Help_S12_Summary" xml:space="preserve">
+    <value>⑫ Jika tidak berfungsi dengan baik</value>
+  </data>
+  <data name="Help_S12_SignInNeeded" xml:space="preserve">
+    <value>&lt;strong&gt;Muncul "Perlu masuk"&lt;/strong&gt;: silakan masuk dengan Google di &lt;a href="account"&gt;halaman akun&lt;/a&gt;. Wajib untuk OCR dan terjemahan.</value>
+  </data>
+  <data name="Help_S12_NoPermission" xml:space="preserve">
+    <value>&lt;strong&gt;Muncul "Tidak memiliki izin"&lt;/strong&gt;: akun tersebut tidak diizinkan menggunakan OCR dan terjemahan. Silakan tanyakan kepada administrator.</value>
+  </data>
+  <data name="Help_S12_NoModels" xml:space="preserve">
+    <value>&lt;strong&gt;Daftar model tidak dapat diambil&lt;/strong&gt;: pastikan Anda sudah masuk. Tidak dapat diambil tanpa masuk.</value>
+  </data>
+  <data name="Help_S12_WinClip" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Potongan tidak diterapkan / waktu habis&lt;/strong&gt;: aktifkan "salin otomatis area potongan ke clipboard" pada Snipping Tool.</value>
+  </data>
+  <data name="Help_S12_WinDpi" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Tangkapan layar penuh / jendela bergeser atau gagal&lt;/strong&gt;: kemungkinan keterbatasan yang diketahui pada DPI tinggi (tampilan diperbesar) atau konfigurasi multi-monitor. Silakan coba juga tangkapan pilih area.</value>
+  </data>
+  <data name="Help_S12_WinSmartScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Peringatan tanpa tanda tangan (SmartScreen)&lt;/strong&gt;: karena versi distribusi tidak ditandatangani, pada penggunaan pertama jalankan melalui "Informasi selengkapnya → Jalankan".</value>
+  </data>
+  <data name="Help_S12_MacScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(macOS) Layar tidak dapat ditangkap&lt;/strong&gt;: di Pengaturan Sistem → Privasi &amp; Keamanan → Perekaman Layar, izinkan aplikasi, lalu mulai ulang.</value>
+  </data>
+  <data name="Account_Title" xml:space="preserve">
+    <value>Akun</value>
+  </data>
+  <data name="Account_SignedInTitle" xml:space="preserve">
+    <value>Sudah masuk</value>
+  </data>
+  <data name="Account_AdminSuffix" xml:space="preserve">
+    <value>(Administrator)</value>
+  </data>
+  <data name="Account_OcrUsageLabel" xml:space="preserve">
+    <value>Penggunaan OCR dan terjemahan: </value>
+  </data>
+  <data name="Account_OcrAvailable" xml:space="preserve">
+    <value>Tersedia</value>
+  </data>
+  <data name="Account_OcrNoPermission" xml:space="preserve">
+    <value>Tidak memiliki izin</value>
+  </data>
+  <data name="Account_SignOutButton" xml:space="preserve">
+    <value>Keluar</value>
+  </data>
+  <data name="Account_SignInTitle" xml:space="preserve">
+    <value>Masuk</value>
+  </data>
+  <data name="Account_SignInDescription" xml:space="preserve">
+    <value>Untuk menggunakan OCR dan terjemahan, silakan masuk dengan Google. Tangkapan (menyimpan dan mengedit gambar) dapat digunakan tanpa masuk.</value>
+  </data>
+  <data name="Account_SigningIn" xml:space="preserve">
+    <value>Sedang masuk…</value>
+  </data>
+  <data name="Account_SignInWithGoogle" xml:space="preserve">
+    <value>Masuk dengan Google</value>
+  </data>
+  <data name="Account_Err_RestoreFailed" xml:space="preserve">
+    <value>Gagal memulihkan status autentikasi: {0}</value>
+  </data>
+  <data name="Account_Err_SignInFailed" xml:space="preserve">
+    <value>Gagal masuk: {0}</value>
+  </data>
+  <data name="Settings_ModelSection" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Pre" xml:space="preserve">
+    <value>Kunci API OpenAI</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Strong" xml:space="preserve">
+    <value>diatur oleh administrator di sisi server</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Post" xml:space="preserve">
+    <value> (tidak dimasukkan ke aplikasi ini). OCR, terjemahan, dan analisis dijalankan melalui backend, dan penggunaannya memerlukan masuk.</value>
+  </data>
+  <data name="Settings_ModelLabel" xml:space="preserve">
+    <value>Model</value>
+  </data>
+  <data name="Settings_ModelDefaultHint" xml:space="preserve">
+    <value>Bawaan: {0}. Anda dapat memilih dari model yang diizinkan server.</value>
+  </data>
+  <data name="Settings_ModelFetching" xml:space="preserve">
+    <value>Mengambil…</value>
+  </data>
+  <data name="Settings_ModelFetchButton" xml:space="preserve">
+    <value>🔄 Ambil model yang tersedia</value>
+  </data>
+  <data name="Settings_ModelFetchHint" xml:space="preserve">
+    <value>Jika ditekan dalam keadaan sudah masuk, Anda dapat memilih dari daftar model yang diizinkan server.</value>
+  </data>
+  <data name="Settings_OcrSection" xml:space="preserve">
+    <value>OCR dan terjemahan</value>
+  </data>
+  <data name="Settings_AdditionalPromptLabel" xml:space="preserve">
+    <value>Prompt yang ingin ditambahkan ke AI saat OCR</value>
+  </data>
+  <data name="Settings_AdditionalPromptPlaceholder" xml:space="preserve">
+    <value>Contoh: jangan rusak tabel, dan tulis angka dengan setengah lebar</value>
+  </data>
+  <data name="Settings_AdditionalPromptHint" xml:space="preserve">
+    <value>Ditambahkan ke instruksi pengenalan. Boleh dikosongkan.</value>
+  </data>
+  <data name="Settings_AutoOcrLabel" xml:space="preserve">
+    <value>Jalankan OCR (pengenalan teks) otomatis setelah menangkap</value>
+  </data>
+  <data name="Settings_AutoOcrHint" xml:space="preserve">
+    <value>Jika dinonaktifkan, tangkap area dan hanya simpan gambar ke clipboard dan riwayat (tidak perlu masuk).</value>
+  </data>
+  <data name="Settings_AutoTranslateLabel" xml:space="preserve">
+    <value>Terjemahkan otomatis setelah pengenalan</value>
+  </data>
+  <data name="Settings_TargetLanguageLabel" xml:space="preserve">
+    <value>Bahasa tujuan terjemahan</value>
+  </data>
+  <data name="Settings_StartupSection" xml:space="preserve">
+    <value>Mulai otomatis</value>
+  </data>
+  <data name="Settings_StartupLabel" xml:space="preserve">
+    <value>Jalankan otomatis saat Windows dinyalakan</value>
+  </data>
+  <data name="Settings_StartupHint" xml:space="preserve">
+    <value>Berjalan otomatis saat Anda masuk ke Windows. Meminimalkan akan tetap menjalankannya di system tray.</value>
+  </data>
+  <data name="Settings_CaptureSection" xml:space="preserve">
+    <value>Tangkap dan edit</value>
+  </data>
+  <data name="Settings_ClipboardMonitorLabel" xml:space="preserve">
+    <value>Catat otomatis konten clipboard ke riwayat</value>
+  </data>
+  <data name="Settings_ClipboardMonitorHint" xml:space="preserve">
+    <value>Akan langsung diterapkan setelah disimpan.</value>
+  </data>
+  <data name="Settings_ClipboardMonitorMacNote" xml:space="preserve">
+    <value>(Di Mac, hanya dicatat selama aplikasi aktif)</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorLabel" xml:space="preserve">
+    <value>Jalankan layar pengeditan gambar otomatis setelah menangkap</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorHint" xml:space="preserve">
+    <value>Jika diaktifkan, layar pengeditan gambar akan terbuka segera setelah menangkap area (bawaan: nonaktif).</value>
+  </data>
+  <data name="Settings_HotkeyLabel" xml:space="preserve">
+    <value>Tombol pintasan tangkapan (global)</value>
+  </data>
+  <data name="Settings_HotkeyPlaceholder" xml:space="preserve">
+    <value>Klik di sini lalu tekan kombinasi tombol</value>
+  </data>
+  <data name="Settings_HotkeyClear" xml:space="preserve">
+    <value>Hapus</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Kombinasikan Ctrl / Alt / Shift / {0} dengan tombol biasa. Berfungsi bahkan saat aplikasi diminimalkan.</value>
+  </data>
+  <data name="Settings_AutoSaveHint" xml:space="preserve">
+    <value>Perubahan disimpan secara otomatis</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>✅ Tersimpan</value>
+  </data>
+  <data name="Settings_Err_SignInRequired" xml:space="preserve">
+    <value>Mengambil daftar model memerlukan masuk (silakan masuk di layar tangkapan).</value>
+  </data>
+  <data name="Settings_Err_ModelFetchFailed" xml:space="preserve">
+    <value>Gagal mengambil daftar model: {0}</value>
+  </data>
+  <data name="Settings_Err_HotkeyRegisterFailed" xml:space="preserve">
+    <value>Pintasan ini tidak dapat didaftarkan (kemungkinan sedang digunakan aplikasi lain, atau kombinasi tidak valid).</value>
+  </data>
+  <data name="Settings_Err_SaveFailed" xml:space="preserve">
+    <value>Gagal menyimpan: {0}</value>
+  </data>
+  <data name="Settings_Err_KeyNotUsable" xml:space="preserve">
+    <value>Tombol itu tidak dapat digunakan untuk pintasan.</value>
+  </data>
+  <data name="Settings_Err_ModifierRequired" xml:space="preserve">
+    <value>Kombinasikan dengan tombol pengubah seperti Ctrl / Alt / Shift.</value>
+  </data>
+  <data name="Settings_AutoSaveCapture" xml:space="preserve">
+    <value>Simpan otomatis gambar hasil tangkapan layar</value>
+  </data>
+  <data name="Settings_AutoSaveCapture_Hint" xml:space="preserve">
+    <value>Setiap kali Anda menangkap layar, file gambar akan disimpan ke folder yang ditentukan. Gambar yang sudah diedit tidak ikut disimpan (gunakan “Simpan Sebagai” pada layar editor gambar).</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Label" xml:space="preserve">
+    <value>Folder tujuan</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Placeholder" xml:space="preserve">
+    <value>Jalur folder</value>
+  </data>
+  <data name="Settings_Browse" xml:space="preserve">
+    <value>Telusuri…</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Label" xml:space="preserve">
+    <value>Format penyimpanan</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Png" xml:space="preserve">
+    <value>PNG (lossless, kualitas tinggi)</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Jpeg" xml:space="preserve">
+    <value>JPEG (ringan)</value>
+  </data>
+  <data name="Settings_Err_FolderNotFound" xml:space="preserve">
+    <value>Folder yang ditentukan tidak ditemukan.</value>
+  </data>
+  <data name="Settings_Err_FolderRequired" xml:space="preserve">
+    <value>Tentukan folder tujuan terlebih dahulu.</value>
+  </data>
+  <data name="TargetLang_en" xml:space="preserve">
+    <value>Inggris</value>
+  </data>
+  <data name="TargetLang_ja" xml:space="preserve">
+    <value>Jepang</value>
+  </data>
+  <data name="TargetLang_zh-Hans" xml:space="preserve">
+    <value>Tionghoa (Sederhana)</value>
+  </data>
+  <data name="TargetLang_ko" xml:space="preserve">
+    <value>Korea</value>
+  </data>
+  <data name="TargetLang_th" xml:space="preserve">
+    <value>Thai</value>
+  </data>
+  <data name="TargetLang_vi" xml:space="preserve">
+    <value>Vietnam</value>
+  </data>
+  <data name="TargetLang_id" xml:space="preserve">
+    <value>Indonesia</value>
+  </data>
+  <data name="TargetLang_ru" xml:space="preserve">
+    <value>Rusia</value>
+  </data>
+  <data name="TargetLang_zh-Hant-TW" xml:space="preserve">
+    <value>Tionghoa (Tradisional, Taiwan)</value>
+  </data>
+  <data name="Admin_PageTitle" xml:space="preserve">
+    <value>Administrasi</value>
+  </data>
+  <data name="Admin_Checking" xml:space="preserve">
+    <value>Memeriksa…</value>
+  </data>
+  <data name="Admin_Heading" xml:space="preserve">
+    <value>Layar administrator</value>
+  </data>
+  <data name="Admin_OpenAiKeyTitle" xml:space="preserve">
+    <value>Kunci API OpenAI</value>
+  </data>
+  <data name="Admin_OpenAiKeyDesc" xml:space="preserve">
+    <value>Disimpan terenkripsi di server. Setelah disimpan tidak akan ditampilkan lagi (hanya ditampilkan apakah sudah diatur).</value>
+  </data>
+  <data name="Admin_Configured" xml:space="preserve">
+    <value>Sudah diatur</value>
+  </data>
+  <data name="Admin_Saving" xml:space="preserve">
+    <value>Menyimpan…</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>Simpan</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Pengguna</value>
+  </data>
+  <data name="Admin_Loading" xml:space="preserve">
+    <value>Memuat…</value>
+  </data>
+  <data name="Admin_ColEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Admin_ColName" xml:space="preserve">
+    <value>Nama</value>
+  </data>
+  <data name="Admin_ColAdmin" xml:space="preserve">
+    <value>Administrator</value>
+  </data>
+  <data name="Admin_RevokeAdmin" xml:space="preserve">
+    <value>Cabut administrator</value>
+  </data>
+  <data name="Admin_MakeAdmin" xml:space="preserve">
+    <value>Jadikan administrator</value>
+  </data>
+  <data name="Admin_Err_LoadFailed" xml:space="preserve">
+    <value>Gagal memuat: {0}</value>
+  </data>
+  <data name="Admin_Err_EnterKey" xml:space="preserve">
+    <value>Silakan masukkan kunci.</value>
+  </data>
+  <data name="Admin_Saved" xml:space="preserve">
+    <value>Tersimpan</value>
+  </data>
+  <data name="Admin_Err_SaveFailed" xml:space="preserve">
+    <value>Gagal menyimpan: {0}</value>
+  </data>
+  <data name="Admin_Err_UpdateFailed" xml:space="preserve">
+    <value>Gagal memperbarui: {0}</value>
+  </data>
+  <data name="Editor_Title" xml:space="preserve">
+    <value>Editor Gambar</value>
+  </data>
+  <data name="Editor_NoImage_Before" xml:space="preserve">
+    <value>Tidak ada gambar untuk diedit.</value>
+  </data>
+  <data name="Editor_NoImage_CaptureLink" xml:space="preserve">
+    <value>Layar tangkapan</value>
+  </data>
+  <data name="Editor_NoImage_After" xml:space="preserve">
+    <value> untuk menangkap lalu tekan "Edit", atau edit langsung gambar yang ada di clipboard.</value>
+  </data>
+  <data name="Editor_EditClipboard" xml:space="preserve">
+    <value>📋🖊️ Edit gambar clipboard</value>
+  </data>
+  <data name="Editor_EditClipboard_Title" xml:space="preserve">
+    <value>Buka gambar dari clipboard di editor gambar</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>↶ Urungkan</value>
+  </data>
+  <data name="Editor_Undo_Title" xml:space="preserve">
+    <value>Urungkan (⌘Z / Ctrl+Z)</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>↷ Ulangi</value>
+  </data>
+  <data name="Editor_Redo_Title" xml:space="preserve">
+    <value>Ulangi (⌘Y / Ctrl+Y)</value>
+  </data>
+  <data name="Editor_ClearAll" xml:space="preserve">
+    <value>Hapus semua</value>
+  </data>
+  <data name="Editor_ZoomOut" xml:space="preserve">
+    <value>Perkecil</value>
+  </data>
+  <data name="Editor_ZoomIn" xml:space="preserve">
+    <value>Perbesar</value>
+  </data>
+  <data name="Editor_ZoomFit" xml:space="preserve">
+    <value>Sesuaikan ke layar</value>
+  </data>
+  <data name="Editor_Hand" xml:space="preserve">
+    <value>✋ Telapak tangan</value>
+  </data>
+  <data name="Editor_Hand_Title" xml:space="preserve">
+    <value>Alat tangan (geser). Aktif saat tampilan diperbesar. Anda juga bisa menggeser sementara selama menekan tombol spasi.</value>
+  </data>
+  <data name="Editor_Ai_Menu" xml:space="preserve">
+    <value>🤖 AI ▾</value>
+  </data>
+  <data name="Editor_Ai_SignInRequired_Title" xml:space="preserve">
+    <value>Perlu masuk untuk memakai OCR dan analisis (layar tangkapan)</value>
+  </data>
+  <data name="Editor_Ai_SendToOcr" xml:space="preserve">
+    <value>🔤 Kirim ke OCR</value>
+  </data>
+  <data name="Editor_Ai_Analyze" xml:space="preserve">
+    <value>🧠 Analisis detail dengan AI (salin md)</value>
+  </data>
+  <data name="Editor_Copy" xml:space="preserve">
+    <value>📋 Salin</value>
+  </data>
+  <data name="Editor_PasteImage" xml:space="preserve">
+    <value>🖼️ Tempel gambar</value>
+  </data>
+  <data name="Editor_PasteImage_Title" xml:space="preserve">
+    <value>Tumpuk gambar dari clipboard sebagai lapisan</value>
+  </data>
+  <data name="Editor_Close" xml:space="preserve">
+    <value>Tutup</value>
+  </data>
+  <data name="Editor_Layer_Editing" xml:space="preserve">
+    <value>🖼️ Mengedit lapisan gambar</value>
+  </data>
+  <data name="Editor_Layer_Transform" xml:space="preserve">
+    <value>↔ Pindah / Ubah ukuran</value>
+  </data>
+  <data name="Editor_Layer_Erase" xml:space="preserve">
+    <value>🧽 Penghapus</value>
+  </data>
+  <data name="Editor_Layer_EraseSize" xml:space="preserve">
+    <value>Ukuran penghapus</value>
+  </data>
+  <data name="Editor_Layer_Commit" xml:space="preserve">
+    <value>✅ Terapkan</value>
+  </data>
+  <data name="Editor_Cancel" xml:space="preserve">
+    <value>Batal</value>
+  </data>
+  <data name="Editor_Select_Hint" xml:space="preserve">
+    <value>Klik anotasi untuk memilih, lalu seret untuk memindahkan.</value>
+  </data>
+  <data name="Editor_Select_Hint_Selected" xml:space="preserve">
+    <value>(Terpilih: tekan Delete untuk menghapus)</value>
+  </data>
+  <data name="Editor_Rotation" xml:space="preserve">
+    <value>Rotasi</value>
+  </data>
+  <data name="Editor_Rotate_Left90" xml:space="preserve">
+    <value>Putar kiri 90°</value>
+  </data>
+  <data name="Editor_Rotate_Right90" xml:space="preserve">
+    <value>Putar kanan 90°</value>
+  </data>
+  <data name="Editor_Rotate_Reset" xml:space="preserve">
+    <value>Setel ke 0°</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>Warna</value>
+  </data>
+  <data name="Editor_Width" xml:space="preserve">
+    <value>Ketebalan</value>
+  </data>
+  <data name="Editor_Fill" xml:space="preserve">
+    <value>Isi</value>
+  </data>
+  <data name="Editor_Arrow_Head" xml:space="preserve">
+    <value>Mata panah</value>
+  </data>
+  <data name="Editor_Arrow_EndOnly" xml:space="preserve">
+    <value>Hanya titik akhir</value>
+  </data>
+  <data name="Editor_Arrow_StartOnly" xml:space="preserve">
+    <value>Hanya titik awal</value>
+  </data>
+  <data name="Editor_Arrow_Both" xml:space="preserve">
+    <value>Kedua ujung</value>
+  </data>
+  <data name="Editor_Arrow_Tip" xml:space="preserve">
+    <value>Ujung</value>
+  </data>
+  <data name="Editor_Arrow_Triangle30" xml:space="preserve">
+    <value>Segitiga (30°)</value>
+  </data>
+  <data name="Editor_Arrow_Triangle45" xml:space="preserve">
+    <value>Segitiga (45°)</value>
+  </data>
+  <data name="Editor_Arrow_FilledCircle" xml:space="preserve">
+    <value>● Lingkaran hitam</value>
+  </data>
+  <data name="Editor_Arrow_OpenCircle" xml:space="preserve">
+    <value>○ Lingkaran putih</value>
+  </data>
+  <data name="Editor_Arrow_Square" xml:space="preserve">
+    <value>■ Persegi</value>
+  </data>
+  <data name="Editor_Text_Color" xml:space="preserve">
+    <value>Warna teks</value>
+  </data>
+  <data name="Editor_Text_Size" xml:space="preserve">
+    <value>Ukuran teks</value>
+  </data>
+  <data name="Editor_Highlight_Color" xml:space="preserve">
+    <value>Warna stabilo</value>
+  </data>
+  <data name="Editor_Highlight_Rainbow_Title" xml:space="preserve">
+    <value>Pelangi (pena pelangi OneNote)</value>
+  </data>
+  <data name="Editor_Opacity" xml:space="preserve">
+    <value>Transparansi</value>
+  </data>
+  <data name="Editor_Step_Size" xml:space="preserve">
+    <value>Ukuran</value>
+  </data>
+  <data name="Editor_Step_BgColor" xml:space="preserve">
+    <value>Warna latar</value>
+  </data>
+  <data name="Editor_Mosaic_Granularity" xml:space="preserve">
+    <value>Tingkat kekasaran</value>
+  </data>
+  <data name="Editor_Emoji_Size" xml:space="preserve">
+    <value>Ukuran</value>
+  </data>
+  <data name="Editor_Crop_Apply" xml:space="preserve">
+    <value>✂️ Terapkan pemotongan</value>
+  </data>
+  <data name="Editor_Tool_Select" xml:space="preserve">
+    <value>Pilih / Pindah</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>Persegi panjang</value>
+  </data>
+  <data name="Editor_Tool_Ellipse" xml:space="preserve">
+    <value>Elips</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>Panah</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>Garis</value>
+  </data>
+  <data name="Editor_Tool_Freehand" xml:space="preserve">
+    <value>Tangan bebas</value>
+  </data>
+  <data name="Editor_Tool_FreehandHighlight" xml:space="preserve">
+    <value>Stabilo (tangan bebas)</value>
+  </data>
+  <data name="Editor_Tool_Highlight" xml:space="preserve">
+    <value>Sorot (persegi panjang)</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>Teks</value>
+  </data>
+  <data name="Editor_Tool_Emoji" xml:space="preserve">
+    <value>Emoji</value>
+  </data>
+  <data name="Editor_Tool_Step" xml:space="preserve">
+    <value>Langkah bernomor</value>
+  </data>
+  <data name="Editor_Tool_Mosaic" xml:space="preserve">
+    <value>Mosaik</value>
+  </data>
+  <data name="Editor_Tool_Crop" xml:space="preserve">
+    <value>Pemotongan</value>
+  </data>
+  <data name="Editor_Err_InitFailed" xml:space="preserve">
+    <value>Gagal menginisialisasi editor: {0}</value>
+  </data>
+  <data name="Editor_Err_NoClipboardImage" xml:space="preserve">
+    <value>Tidak ada gambar di clipboard. Salin gambar terlebih dahulu, lalu coba lagi.</value>
+  </data>
+  <data name="Editor_Err_ClipboardLoadFailed" xml:space="preserve">
+    <value>Gagal memuat gambar clipboard: {0}</value>
+  </data>
+  <data name="Editor_Err_CropTooSmall" xml:space="preserve">
+    <value>Area pemotongan terlalu kecil.</value>
+  </data>
+  <data name="Editor_Status_Cropped" xml:space="preserve">
+    <value>✅ Berhasil dipotong</value>
+  </data>
+  <data name="Editor_Err_CropFailed" xml:space="preserve">
+    <value>Pemotongan gagal: {0}</value>
+  </data>
+  <data name="Editor_Err_ExportFailed" xml:space="preserve">
+    <value>Gagal mengekspor gambar.</value>
+  </data>
+  <data name="Editor_Status_Copied" xml:space="preserve">
+    <value>✅ Disalin ke clipboard</value>
+  </data>
+  <data name="Editor_Err_CopyFailed" xml:space="preserve">
+    <value>Gagal menyalin ke clipboard.</value>
+  </data>
+  <data name="Editor_Err_CopyFailedEx" xml:space="preserve">
+    <value>Gagal menyalin: {0}</value>
+  </data>
+  <data name="Editor_Err_OcrHandoffFailed" xml:space="preserve">
+    <value>Gagal mengirim ke OCR: {0}</value>
+  </data>
+  <data name="Editor_Err_AiSignInRequired" xml:space="preserve">
+    <value>Perlu masuk untuk memakai analisis AI (silakan masuk di layar tangkapan).</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzing" xml:space="preserve">
+    <value>AI sedang menganalisis gambar…</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzed" xml:space="preserve">
+    <value>✅ Hasil analisis (Markdown) disalin ke clipboard</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailed" xml:space="preserve">
+    <value>Analisis gagal.</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailedEx" xml:space="preserve">
+    <value>Analisis AI gagal: {0}</value>
+  </data>
+  <data name="Editor_Err_LayerAddFailed" xml:space="preserve">
+    <value>Gagal menambahkan lapisan gambar: {0}</value>
+  </data>
+  <data name="Editor_Status_ImagePasted" xml:space="preserve">
+    <value>✅ Gambar ditempel</value>
+  </data>
+  <data name="Editor_Err_LayerCommitFailed" xml:space="preserve">
+    <value>Gagal menerapkan lapisan: {0}</value>
+  </data>
+  <data name="Editor_Web_NoImage_OpenLink" xml:space="preserve">
+    <value>Buka gambar</value>
+  </data>
+  <data name="Editor_Web_NoImage_After" xml:space="preserve">
+    <value> untuk memilih berkas, atau tempel dari clipboard.</value>
+  </data>
+  <data name="Admin_LogsTitle" xml:space="preserve">
+    <value>Log</value>
+  </data>
+  <data name="Admin_LogsDesc" xml:space="preserve">
+    <value>Lihat dan unduh berkas log server.</value>
+  </data>
+  <data name="Admin_LogsColFile" xml:space="preserve">
+    <value>Nama berkas</value>
+  </data>
+  <data name="Admin_LogsColSize" xml:space="preserve">
+    <value>Ukuran</value>
+  </data>
+  <data name="Admin_LogsColModified" xml:space="preserve">
+    <value>Terakhir diubah</value>
+  </data>
+  <data name="Admin_LogsDownload" xml:space="preserve">
+    <value>Unduh</value>
+  </data>
+  <data name="Admin_LogsRefresh" xml:space="preserve">
+    <value>Segarkan</value>
+  </data>
+  <data name="Admin_LogsEmpty" xml:space="preserve">
+    <value>Tidak ada berkas log.</value>
+  </data>
+  <data name="Admin_Err_LogsLoadFailed" xml:space="preserve">
+    <value>Gagal memuat log: {0}</value>
+  </data>
+  <data name="Editor_Text_Font" xml:space="preserve">
+    <value>Font</value>
+  </data>
+  <data name="Editor_Font_Gothic" xml:space="preserve">
+    <value>Gotik (Sans)</value>
+  </data>
+  <data name="Editor_Font_Mincho" xml:space="preserve">
+    <value>Mincho (Serif)</value>
+  </data>
+  <data name="Editor_Font_Serif" xml:space="preserve">
+    <value>Serif (Latin)</value>
+  </data>
+  <data name="Editor_Font_Mono" xml:space="preserve">
+    <value>Monospace</value>
+  </data>
+  <data name="Editor_Font_Hand" xml:space="preserve">
+    <value>Tulisan tangan</value>
+  </data>
+  <data name="Editor_Font_Impact" xml:space="preserve">
+    <value>Impact</value>
+  </data>
+  <data name="Editor_Text_Bg" xml:space="preserve">
+    <value>Warna latar</value>
+  </data>
+  <data name="Editor_BringToFront" xml:space="preserve">
+    <value>Ke Depan</value>
+  </data>
+  <data name="Editor_BringToFront_Title" xml:space="preserve">
+    <value>Pindahkan objek terpilih ke paling depan</value>
+  </data>
+  <data name="Editor_SaveAs" xml:space="preserve">
+    <value>💾 Simpan Sebagai</value>
+  </data>
+  <data name="Editor_SaveAs_Title" xml:space="preserve">
+    <value>Simpan gambar dengan menentukan nama file dan lokasi penyimpanan</value>
+  </data>
+  <data name="Editor_SaveAs_Png" xml:space="preserve">
+    <value>Simpan sebagai PNG</value>
+  </data>
+  <data name="Editor_SaveAs_Jpeg" xml:space="preserve">
+    <value>Simpan sebagai JPEG</value>
+  </data>
+  <data name="Editor_Status_Saved" xml:space="preserve">
+    <value>Tersimpan</value>
+  </data>
+  <data name="Editor_Err_SaveFailed" xml:space="preserve">
+    <value>Gagal menyimpan: {0}</value>
+  </data>
+</root>

@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    backend(C# 移植) の単体テスト + Web エンドポイントの E2E（WebApplicationFactory）。
+    純粋ロジック（Fernet 互換復号・JWT・entitlement・_stable_sub・DATABASE_URL 変換）と、
+    既存クライアントスタック(ProxyBackend/BackendAuthClient)を実サーバへ当てた契約 E2E を検証する。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Capture2AI.Backend\Capture2AI.Backend.csproj" />
+    <ProjectReference Include="..\Capture2AI.Shared\Capture2AI.Shared.csproj" />
+    <ProjectReference Include="..\Capture2AI.Web\Capture2AI.Web.csproj" />
+  </ItemGroup>
+
+</Project>

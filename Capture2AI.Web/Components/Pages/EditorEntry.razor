@@ -1,0 +1,158 @@
+@page "/editor-open"
+@rendermode @(new InteractiveServerRenderMode(prerender: false))
+@attribute [Authorize]
+@inject WebEditorImageStore Store
+@inject AuthenticationStateProvider AuthState
+@inject IImageClipboardService ImageClipboard
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+@inject IStringLocalizer<AppStrings> L
+
+@*
+    Web 版エディタの入力ゲート。MAUI は画面キャプチャで画像を渡すが、Web には画面キャプチャが無いため、
+    ここでファイルアップロード/クリップボード貼り付けにより画像を取り込み、WebEditorImageStore に
+    トークンで格納して /editor?img=<token> へ遷移し、エディタ側でトークンから画像を取り出して開く。
+*@
+
+<PageTitle>@L["EditorEntry_Title"]</PageTitle>
+<h1>@L["EditorEntry_Title"]</h1>
+<p class="text-muted">@L["EditorEntry_Intro"]</p>
+
+<div class="mb-3">
+    <label class="form-label">@L["EditorEntry_FileLabel"]</label>
+    <InputFile OnChange="OnFileSelected" accept="image/png,image/jpeg"
+               class="form-control" style="max-width:480px;" disabled="@busy" />
+</div>
+
+<button class="btn btn-outline-secondary" @onclick="PasteFromClipboard" disabled="@busy">
+    @L["EditorEntry_PasteButton"]
+</button>
+
+@if (busy)
+{
+    <div class="alert alert-info mt-3">@L["EditorEntry_Loading"]</div>
+}
+@if (error is not null)
+{
+    <div class="alert alert-danger mt-3">@error</div>
+}
+
+@code {
+    private bool busy;
+    private string? error;
+    private string? currentSub;
+    private const long MaxBytes = 15 * 1024 * 1024; // 15MB
+
+    protected override async Task OnInitializedAsync()
+    {
+        currentSub = (await AuthState.GetAuthenticationStateAsync()).User.FindFirst("ctc_sub")?.Value;
+    }
+
+    private async Task OnFileSelected(InputFileChangeEventArgs e)
+    {
+        error = null;
+        var file = e.File;
+        if (file is null)
+            return;
+        if (file.Size > MaxBytes)
+        {
+            error = L["EditorEntry_TooLarge15"];
+            return;
+        }
+        busy = true;
+        try
+        {
+            using var ms = new MemoryStream();
+            await using (var stream = file.OpenReadStream(MaxBytes))
+                await stream.CopyToAsync(ms);
+            var bytes = ms.ToArray();
+
+            // editor.js は data:image/png 前提のため、PNG 以外（安全なラスタ画像のみ許可）は canvas で PNG へ正規化する。
+            // クライアント申告の Content-Type を信用せず、マジックバイトで PNG/JPEG/GIF/WebP/BMP のみ許可（SVG 等を拒否）。
+            var detectedMime = DetectSafeRasterImageMime(bytes);
+            if (detectedMime is null)
+            {
+                error = L["EditorEntry_CannotLoad"];
+                return;
+            }
+            var png = detectedMime == "image/png"
+                ? bytes
+                : await TranscodeToPngAsync(bytes, detectedMime);
+
+            if (png is null || png.Length == 0 || !IsPng(png))
+            {
+                error = L["EditorEntry_CannotLoad"];
+                return;
+            }
+            var token = Store.Put(png, currentSub);
+            Nav.NavigateTo($"/editor?img={token}");
+        }
+        catch (Exception ex)
+        {
+            error = string.Format(L["EditorEntry_LoadFailed"], ex.Message);
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private async Task PasteFromClipboard()
+    {
+        error = null;
+        busy = true;
+        try
+        {
+            var png = await ImageClipboard.GetImageAsync();
+            if (png is null || png.Length == 0)
+            {
+                error = L["Home_Paste_NoImage"];
+                return;
+            }
+            if (png.Length > MaxBytes || !IsPng(png))
+            {
+                error = L["EditorEntry_CannotLoad"];
+                return;
+            }
+            var token = Store.Put(png, currentSub);
+            Nav.NavigateTo($"/editor?img={token}");
+        }
+        catch (Exception ex)
+        {
+            error = string.Format(L["Home_Paste_Failed"], ex.Message);
+        }
+        finally
+        {
+            busy = false;
+        }
+    }
+
+    private static bool IsPng(byte[] b)
+        => b.Length >= 8
+           && b[0] == 0x89 && b[1] == 0x50 && b[2] == 0x4E && b[3] == 0x47
+           && b[4] == 0x0D && b[5] == 0x0A && b[6] == 0x1A && b[7] == 0x0A;
+
+    private static string? DetectSafeRasterImageMime(byte[] b)
+    {
+        if (IsPng(b))
+            return "image/png";
+        if (b.Length >= 3 && b[0] == 0xFF && b[1] == 0xD8 && b[2] == 0xFF)
+            return "image/jpeg";
+        if (b.Length >= 6 && b[0] == (byte)'G' && b[1] == (byte)'I' && b[2] == (byte)'F' && b[3] == (byte)'8'
+            && (b[4] == (byte)'7' || b[4] == (byte)'9') && b[5] == (byte)'a')
+            return "image/gif";
+        if (b.Length >= 12 && b[0] == (byte)'R' && b[1] == (byte)'I' && b[2] == (byte)'F' && b[3] == (byte)'F'
+            && b[8] == (byte)'W' && b[9] == (byte)'E' && b[10] == (byte)'B' && b[11] == (byte)'P')
+            return "image/webp";
+        if (b.Length >= 2 && b[0] == (byte)'B' && b[1] == (byte)'M')
+            return "image/bmp";
+        return null;
+    }
+
+    private async Task<byte[]?> TranscodeToPngAsync(byte[] bytes, string mime)
+    {
+        var srcB64 = Convert.ToBase64String(bytes);
+        var pngB64 = await JS.InvokeAsync<string>("c2aiEditorClip.toPngBase64", srcB64, mime);
+        return string.IsNullOrEmpty(pngB64) ? null : Convert.FromBase64String(pngB64);
+    }
+}

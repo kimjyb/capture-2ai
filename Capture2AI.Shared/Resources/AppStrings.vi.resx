@@ -1,0 +1,1281 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Nav_Capture" xml:space="preserve">
+    <value>Chụp ảnh</value>
+  </data>
+  <data name="Nav_History" xml:space="preserve">
+    <value>Lịch sử</value>
+  </data>
+  <data name="Nav_Editor" xml:space="preserve">
+    <value>Chỉnh sửa ảnh</value>
+  </data>
+  <data name="Nav_Settings" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Nav_Help" xml:space="preserve">
+    <value>Trợ giúp</value>
+  </data>
+  <data name="Nav_Account" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="Nav_Ocr" xml:space="preserve">
+    <value>OCR</value>
+  </data>
+  <data name="Nav_EditImage" xml:space="preserve">
+    <value>Chỉnh sửa</value>
+  </data>
+  <data name="Nav_Admin" xml:space="preserve">
+    <value>Quản trị</value>
+  </data>
+  <data name="Nav_SignIn" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Nav_ToggleMenu" xml:space="preserve">
+    <value>Mở/đóng menu</value>
+  </data>
+  <data name="Nav_LanguageLabel" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Home_Heading" xml:space="preserve">
+    <value>Nhận dạng văn bản từ ảnh</value>
+  </data>
+  <data name="Home_NeedSignIn" xml:space="preserve">
+    <value>Bạn cần đăng nhập để sử dụng OCR.</value>
+  </data>
+  <data name="Home_NoOcrPermission" xml:space="preserve">
+    <value>Tài khoản này không thể sử dụng OCR (không có quyền).</value>
+  </data>
+  <data name="Home_PngHint" xml:space="preserve">
+    <value>Khi chọn ảnh PNG, văn bản sẽ được nhận dạng qua máy chủ ({0}).</value>
+  </data>
+  <data name="Home_PasteButton" xml:space="preserve">
+    <value>📋 Dán từ bộ nhớ tạm</value>
+  </data>
+  <data name="Home_Recognizing" xml:space="preserve">
+    <value>Đang nhận dạng…</value>
+  </data>
+  <data name="Home_ResultHeading" xml:space="preserve">
+    <value>Kết quả nhận dạng</value>
+  </data>
+  <data name="Home_TooLarge10" xml:space="preserve">
+    <value>Ảnh quá lớn (tối đa 10MB).</value>
+  </data>
+  <data name="Home_NoTextDetected" xml:space="preserve">
+    <value>Không phát hiện được văn bản nào trong ảnh.</value>
+  </data>
+  <data name="Home_RecognizeFailed" xml:space="preserve">
+    <value>Nhận dạng thất bại: {0}</value>
+  </data>
+  <data name="Home_Paste_NoImage" xml:space="preserve">
+    <value>Không có ảnh trong bộ nhớ tạm. Vui lòng sao chép ảnh rồi thử lại (cần quyền của trình duyệt).</value>
+  </data>
+  <data name="Home_Paste_Failed" xml:space="preserve">
+    <value>Đọc từ bộ nhớ tạm thất bại: {0}</value>
+  </data>
+  <data name="Home_CaptureButton" xml:space="preserve">
+    <value>🖥️ Chụp màn hình</value>
+  </data>
+  <data name="Home_CaptureHint" xml:space="preserve">
+    <value>Chọn màn hình, cửa sổ hoặc tab để chụp, cắt trong trình chỉnh sửa, rồi chạy OCR.</value>
+  </data>
+  <data name="Home_Capture_Failed" xml:space="preserve">
+    <value>Không thể chụp màn hình (có thể đã bị hủy hoặc trình duyệt của bạn không hỗ trợ).</value>
+  </data>
+  <data name="EditorEntry_Title" xml:space="preserve">
+    <value>Chỉnh sửa ảnh</value>
+  </data>
+  <data name="EditorEntry_Intro" xml:space="preserve">
+    <value>Chọn ảnh bạn muốn chỉnh sửa hoặc dán từ bộ nhớ tạm để mở trình chỉnh sửa.</value>
+  </data>
+  <data name="EditorEntry_FileLabel" xml:space="preserve">
+    <value>Tệp ảnh (PNG / JPEG)</value>
+  </data>
+  <data name="EditorEntry_PasteButton" xml:space="preserve">
+    <value>🖼️ Dán từ bộ nhớ tạm</value>
+  </data>
+  <data name="EditorEntry_Loading" xml:space="preserve">
+    <value>Đang tải…</value>
+  </data>
+  <data name="EditorEntry_TooLarge15" xml:space="preserve">
+    <value>Ảnh quá lớn (tối đa 15MB).</value>
+  </data>
+  <data name="EditorEntry_CannotLoad" xml:space="preserve">
+    <value>Không thể tải ảnh.</value>
+  </data>
+  <data name="EditorEntry_LoadFailed" xml:space="preserve">
+    <value>Tải ảnh thất bại: {0}</value>
+  </data>
+  <data name="Login_SignedInPrefix" xml:space="preserve">
+    <value>Đã đăng nhập:</value>
+  </data>
+  <data name="Login_AdminSuffix" xml:space="preserve">
+    <value>(Quản trị viên)</value>
+  </data>
+  <data name="Login_SignOut" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="Login_Prompt" xml:space="preserve">
+    <value>Vui lòng đăng nhập bằng Google để sử dụng OCR và dịch.</value>
+  </data>
+  <data name="Login_GoogleSignIn" xml:space="preserve">
+    <value>Đăng nhập bằng Google</value>
+  </data>
+  <data name="Login_Err_Cancelled" xml:space="preserve">
+    <value>Đã hủy đăng nhập.</value>
+  </data>
+  <data name="Login_Err_State" xml:space="preserve">
+    <value>Xác minh đăng nhập thất bại. Vui lòng thử lại.</value>
+  </data>
+  <data name="Login_Err_Exchange" xml:space="preserve">
+    <value>Giao tiếp với Google thất bại.</value>
+  </data>
+  <data name="Login_Err_NotConfigured" xml:space="preserve">
+    <value>Đăng nhập bằng Google chưa được cấu hình (vui lòng liên hệ quản trị viên).</value>
+  </data>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>Cài đặt</value>
+  </data>
+  <data name="Settings_LanguageRestartNotice" xml:space="preserve">
+    <value>Đã lưu ngôn ngữ. Thay đổi sẽ có hiệu lực sau khi bạn khởi động lại ứng dụng.</value>
+  </data>
+  <data name="Settings_LanguageSection" xml:space="preserve">
+    <value>Ngôn ngữ</value>
+  </data>
+  <data name="Settings_LanguageLabel" xml:space="preserve">
+    <value>Ngôn ngữ hiển thị của ứng dụng</value>
+  </data>
+  <data name="Settings_LanguageHelp" xml:space="preserve">
+    <value>Chuyển đổi ngôn ngữ hiển thị cho toàn bộ ứng dụng.</value>
+  </data>
+  <data name="WebSettings_Intro" xml:space="preserve">
+    <value>Các cài đặt cá nhân như ngôn ngữ hiển thị của ứng dụng.</value>
+  </data>
+  <data name="WebSettings_LanguageNote" xml:space="preserve">
+    <value>Thay đổi ngôn ngữ được áp dụng ngay lập tức và được lưu trên thiết bị (trình duyệt) này.</value>
+  </data>
+  <data name="Capture_Title" xml:space="preserve">
+    <value>Chụp màn hình</value>
+  </data>
+  <data name="Capture_Intro" xml:space="preserve">
+    <value>Khi bạn dùng chuột chọn một vùng trên màn hình, AI sẽ nhận diện văn bản trong hình ảnh và sao chép vào bộ nhớ tạm.</value>
+  </data>
+  <data name="Capture_SignInRequired" xml:space="preserve">
+    <value>Cần đăng nhập để dùng OCR và dịch (bạn vẫn có thể chụp = lưu và chỉnh sửa hình ảnh mà không cần đăng nhập).</value>
+  </data>
+  <data name="Capture_SigningIn" xml:space="preserve">
+    <value>Đang đăng nhập…</value>
+  </data>
+  <data name="Capture_SignInWithGoogle" xml:space="preserve">
+    <value>Đăng nhập bằng Google</value>
+  </data>
+  <data name="Capture_OcrNotEntitled" xml:space="preserve">
+    <value>Tài khoản này không thể sử dụng OCR và dịch (không có quyền). Bạn có thể đăng xuất từ tab "Tài khoản".</value>
+  </data>
+  <data name="Capture_RegionButton" xml:space="preserve">
+    <value>📷 Chọn vùng và chụp</value>
+  </data>
+  <data name="Capture_DelaySuffix" xml:space="preserve">
+    <value>(sau {0} giây)</value>
+  </data>
+  <data name="Capture_FullScreenTooltip" xml:space="preserve">
+    <value>Chụp toàn bộ màn hình (màn hình ảo bao gồm cả nhiều màn hình).</value>
+  </data>
+  <data name="Capture_FullScreenButton" xml:space="preserve">
+    <value>🖥️ Chụp toàn màn hình</value>
+  </data>
+  <data name="Capture_WindowTooltip" xml:space="preserve">
+    <value>Một lớp phủ bao trùm màn hình sẽ xuất hiện. Khi rê chuột lên cửa sổ mục tiêu, khung của nó sẽ được tô sáng, và nhấp chuột để chụp cửa sổ đó (nhấn Esc / nhấp chuột phải để hủy).</value>
+  </data>
+  <data name="Capture_WindowButton" xml:space="preserve">
+    <value>🪟 Chụp cửa sổ</value>
+  </data>
+  <data name="Capture_DelayLabel" xml:space="preserve">
+    <value>Độ trễ</value>
+  </data>
+  <data name="Capture_DelayAriaLabel" xml:space="preserve">
+    <value>Số giây trễ</value>
+  </data>
+  <data name="Capture_DelaySecondsOption" xml:space="preserve">
+    <value>{0} giây</value>
+  </data>
+  <data name="Capture_CancelButton" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Capture_ImageCopied" xml:space="preserve">
+    <value>✅ Đã sao chép hình ảnh vào bộ nhớ tạm</value>
+  </data>
+  <data name="Capture_TextCopied" xml:space="preserve">
+    <value>✅ Đã sao chép văn bản vào bộ nhớ tạm</value>
+  </data>
+  <data name="Capture_EditImageButton" xml:space="preserve">
+    <value>🖊️ Chỉnh sửa hình ảnh này</value>
+  </data>
+  <data name="Capture_RecognitionResult" xml:space="preserve">
+    <value>Kết quả nhận diện</value>
+  </data>
+  <data name="Capture_TranslationResult" xml:space="preserve">
+    <value>Kết quả dịch</value>
+  </data>
+  <data name="Capture_Err_AuthRestore" xml:space="preserve">
+    <value>Khôi phục trạng thái xác thực thất bại: {0}</value>
+  </data>
+  <data name="Capture_Err_SignIn" xml:space="preserve">
+    <value>Đăng nhập thất bại: {0}</value>
+  </data>
+  <data name="Capture_Err_Unexpected" xml:space="preserve">
+    <value>Đã xảy ra lỗi không mong muốn: {0}</value>
+  </data>
+  <data name="History_Title" xml:space="preserve">
+    <value>Lịch sử</value>
+  </data>
+  <data name="History_Loading" xml:space="preserve">
+    <value>Đang tải…</value>
+  </data>
+  <data name="History_Empty" xml:space="preserve">
+    <value>Chưa có lịch sử nào.</value>
+  </data>
+  <data name="History_SearchPlaceholder" xml:space="preserve">
+    <value>🔍 Tìm văn bản / bản dịch…</value>
+  </data>
+  <data name="History_FilterAllTypes" xml:space="preserve">
+    <value>Tất cả loại</value>
+  </data>
+  <data name="History_SourceCapture" xml:space="preserve">
+    <value>Chụp màn hình</value>
+  </data>
+  <data name="History_SourceClipboardText" xml:space="preserve">
+    <value>Bộ nhớ tạm (văn bản)</value>
+  </data>
+  <data name="History_SourceClipboardImage" xml:space="preserve">
+    <value>Bộ nhớ tạm (hình ảnh)</value>
+  </data>
+  <data name="History_Clear" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="History_ClearAll" xml:space="preserve">
+    <value>Xóa tất cả</value>
+  </data>
+  <data name="History_FilteredCount" xml:space="preserve">
+    <value>{0} / {1} mục (đang lọc)</value>
+  </data>
+  <data name="History_TotalCount" xml:space="preserve">
+    <value>Tổng {0} mục</value>
+  </data>
+  <data name="History_NoMatch" xml:space="preserve">
+    <value>Không có lịch sử nào khớp với điều kiện.</value>
+  </data>
+  <data name="History_YearGroup" xml:space="preserve">
+    <value>Năm {0} ({1} mục)</value>
+  </data>
+  <data name="History_MonthGroup" xml:space="preserve">
+    <value>Tháng {0} ({1} mục)</value>
+  </data>
+  <data name="History_DayCount" xml:space="preserve">
+    <value>({0} mục)</value>
+  </data>
+  <data name="History_ImageAlt" xml:space="preserve">
+    <value>Hình ảnh</value>
+  </data>
+  <data name="History_ImageCopyTitle" xml:space="preserve">
+    <value>Nhấp đúp để sao chép hình ảnh</value>
+  </data>
+  <data name="History_Copied" xml:space="preserve">
+    <value>Đã sao chép</value>
+  </data>
+  <data name="History_Delete" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="History_TextCopyTitle" xml:space="preserve">
+    <value>Nhấp đúp để sao chép</value>
+  </data>
+  <data name="History_Translation" xml:space="preserve">
+    <value>Bản dịch</value>
+  </data>
+  <data name="History_SourceUnknown" xml:space="preserve">
+    <value>Không rõ</value>
+  </data>
+  <data name="History_Err_ImageNotFound" xml:space="preserve">
+    <value>Không tìm thấy tệp hình ảnh.</value>
+  </data>
+  <data name="History_Err_ImageCopyFailed" xml:space="preserve">
+    <value>Sao chép hình ảnh vào bộ nhớ tạm thất bại.</value>
+  </data>
+  <data name="History_Err_ImageCopyException" xml:space="preserve">
+    <value>Sao chép hình ảnh thất bại: {0}</value>
+  </data>
+  <data name="History_Err_RemoveFailed" xml:space="preserve">
+    <value>Xóa lịch sử thất bại: {0}</value>
+  </data>
+  <data name="History_Err_ClearFailed" xml:space="preserve">
+    <value>Xóa lịch sử thất bại: {0}</value>
+  </data>
+  <data name="Help_Title" xml:space="preserve">
+    <value>Trợ giúp</value>
+  </data>
+  <data name="Help_Version" xml:space="preserve">
+    <value>Phiên bản: {0}</value>
+  </data>
+  <data name="Help_Intro" xml:space="preserve">
+    <value>Đây là ứng dụng chụp màn hình, để AI (OpenAI Vision) nhận diện văn bản trong hình ảnh và sao chép vào bộ nhớ tạm.
+    Bạn cũng có thể chú thích lên hình ảnh (chỉnh sửa hình ảnh) và quản lý lịch sử. Nhấp vào tiêu đề của mỗi mục để mở/đóng.</value>
+  </data>
+  <data name="Help_S1_Summary" xml:space="preserve">
+    <value>① Những gì ứng dụng này có thể làm</value>
+  </data>
+  <data name="Help_S1_Capture" xml:space="preserve">
+    <value>&lt;strong&gt;Chụp màn hình (3 loại)&lt;/strong&gt;: chọn vùng / toàn màn hình / cửa sổ phía trước (toàn màn hình và cửa sổ chỉ có trên Windows).</value>
+  </data>
+  <data name="Help_S1_Ocr" xml:space="preserve">
+    <value>&lt;strong&gt;Nhận diện văn bản (OCR)&lt;/strong&gt;: nhận diện văn bản trong ảnh chụp theo vùng đã chọn và sao chép văn bản vào bộ nhớ tạm (cần đăng nhập).</value>
+  </data>
+  <data name="Help_S1_Translate" xml:space="preserve">
+    <value>&lt;strong&gt;Tự động dịch&lt;/strong&gt;: có thể dịch văn bản đã nhận diện sang ngôn ngữ chỉ định (cần đăng nhập).</value>
+  </data>
+  <data name="Help_S1_Editor" xml:space="preserve">
+    <value>&lt;strong&gt;Chỉnh sửa hình ảnh&lt;/strong&gt;: có thể thêm chú thích như mũi tên, hình khối, văn bản, mosaic… vào ảnh chụp hoặc ảnh từ bộ nhớ tạm.</value>
+  </data>
+  <data name="Help_S1_ImageOnly" xml:space="preserve">
+    <value>&lt;strong&gt;Chỉ dùng hình ảnh&lt;/strong&gt;: kể cả khi không đăng nhập, bạn vẫn có thể lưu ảnh đã chụp vào bộ nhớ tạm / lịch sử và chỉnh sửa.</value>
+  </data>
+  <data name="Help_S1_History" xml:space="preserve">
+    <value>&lt;strong&gt;Lịch sử bộ nhớ tạm&lt;/strong&gt;: lưu kết quả chụp cùng văn bản / hình ảnh đã sao chép vào lịch sử để lấy lại sau này.</value>
+  </data>
+  <data name="Help_S1_Hotkey" xml:space="preserve">
+    <value>&lt;strong&gt;Phím tắt toàn cục / biểu tượng thường trú&lt;/strong&gt;: có thể khởi động chụp ngay cả khi cửa sổ đang được thu nhỏ.</value>
+  </data>
+  <data name="Help_S2_Summary" xml:space="preserve">
+    <value>② Đăng nhập (cần cho OCR và dịch)</value>
+  </data>
+  <data name="Help_S2_SignInRequired" xml:space="preserve">
+    <value>&lt;strong&gt;OCR (nhận diện văn bản) và dịch cần đăng nhập bằng tài khoản Google&lt;/strong&gt;.
+            Thực hiện qua "Đăng nhập bằng Google" trên &lt;a href="account"&gt;trang Tài khoản&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S2_ApiKeyNote" xml:space="preserve">
+    <value>Khóa API của OpenAI do &lt;strong&gt;quản trị viên thiết lập ở phía máy chủ&lt;/strong&gt;. Bạn không cần nhập khóa vào ứng dụng này.
+            OCR, dịch và phân tích được thực hiện qua máy chủ (backend).</value>
+  </data>
+  <data name="Help_S2_NoSignInCapture" xml:space="preserve">
+    <value>&lt;strong&gt;Chụp màn hình (lưu và chỉnh sửa hình ảnh) có thể dùng mà không cần đăng nhập.&lt;/strong&gt; Chỉ OCR, dịch và phân tích AI mới cần đăng nhập.</value>
+  </data>
+  <data name="Help_S2_AccountPage" xml:space="preserve">
+    <value>Bạn có thể xem và thao tác trạng thái đăng nhập, thông tin người dùng và đăng xuất trên &lt;a href="account"&gt;trang Tài khoản&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S2_Models" xml:space="preserve">
+    <value>Sau khi đăng nhập, bạn có thể lấy các &lt;strong&gt;mô hình&lt;/strong&gt; khả dụng từ máy chủ bằng "🔄 Lấy danh sách mô hình khả dụng" trên &lt;a href="settings"&gt;trang Cài đặt&lt;/a&gt; rồi chọn. Mặc định là &lt;code&gt;{0}&lt;/code&gt;.</value>
+  </data>
+  <data name="Help_S3_Summary" xml:space="preserve">
+    <value>③ Cách sử dụng chụp màn hình</value>
+  </data>
+  <data name="Help_S3_Buttons" xml:space="preserve">
+    <value>&lt;a href=""&gt;Trang chụp màn hình&lt;/a&gt; có các nút sau (toàn màn hình và cửa sổ chỉ hiển thị trên Windows).</value>
+  </data>
+  <data name="Help_S3_Region" xml:space="preserve">
+    <value>&lt;strong&gt;📷 Chọn vùng và chụp&lt;/strong&gt;: chọn vùng bằng chuột.
+                Nếu đã đăng nhập và tự động OCR đang bật, văn bản nhận diện sẽ tự động vào bộ nhớ tạm.</value>
+  </data>
+  <data name="Help_S3_RegionWindows" xml:space="preserve">
+    <value>&lt;strong&gt;Windows&lt;/strong&gt;: chức năng cắt vùng của Snipping Tool sẽ khởi động (ứng dụng sẽ tự động được thu nhỏ).</value>
+  </data>
+  <data name="Help_S3_RegionMac" xml:space="preserve">
+    <value>&lt;strong&gt;macOS&lt;/strong&gt;: con trỏ chọn vùng tiêu chuẩn sẽ hiển thị.</value>
+  </data>
+  <data name="Help_S3_FullScreen" xml:space="preserve">
+    <value>&lt;strong&gt;🖥️ Chụp toàn màn hình&lt;/strong&gt; (Windows): chụp toàn bộ màn hình bao gồm cả nhiều màn hình. &lt;strong&gt;Không thực hiện OCR, chỉ lưu hình ảnh&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S3_Window" xml:space="preserve">
+    <value>&lt;strong&gt;🪟 Chụp cửa sổ&lt;/strong&gt; (Windows): tự động phát hiện khung của cửa sổ phía trước (đang hoạt động) và chụp. &lt;strong&gt;Không thực hiện OCR, chỉ lưu hình ảnh&lt;/strong&gt;.
+                Để chắc chắn, hãy đưa cửa sổ mục tiêu lên phía trước trước khi nhấn (hoặc đưa lên phía trước trong lúc trễ).</value>
+  </data>
+  <data name="Help_S3_Flow" xml:space="preserve">
+    <value>Quy trình xử lý (khi chọn vùng + OCR): &lt;strong&gt;chọn → nhận diện văn bản (qua máy chủ) → sao chép vào bộ nhớ tạm → lưu vào lịch sử&lt;/strong&gt;. Nếu tự động dịch đang bật thì cũng sẽ dịch.</value>
+  </data>
+  <data name="Help_S3_WinNote" xml:space="preserve">
+    <value>&lt;strong&gt;Lưu ý trên Windows (chọn vùng):&lt;/strong&gt; cần bật thiết lập "Tự động sao chép vùng cắt vào bộ nhớ tạm" của Snipping Tool (mặc định bật).
+            Nếu tắt thì không lấy được kết quả, và sẽ bị coi là hủy do hết thời gian chờ (tối đa khoảng 15 giây).</value>
+  </data>
+  <data name="Help_S4_Summary" xml:space="preserve">
+    <value>④ Chỉnh sửa hình ảnh</value>
+  </data>
+  <data name="Help_S4_Intro" xml:space="preserve">
+    <value>Trên &lt;a href="editor"&gt;trang chỉnh sửa hình ảnh&lt;/a&gt;, bạn có thể thêm chú thích vào ảnh đã chụp hoặc ảnh trong bộ nhớ tạm.</value>
+  </data>
+  <data name="Help_S4_Tools" xml:space="preserve">
+    <value>Công cụ: chọn / hình chữ nhật / hình elip / đường thẳng / &lt;strong&gt;mũi tên&lt;/strong&gt; / vẽ tự do / bút dạ quang / văn bản / biểu tượng cảm xúc / đánh số bước / tô sáng / mosaic / cắt xén.</value>
+  </data>
+  <data name="Help_S4_UndoRedo" xml:space="preserve">
+    <value>Hỗ trợ Hoàn tác, Làm lại, thu phóng và công cụ bàn tay (di chuyển khi phóng to).</value>
+  </data>
+  <data name="Help_S4_CopyAi" xml:space="preserve">
+    <value>Sao chép kết quả chỉnh sửa vào bộ nhớ tạm bằng &lt;strong&gt;📋 Sao chép&lt;/strong&gt;. Bạn cũng có thể thực hiện OCR và phân tích chi tiết (cần đăng nhập) từ &lt;strong&gt;🤖 AI&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S4_OpenClipboard" xml:space="preserve">
+    <value>Bạn có thể mở trực tiếp ảnh trong bộ nhớ tạm bằng "Chỉnh sửa ảnh từ bộ nhớ tạm" trên màn hình chụp, hoặc từ trạng thái trống của trang chỉnh sửa.</value>
+  </data>
+  <data name="Help_S4_AutoOpen" xml:space="preserve">
+    <value>Nếu bật "Tự động khởi động màn hình chỉnh sửa hình ảnh sau khi chụp" trong &lt;a href="settings"&gt;Cài đặt&lt;/a&gt;, trình chỉnh sửa sẽ mở ngay sau khi chụp.</value>
+  </data>
+  <data name="Help_S5_Summary" xml:space="preserve">
+    <value>⑤ Phím tắt (toàn cục) và chụp có độ trễ</value>
+  </data>
+  <data name="Help_S5_Global" xml:space="preserve">
+    <value>&lt;strong&gt;Phím tắt toàn cục&lt;/strong&gt;: nhấp vào ô "Phím tắt chụp màn hình" trên &lt;a href="settings"&gt;trang Cài đặt&lt;/a&gt;,
+            rồi nhấn tổ hợp phím bổ trợ (Ctrl / Alt / Shift / Win・Cmd) cùng phím thông thường để đăng ký.
+            &lt;strong&gt;Ngay cả khi ứng dụng đang thu nhỏ hoặc không hoạt động&lt;/strong&gt;, bạn vẫn có thể khởi động chụp (chọn vùng) bằng phím này.</value>
+  </data>
+  <data name="Help_S5_Delay" xml:space="preserve">
+    <value>&lt;strong&gt;Chụp có độ trễ&lt;/strong&gt;: có thể chỉ định 0–{0} giây tại mục "Độ trễ" của trang chụp màn hình.
+            Dùng khi cần chuẩn bị trước khi bắt đầu, ví dụ như chụp lúc đang mở một menu (vẫn có thể hủy trong lúc chờ).</value>
+  </data>
+  <data name="Help_S6_Summary" xml:space="preserve">
+    <value>⑥ Tự động dịch</value>
+  </data>
+  <data name="Help_S6_Enable" xml:space="preserve">
+    <value>Bật "Tự động dịch sau khi nhận diện" trên &lt;a href="settings"&gt;trang Cài đặt&lt;/a&gt; và chọn "Ngôn ngữ đích" (cần đăng nhập).</value>
+  </data>
+  <data name="Help_S6_Both" xml:space="preserve">
+    <value>Khi OCR bằng chụp chọn vùng, ngoài văn bản gốc đã nhận diện, bản dịch cũng sẽ được hiển thị và lưu vào lịch sử.</value>
+  </data>
+  <data name="Help_S6_ClipboardOriginal" xml:space="preserve">
+    <value>&lt;strong&gt;Văn bản gốc đã nhận diện&lt;/strong&gt; sẽ được sao chép vào bộ nhớ tạm (bản dịch có thể sao chép bằng cách nhấp đúp từ màn hình hoặc lịch sử).</value>
+  </data>
+  <data name="Help_S7_Summary" xml:space="preserve">
+    <value>⑦ Chỉ dùng hình ảnh (không cần đăng nhập)</value>
+  </data>
+  <data name="Help_S7_Intro" xml:space="preserve">
+    <value>Trong bất kỳ trường hợp nào sau đây, ứng dụng sẽ không nhận diện văn bản mà chỉ lưu &lt;strong&gt;hình ảnh&lt;/strong&gt; vào bộ nhớ tạm và lịch sử (không cần đăng nhập).</value>
+  </data>
+  <data name="Help_S7_OffOcr" xml:space="preserve">
+    <value>Khi &lt;strong&gt;tắt&lt;/strong&gt; "Tự động OCR sau khi chụp…" trong &lt;a href="settings"&gt;Cài đặt&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S7_NoSignIn" xml:space="preserve">
+    <value>Khi chụp chọn vùng mà chưa đăng nhập (OCR sẽ bị bỏ qua).</value>
+  </data>
+  <data name="Help_S7_FullWindow" xml:space="preserve">
+    <value>Chụp toàn màn hình và chụp cửa sổ (những loại này luôn chỉ là hình ảnh).</value>
+  </data>
+  <data name="Help_S7_NoSend" xml:space="preserve">
+    <value>Vì không gửi lên máy chủ nên cũng không phát sinh chi phí. Tiện lợi khi bạn muốn dán hình ảnh trực tiếp sang ứng dụng khác.</value>
+  </data>
+  <data name="Help_S8_Summary" xml:space="preserve">
+    <value>⑧ Giám sát bộ nhớ tạm và lịch sử</value>
+  </data>
+  <data name="Help_S8_Monitor" xml:space="preserve">
+    <value>&lt;strong&gt;Giám sát bộ nhớ tạm&lt;/strong&gt;: nếu bật "Tự động ghi nội dung bộ nhớ tạm vào lịch sử" trên &lt;a href="settings"&gt;trang Cài đặt&lt;/a&gt;,
+            thì &lt;strong&gt;văn bản và hình ảnh&lt;/strong&gt; bạn sao chép ở ứng dụng khác trong lúc ứng dụng này đang chạy cũng sẽ tự động được ghi vào lịch sử.</value>
+  </data>
+  <data name="Help_S8_HistoryPage" xml:space="preserve">
+    <value>Những gì có thể làm trên &lt;strong&gt;trang lịch sử&lt;/strong&gt;:</value>
+  </data>
+  <data name="Help_S8_Group" xml:space="preserve">
+    <value>Hiển thị nhóm theo năm / tháng / ngày (ngày hiện tại tự động được mở).</value>
+  </data>
+  <data name="Help_S8_TextCopy" xml:space="preserve">
+    <value>&lt;strong&gt;Nhấp đúp để sao chép&lt;/strong&gt; văn bản và bản dịch.</value>
+  </data>
+  <data name="Help_S8_ImageCopy" xml:space="preserve">
+    <value>&lt;strong&gt;Nhấp đúp vào ảnh thu nhỏ để sao chép hình ảnh&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S8_Delete" xml:space="preserve">
+    <value>"Xóa" từng mục, hoặc "Xóa tất cả".</value>
+  </data>
+  <data name="Help_S8_Badge" xml:space="preserve">
+    <value>Loại của mục được hiển thị bằng huy hiệu: chụp màn hình / bộ nhớ tạm (văn bản) / bộ nhớ tạm (hình ảnh).</value>
+  </data>
+  <data name="Help_S9_Summary" xml:space="preserve">
+    <value>⑨ Biểu tượng thường trú (khay hệ thống / thanh menu)</value>
+  </data>
+  <data name="Help_S9_Tray" xml:space="preserve">
+    <value>Trên Windows, biểu tượng thường trú hiển thị ở vùng thông báo; trên macOS thì ở thanh menu.
+            Từ menu của biểu tượng, bạn có thể thực hiện &lt;strong&gt;chụp màn hình, lịch sử, cài đặt, hiển thị cửa sổ và thoát&lt;/strong&gt;.</value>
+  </data>
+  <data name="Help_S9_Persist" xml:space="preserve">
+    <value>Dù bạn thu nhỏ / đóng cửa sổ, ứng dụng vẫn tiếp tục thường trú và bạn có thể chụp ngay lập tức bằng phím tắt hoặc biểu tượng thường trú.
+            Nhấp vào biểu tượng sẽ khôi phục cửa sổ lên phía trước.</value>
+  </data>
+  <data name="Help_S10_Summary" xml:space="preserve">
+    <value>⑩ Danh sách các mục cài đặt</value>
+  </data>
+  <data name="Help_S10_ColItem" xml:space="preserve">
+    <value>Mục</value>
+  </data>
+  <data name="Help_S10_ColDesc" xml:space="preserve">
+    <value>Mô tả</value>
+  </data>
+  <data name="Help_S10_Model" xml:space="preserve">
+    <value>Mô hình</value>
+  </data>
+  <data name="Help_S10_ModelDesc" xml:space="preserve">
+    <value>Mô hình dùng cho OCR và dịch. Sau khi đăng nhập, nhấn "Lấy" để chọn từ danh sách mà máy chủ cho phép.</value>
+  </data>
+  <data name="Help_S10_Prompt" xml:space="preserve">
+    <value>Lời nhắc bổ sung khi OCR</value>
+  </data>
+  <data name="Help_S10_PromptDesc" xml:space="preserve">
+    <value>Phần bổ sung thêm vào chỉ dẫn nhận diện (ví dụ "Xuất số ở dạng nửa chiều rộng"). Có thể để trống.</value>
+  </data>
+  <data name="Help_S10_AutoOcr" xml:space="preserve">
+    <value>Tự động OCR</value>
+  </data>
+  <data name="Help_S10_AutoOcrDesc" xml:space="preserve">
+    <value>Nếu tắt thì chỉ lưu hình ảnh (không cần đăng nhập). Chỉ tác động đến chụp chọn vùng.</value>
+  </data>
+  <data name="Help_S10_AutoTranslate" xml:space="preserve">
+    <value>Tự động dịch</value>
+  </data>
+  <data name="Help_S10_AutoTranslateDesc" xml:space="preserve">
+    <value>Tạo cả bản dịch sau khi nhận diện. Chọn ngôn ngữ đích (cần đăng nhập).</value>
+  </data>
+  <data name="Help_S10_Monitor" xml:space="preserve">
+    <value>Giám sát bộ nhớ tạm</value>
+  </data>
+  <data name="Help_S10_MonitorDesc" xml:space="preserve">
+    <value>Tự động ghi văn bản và hình ảnh đã sao chép vào lịch sử.</value>
+  </data>
+  <data name="Help_S10_AutoEditor" xml:space="preserve">
+    <value>Tự động khởi động chỉnh sửa hình ảnh sau khi chụp</value>
+  </data>
+  <data name="Help_S10_AutoEditorDesc" xml:space="preserve">
+    <value>Mở trình chỉnh sửa ngay sau khi chụp (mặc định tắt).</value>
+  </data>
+  <data name="Help_S10_Hotkey" xml:space="preserve">
+    <value>Phím tắt</value>
+  </data>
+  <data name="Help_S10_HotkeyDesc" xml:space="preserve">
+    <value>Phím chụp toàn cục có hiệu lực ngay cả khi đang thu nhỏ.</value>
+  </data>
+  <data name="Help_S10_Delay" xml:space="preserve">
+    <value>Độ trễ (trang chụp màn hình)</value>
+  </data>
+  <data name="Help_S10_DelayDesc" xml:space="preserve">
+    <value>Số giây chờ trước khi bắt đầu chụp (0–{0}).</value>
+  </data>
+  <data name="Help_S10_AccountNote" xml:space="preserve">
+    <value>* Đăng nhập, đăng xuất và thông tin người dùng được thực hiện trên &lt;a href="account"&gt;trang Tài khoản&lt;/a&gt;.</value>
+  </data>
+  <data name="Help_S11_Summary" xml:space="preserve">
+    <value>⑪ Bảo mật và quyền riêng tư</value>
+  </data>
+  <data name="Help_S11_ApiKey" xml:space="preserve">
+    <value>&lt;strong&gt;Khóa API&lt;/strong&gt;: khóa của OpenAI được quản trị viên lưu trữ an toàn ở phía máy chủ. Khóa không được lưu trên ứng dụng (thiết bị) này.</value>
+  </data>
+  <data name="Help_S11_SignIn" xml:space="preserve">
+    <value>&lt;strong&gt;Đăng nhập&lt;/strong&gt;: xác minh danh tính bằng tài khoản Google. OCR và dịch được thực hiện qua máy chủ, chỉ những tài khoản được cho phép mới có thể thực hiện.</value>
+  </data>
+  <data name="Help_S11_ImageSend" xml:space="preserve">
+    <value>&lt;strong&gt;Gửi hình ảnh&lt;/strong&gt;: khi thực hiện OCR hoặc phân tích AI, hình ảnh đối tượng sẽ được gửi tới OpenAI qua máy chủ để nhận diện.
+                Hãy lưu ý khi xử lý thông tin nhạy cảm (nếu chỉ dùng hình ảnh thì không gửi đi).</value>
+  </data>
+  <data name="Help_S11_Injection" xml:space="preserve">
+    <value>&lt;strong&gt;Khả năng chống chịu với câu chỉ dẫn&lt;/strong&gt;: ngay cả khi hình ảnh có chứa "câu trông giống như chỉ dẫn", chúng tôi đã có biện pháp chép lại dưới dạng dữ liệu, nhưng
+                không thể ngăn chặn hoàn toàn. Vì kết quả nhận diện được hiển thị trên màn hình, hãy kiểm tra nội dung trước khi dán đối với các mục đích quan trọng.</value>
+  </data>
+  <data name="Help_S12_Summary" xml:space="preserve">
+    <value>⑫ Khi gặp trục trặc</value>
+  </data>
+  <data name="Help_S12_SignInNeeded" xml:space="preserve">
+    <value>&lt;strong&gt;Hiện thông báo "Cần đăng nhập"&lt;/strong&gt;: hãy đăng nhập Google trên &lt;a href="account"&gt;trang Tài khoản&lt;/a&gt;. Đây là điều bắt buộc với OCR và dịch.</value>
+  </data>
+  <data name="Help_S12_NoPermission" xml:space="preserve">
+    <value>&lt;strong&gt;Hiện thông báo "Không có quyền"&lt;/strong&gt;: tài khoản đó chưa được cho phép sử dụng OCR và dịch. Hãy liên hệ quản trị viên.</value>
+  </data>
+  <data name="Help_S12_NoModels" xml:space="preserve">
+    <value>&lt;strong&gt;Không lấy được danh sách mô hình&lt;/strong&gt;: hãy kiểm tra xem bạn đã đăng nhập chưa. Khi chưa đăng nhập thì không thể lấy được.</value>
+  </data>
+  <data name="Help_S12_WinClip" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Vùng cắt không được phản ánh / bị hết thời gian chờ&lt;/strong&gt;: hãy bật "Tự động sao chép vùng cắt vào bộ nhớ tạm" của Snipping Tool.</value>
+  </data>
+  <data name="Help_S12_WinDpi" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Chụp toàn màn hình / cửa sổ bị lệch hoặc không chụp được&lt;/strong&gt;: có thể là hạn chế đã biết khi dùng DPI cao (hiển thị phóng to) hoặc cấu hình nhiều màn hình. Hãy thử cả chụp chọn vùng.</value>
+  </data>
+  <data name="Help_S12_WinSmartScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(Windows) Cảnh báo chưa ký (SmartScreen)&lt;/strong&gt;: vì bản phân phối chưa được ký, lần đầu hãy khởi động bằng "Thông tin thêm → Chạy".</value>
+  </data>
+  <data name="Help_S12_MacScreen" xml:space="preserve">
+    <value>&lt;strong&gt;(macOS) Không chụp được màn hình&lt;/strong&gt;: hãy vào Cài đặt hệ thống → Quyền riêng tư và Bảo mật → Ghi màn hình để cho phép ứng dụng, rồi khởi động lại.</value>
+  </data>
+  <data name="Account_Title" xml:space="preserve">
+    <value>Tài khoản</value>
+  </data>
+  <data name="Account_SignedInTitle" xml:space="preserve">
+    <value>Đang đăng nhập</value>
+  </data>
+  <data name="Account_AdminSuffix" xml:space="preserve">
+    <value>(Quản trị viên)</value>
+  </data>
+  <data name="Account_OcrUsageLabel" xml:space="preserve">
+    <value>Sử dụng OCR và dịch: </value>
+  </data>
+  <data name="Account_OcrAvailable" xml:space="preserve">
+    <value>Có thể sử dụng</value>
+  </data>
+  <data name="Account_OcrNoPermission" xml:space="preserve">
+    <value>Không có quyền</value>
+  </data>
+  <data name="Account_SignOutButton" xml:space="preserve">
+    <value>Đăng xuất</value>
+  </data>
+  <data name="Account_SignInTitle" xml:space="preserve">
+    <value>Đăng nhập</value>
+  </data>
+  <data name="Account_SignInDescription" xml:space="preserve">
+    <value>Để dùng OCR và dịch, hãy đăng nhập bằng Google. Chụp màn hình (lưu và chỉnh sửa hình ảnh) có thể dùng mà không cần đăng nhập.</value>
+  </data>
+  <data name="Account_SigningIn" xml:space="preserve">
+    <value>Đang đăng nhập…</value>
+  </data>
+  <data name="Account_SignInWithGoogle" xml:space="preserve">
+    <value>Đăng nhập bằng Google</value>
+  </data>
+  <data name="Account_Err_RestoreFailed" xml:space="preserve">
+    <value>Khôi phục trạng thái xác thực thất bại: {0}</value>
+  </data>
+  <data name="Account_Err_SignInFailed" xml:space="preserve">
+    <value>Đăng nhập thất bại: {0}</value>
+  </data>
+  <data name="Settings_ModelSection" xml:space="preserve">
+    <value>Mô hình</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Pre" xml:space="preserve">
+    <value>Khóa API của OpenAI được</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Strong" xml:space="preserve">
+    <value>quản trị viên thiết lập ở phía máy chủ</value>
+  </data>
+  <data name="Settings_ApiKeyNotice_Post" xml:space="preserve">
+    <value> (không nhập vào ứng dụng này). OCR, dịch và phân tích được thực hiện qua backend, và cần đăng nhập để sử dụng.</value>
+  </data>
+  <data name="Settings_ModelLabel" xml:space="preserve">
+    <value>Mô hình</value>
+  </data>
+  <data name="Settings_ModelDefaultHint" xml:space="preserve">
+    <value>Mặc định: {0}. Bạn có thể chọn từ các mô hình mà máy chủ cho phép.</value>
+  </data>
+  <data name="Settings_ModelFetching" xml:space="preserve">
+    <value>Đang lấy…</value>
+  </data>
+  <data name="Settings_ModelFetchButton" xml:space="preserve">
+    <value>🔄 Lấy danh sách mô hình khả dụng</value>
+  </data>
+  <data name="Settings_ModelFetchHint" xml:space="preserve">
+    <value>Khi bạn nhấn lúc đã đăng nhập, bạn có thể chọn từ danh sách mô hình mà máy chủ cho phép.</value>
+  </data>
+  <data name="Settings_OcrSection" xml:space="preserve">
+    <value>OCR và dịch</value>
+  </data>
+  <data name="Settings_AdditionalPromptLabel" xml:space="preserve">
+    <value>Lời nhắc muốn thêm cho AI khi OCR</value>
+  </data>
+  <data name="Settings_AdditionalPromptPlaceholder" xml:space="preserve">
+    <value>Ví dụ: Giữ nguyên bảng, xuất số ở dạng nửa chiều rộng</value>
+  </data>
+  <data name="Settings_AdditionalPromptHint" xml:space="preserve">
+    <value>Được thêm vào chỉ dẫn nhận diện. Có thể để trống.</value>
+  </data>
+  <data name="Settings_AutoOcrLabel" xml:space="preserve">
+    <value>Tự động thực hiện OCR (nhận diện văn bản) sau khi chụp</value>
+  </data>
+  <data name="Settings_AutoOcrHint" xml:space="preserve">
+    <value>Nếu tắt, ứng dụng sẽ chụp vùng và chỉ lưu hình ảnh vào bộ nhớ tạm và lịch sử (không cần đăng nhập).</value>
+  </data>
+  <data name="Settings_AutoTranslateLabel" xml:space="preserve">
+    <value>Tự động dịch sau khi nhận diện</value>
+  </data>
+  <data name="Settings_TargetLanguageLabel" xml:space="preserve">
+    <value>Ngôn ngữ đích</value>
+  </data>
+  <data name="Settings_StartupSection" xml:space="preserve">
+    <value>Khởi động cùng hệ thống</value>
+  </data>
+  <data name="Settings_StartupLabel" xml:space="preserve">
+    <value>Tự động khởi chạy khi Windows khởi động</value>
+  </data>
+  <data name="Settings_StartupHint" xml:space="preserve">
+    <value>Tự động chạy khi bạn đăng nhập Windows. Khi thu nhỏ, ứng dụng vẫn chạy trong khay hệ thống.</value>
+  </data>
+  <data name="Settings_CaptureSection" xml:space="preserve">
+    <value>Chụp và chỉnh sửa</value>
+  </data>
+  <data name="Settings_ClipboardMonitorLabel" xml:space="preserve">
+    <value>Tự động ghi nội dung bộ nhớ tạm vào lịch sử</value>
+  </data>
+  <data name="Settings_ClipboardMonitorHint" xml:space="preserve">
+    <value>Được áp dụng ngay khi lưu.</value>
+  </data>
+  <data name="Settings_ClipboardMonitorMacNote" xml:space="preserve">
+    <value>(Trên Mac chỉ ghi trong khi ứng dụng đang hoạt động)</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorLabel" xml:space="preserve">
+    <value>Tự động khởi động màn hình chỉnh sửa hình ảnh sau khi chụp</value>
+  </data>
+  <data name="Settings_AutoLaunchEditorHint" xml:space="preserve">
+    <value>Nếu bật, màn hình chỉnh sửa hình ảnh sẽ mở ngay sau khi chụp vùng (mặc định: tắt).</value>
+  </data>
+  <data name="Settings_HotkeyLabel" xml:space="preserve">
+    <value>Phím tắt chụp màn hình (toàn cục)</value>
+  </data>
+  <data name="Settings_HotkeyPlaceholder" xml:space="preserve">
+    <value>Nhấp vào đây và nhấn tổ hợp phím</value>
+  </data>
+  <data name="Settings_HotkeyClear" xml:space="preserve">
+    <value>Xóa</value>
+  </data>
+  <data name="Settings_HotkeyHint" xml:space="preserve">
+    <value>Hãy kết hợp Ctrl / Alt / Shift / {0} với một phím thông thường. Có hiệu lực ngay cả khi ứng dụng đang thu nhỏ.</value>
+  </data>
+  <data name="Settings_AutoSaveHint" xml:space="preserve">
+    <value>Các thay đổi được lưu tự động</value>
+  </data>
+  <data name="Settings_Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Settings_Saved" xml:space="preserve">
+    <value>✅ Đã lưu</value>
+  </data>
+  <data name="Settings_Err_SignInRequired" xml:space="preserve">
+    <value>Cần đăng nhập để lấy danh sách mô hình (hãy đăng nhập ở màn hình chụp).</value>
+  </data>
+  <data name="Settings_Err_ModelFetchFailed" xml:space="preserve">
+    <value>Lấy danh sách mô hình thất bại: {0}</value>
+  </data>
+  <data name="Settings_Err_HotkeyRegisterFailed" xml:space="preserve">
+    <value>Không thể đăng ký phím tắt này (có thể đang được ứng dụng khác sử dụng, hoặc là tổ hợp không hợp lệ).</value>
+  </data>
+  <data name="Settings_Err_SaveFailed" xml:space="preserve">
+    <value>Lưu thất bại: {0}</value>
+  </data>
+  <data name="Settings_Err_KeyNotUsable" xml:space="preserve">
+    <value>Phím đó không thể dùng làm phím tắt.</value>
+  </data>
+  <data name="Settings_Err_ModifierRequired" xml:space="preserve">
+    <value>Hãy kết hợp với một phím bổ trợ như Ctrl / Alt / Shift.</value>
+  </data>
+  <data name="Settings_AutoSaveCapture" xml:space="preserve">
+    <value>Tự động lưu ảnh đã chụp màn hình</value>
+  </data>
+  <data name="Settings_AutoSaveCapture_Hint" xml:space="preserve">
+    <value>Mỗi lần chụp màn hình, tệp ảnh sẽ được lưu vào thư mục bạn chỉ định. Ảnh sau khi chỉnh sửa sẽ không được lưu (hãy dùng “Lưu thành tệp” trong màn hình chỉnh sửa ảnh).</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Label" xml:space="preserve">
+    <value>Thư mục lưu</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFolder_Placeholder" xml:space="preserve">
+    <value>Đường dẫn thư mục</value>
+  </data>
+  <data name="Settings_Browse" xml:space="preserve">
+    <value>Duyệt…</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Label" xml:space="preserve">
+    <value>Định dạng lưu</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Png" xml:space="preserve">
+    <value>PNG (không mất dữ liệu, chất lượng cao)</value>
+  </data>
+  <data name="Settings_AutoSaveCaptureFormat_Jpeg" xml:space="preserve">
+    <value>JPEG (nhẹ)</value>
+  </data>
+  <data name="Settings_Err_FolderNotFound" xml:space="preserve">
+    <value>Không tìm thấy thư mục đã chỉ định.</value>
+  </data>
+  <data name="Settings_Err_FolderRequired" xml:space="preserve">
+    <value>Vui lòng chỉ định thư mục lưu.</value>
+  </data>
+  <data name="TargetLang_en" xml:space="preserve">
+    <value>Tiếng Anh</value>
+  </data>
+  <data name="TargetLang_ja" xml:space="preserve">
+    <value>Tiếng Nhật</value>
+  </data>
+  <data name="TargetLang_zh-Hans" xml:space="preserve">
+    <value>Tiếng Trung (Giản thể)</value>
+  </data>
+  <data name="TargetLang_ko" xml:space="preserve">
+    <value>Tiếng Hàn</value>
+  </data>
+  <data name="TargetLang_th" xml:space="preserve">
+    <value>Tiếng Thái</value>
+  </data>
+  <data name="TargetLang_vi" xml:space="preserve">
+    <value>Tiếng Việt</value>
+  </data>
+  <data name="TargetLang_id" xml:space="preserve">
+    <value>Tiếng Indonesia</value>
+  </data>
+  <data name="TargetLang_ru" xml:space="preserve">
+    <value>Tiếng Nga</value>
+  </data>
+  <data name="TargetLang_zh-Hant-TW" xml:space="preserve">
+    <value>Tiếng Trung (Phồn thể, Đài Loan)</value>
+  </data>
+  <data name="Admin_PageTitle" xml:space="preserve">
+    <value>Quản trị</value>
+  </data>
+  <data name="Admin_Checking" xml:space="preserve">
+    <value>Đang kiểm tra…</value>
+  </data>
+  <data name="Admin_Heading" xml:space="preserve">
+    <value>Màn hình quản trị</value>
+  </data>
+  <data name="Admin_OpenAiKeyTitle" xml:space="preserve">
+    <value>Khóa API của OpenAI</value>
+  </data>
+  <data name="Admin_OpenAiKeyDesc" xml:space="preserve">
+    <value>Được mã hóa và lưu trên máy chủ. Sau khi lưu sẽ không hiển thị lại (chỉ hiển thị đã thiết lập hay chưa).</value>
+  </data>
+  <data name="Admin_Configured" xml:space="preserve">
+    <value>Đã thiết lập</value>
+  </data>
+  <data name="Admin_Saving" xml:space="preserve">
+    <value>Đang lưu…</value>
+  </data>
+  <data name="Admin_Save" xml:space="preserve">
+    <value>Lưu</value>
+  </data>
+  <data name="Admin_Users" xml:space="preserve">
+    <value>Người dùng</value>
+  </data>
+  <data name="Admin_Loading" xml:space="preserve">
+    <value>Đang tải…</value>
+  </data>
+  <data name="Admin_ColEmail" xml:space="preserve">
+    <value>Email</value>
+  </data>
+  <data name="Admin_ColName" xml:space="preserve">
+    <value>Tên</value>
+  </data>
+  <data name="Admin_ColAdmin" xml:space="preserve">
+    <value>Quản trị viên</value>
+  </data>
+  <data name="Admin_RevokeAdmin" xml:space="preserve">
+    <value>Thu hồi quyền quản trị</value>
+  </data>
+  <data name="Admin_MakeAdmin" xml:space="preserve">
+    <value>Cấp quyền quản trị</value>
+  </data>
+  <data name="Admin_Err_LoadFailed" xml:space="preserve">
+    <value>Tải thất bại: {0}</value>
+  </data>
+  <data name="Admin_Err_EnterKey" xml:space="preserve">
+    <value>Hãy nhập khóa.</value>
+  </data>
+  <data name="Admin_Saved" xml:space="preserve">
+    <value>Đã lưu</value>
+  </data>
+  <data name="Admin_Err_SaveFailed" xml:space="preserve">
+    <value>Lưu thất bại: {0}</value>
+  </data>
+  <data name="Admin_Err_UpdateFailed" xml:space="preserve">
+    <value>Cập nhật thất bại: {0}</value>
+  </data>
+  <data name="Editor_Title" xml:space="preserve">
+    <value>Trình chỉnh sửa ảnh</value>
+  </data>
+  <data name="Editor_NoImage_Before" xml:space="preserve">
+    <value>Chưa có ảnh nào để chỉnh sửa.</value>
+  </data>
+  <data name="Editor_NoImage_CaptureLink" xml:space="preserve">
+    <value>Màn hình chụp</value>
+  </data>
+  <data name="Editor_NoImage_After" xml:space="preserve">
+    <value>để chụp rồi nhấn "Chỉnh sửa", hoặc chỉnh sửa trực tiếp ảnh đang có trong khay nhớ tạm.</value>
+  </data>
+  <data name="Editor_EditClipboard" xml:space="preserve">
+    <value>📋🖊️ Chỉnh sửa ảnh trong khay nhớ tạm</value>
+  </data>
+  <data name="Editor_EditClipboard_Title" xml:space="preserve">
+    <value>Mở ảnh trong khay nhớ tạm bằng trình chỉnh sửa ảnh</value>
+  </data>
+  <data name="Editor_Undo" xml:space="preserve">
+    <value>↶ Hoàn tác</value>
+  </data>
+  <data name="Editor_Undo_Title" xml:space="preserve">
+    <value>Hoàn tác (⌘Z / Ctrl+Z)</value>
+  </data>
+  <data name="Editor_Redo" xml:space="preserve">
+    <value>↷ Làm lại</value>
+  </data>
+  <data name="Editor_Redo_Title" xml:space="preserve">
+    <value>Làm lại (⌘Y / Ctrl+Y)</value>
+  </data>
+  <data name="Editor_ClearAll" xml:space="preserve">
+    <value>Xóa tất cả</value>
+  </data>
+  <data name="Editor_ZoomOut" xml:space="preserve">
+    <value>Thu nhỏ</value>
+  </data>
+  <data name="Editor_ZoomIn" xml:space="preserve">
+    <value>Phóng to</value>
+  </data>
+  <data name="Editor_ZoomFit" xml:space="preserve">
+    <value>Vừa màn hình</value>
+  </data>
+  <data name="Editor_Hand" xml:space="preserve">
+    <value>✋ Bàn tay</value>
+  </data>
+  <data name="Editor_Hand_Title" xml:space="preserve">
+    <value>Công cụ bàn tay (di chuyển). Hiệu lực khi đang phóng to. Giữ phím cách cũng có thể di chuyển tạm thời.</value>
+  </data>
+  <data name="Editor_Ai_Menu" xml:space="preserve">
+    <value>🤖 AI ▾</value>
+  </data>
+  <data name="Editor_Ai_SignInRequired_Title" xml:space="preserve">
+    <value>Cần đăng nhập để dùng OCR và phân tích (màn hình chụp)</value>
+  </data>
+  <data name="Editor_Ai_SendToOcr" xml:space="preserve">
+    <value>🔤 Gửi đến OCR</value>
+  </data>
+  <data name="Editor_Ai_Analyze" xml:space="preserve">
+    <value>🧠 AI phân tích chi tiết (sao chép md)</value>
+  </data>
+  <data name="Editor_Copy" xml:space="preserve">
+    <value>📋 Sao chép</value>
+  </data>
+  <data name="Editor_PasteImage" xml:space="preserve">
+    <value>🖼️ Dán ảnh</value>
+  </data>
+  <data name="Editor_PasteImage_Title" xml:space="preserve">
+    <value>Chèn ảnh trong khay nhớ tạm dưới dạng một lớp</value>
+  </data>
+  <data name="Editor_Close" xml:space="preserve">
+    <value>Đóng</value>
+  </data>
+  <data name="Editor_Layer_Editing" xml:space="preserve">
+    <value>🖼️ Đang chỉnh sửa lớp ảnh</value>
+  </data>
+  <data name="Editor_Layer_Transform" xml:space="preserve">
+    <value>↔ Di chuyển / Đổi kích thước</value>
+  </data>
+  <data name="Editor_Layer_Erase" xml:space="preserve">
+    <value>🧽 Tẩy</value>
+  </data>
+  <data name="Editor_Layer_EraseSize" xml:space="preserve">
+    <value>Kích thước tẩy</value>
+  </data>
+  <data name="Editor_Layer_Commit" xml:space="preserve">
+    <value>✅ Xác nhận</value>
+  </data>
+  <data name="Editor_Cancel" xml:space="preserve">
+    <value>Hủy</value>
+  </data>
+  <data name="Editor_Select_Hint" xml:space="preserve">
+    <value>Nhấp vào chú thích để chọn → kéo để di chuyển.</value>
+  </data>
+  <data name="Editor_Select_Hint_Selected" xml:space="preserve">
+    <value>(Đang chọn: nhấn phím Delete để xóa)</value>
+  </data>
+  <data name="Editor_Rotation" xml:space="preserve">
+    <value>Xoay</value>
+  </data>
+  <data name="Editor_Rotate_Left90" xml:space="preserve">
+    <value>Trái 90°</value>
+  </data>
+  <data name="Editor_Rotate_Right90" xml:space="preserve">
+    <value>Phải 90°</value>
+  </data>
+  <data name="Editor_Rotate_Reset" xml:space="preserve">
+    <value>Về 0°</value>
+  </data>
+  <data name="Editor_Color" xml:space="preserve">
+    <value>Màu</value>
+  </data>
+  <data name="Editor_Width" xml:space="preserve">
+    <value>Độ dày</value>
+  </data>
+  <data name="Editor_Fill" xml:space="preserve">
+    <value>Tô màu</value>
+  </data>
+  <data name="Editor_Arrow_Head" xml:space="preserve">
+    <value>Đầu mũi tên</value>
+  </data>
+  <data name="Editor_Arrow_EndOnly" xml:space="preserve">
+    <value>Chỉ điểm cuối</value>
+  </data>
+  <data name="Editor_Arrow_StartOnly" xml:space="preserve">
+    <value>Chỉ điểm đầu</value>
+  </data>
+  <data name="Editor_Arrow_Both" xml:space="preserve">
+    <value>Cả hai đầu</value>
+  </data>
+  <data name="Editor_Arrow_Tip" xml:space="preserve">
+    <value>Đầu mút</value>
+  </data>
+  <data name="Editor_Arrow_Triangle30" xml:space="preserve">
+    <value>Tam giác (30°)</value>
+  </data>
+  <data name="Editor_Arrow_Triangle45" xml:space="preserve">
+    <value>Tam giác (45°)</value>
+  </data>
+  <data name="Editor_Arrow_FilledCircle" xml:space="preserve">
+    <value>● Chấm tròn đặc</value>
+  </data>
+  <data name="Editor_Arrow_OpenCircle" xml:space="preserve">
+    <value>○ Chấm tròn rỗng</value>
+  </data>
+  <data name="Editor_Arrow_Square" xml:space="preserve">
+    <value>■ Hình vuông</value>
+  </data>
+  <data name="Editor_Text_Color" xml:space="preserve">
+    <value>Màu chữ</value>
+  </data>
+  <data name="Editor_Text_Size" xml:space="preserve">
+    <value>Cỡ chữ</value>
+  </data>
+  <data name="Editor_Highlight_Color" xml:space="preserve">
+    <value>Màu huỳnh quang</value>
+  </data>
+  <data name="Editor_Highlight_Rainbow_Title" xml:space="preserve">
+    <value>Cầu vồng (bút cầu vồng OneNote)</value>
+  </data>
+  <data name="Editor_Opacity" xml:space="preserve">
+    <value>Độ trong suốt</value>
+  </data>
+  <data name="Editor_Step_Size" xml:space="preserve">
+    <value>Kích thước</value>
+  </data>
+  <data name="Editor_Step_BgColor" xml:space="preserve">
+    <value>Màu nền</value>
+  </data>
+  <data name="Editor_Mosaic_Granularity" xml:space="preserve">
+    <value>Độ mịn</value>
+  </data>
+  <data name="Editor_Emoji_Size" xml:space="preserve">
+    <value>Kích thước</value>
+  </data>
+  <data name="Editor_Crop_Apply" xml:space="preserve">
+    <value>✂️ Xác nhận cắt</value>
+  </data>
+  <data name="Editor_Tool_Select" xml:space="preserve">
+    <value>Chọn / Di chuyển</value>
+  </data>
+  <data name="Editor_Tool_Rectangle" xml:space="preserve">
+    <value>Hình chữ nhật</value>
+  </data>
+  <data name="Editor_Tool_Ellipse" xml:space="preserve">
+    <value>Hình elip</value>
+  </data>
+  <data name="Editor_Tool_Arrow" xml:space="preserve">
+    <value>Mũi tên</value>
+  </data>
+  <data name="Editor_Tool_Line" xml:space="preserve">
+    <value>Đường thẳng</value>
+  </data>
+  <data name="Editor_Tool_Freehand" xml:space="preserve">
+    <value>Vẽ tay</value>
+  </data>
+  <data name="Editor_Tool_FreehandHighlight" xml:space="preserve">
+    <value>Bút huỳnh quang (vẽ tay)</value>
+  </data>
+  <data name="Editor_Tool_Highlight" xml:space="preserve">
+    <value>Tô sáng (hình chữ nhật)</value>
+  </data>
+  <data name="Editor_Tool_Text" xml:space="preserve">
+    <value>Văn bản</value>
+  </data>
+  <data name="Editor_Tool_Emoji" xml:space="preserve">
+    <value>Biểu tượng cảm xúc</value>
+  </data>
+  <data name="Editor_Tool_Step" xml:space="preserve">
+    <value>Bước đánh số</value>
+  </data>
+  <data name="Editor_Tool_Mosaic" xml:space="preserve">
+    <value>Khảm</value>
+  </data>
+  <data name="Editor_Tool_Crop" xml:space="preserve">
+    <value>Cắt ảnh</value>
+  </data>
+  <data name="Editor_Err_InitFailed" xml:space="preserve">
+    <value>Khởi tạo trình chỉnh sửa thất bại: {0}</value>
+  </data>
+  <data name="Editor_Err_NoClipboardImage" xml:space="preserve">
+    <value>Không có ảnh trong khay nhớ tạm. Hãy sao chép ảnh rồi thử lại.</value>
+  </data>
+  <data name="Editor_Err_ClipboardLoadFailed" xml:space="preserve">
+    <value>Tải ảnh từ khay nhớ tạm thất bại: {0}</value>
+  </data>
+  <data name="Editor_Err_CropTooSmall" xml:space="preserve">
+    <value>Vùng cắt quá nhỏ.</value>
+  </data>
+  <data name="Editor_Status_Cropped" xml:space="preserve">
+    <value>✅ Đã cắt ảnh</value>
+  </data>
+  <data name="Editor_Err_CropFailed" xml:space="preserve">
+    <value>Cắt ảnh thất bại: {0}</value>
+  </data>
+  <data name="Editor_Err_ExportFailed" xml:space="preserve">
+    <value>Xuất ảnh thất bại.</value>
+  </data>
+  <data name="Editor_Status_Copied" xml:space="preserve">
+    <value>✅ Đã sao chép vào khay nhớ tạm</value>
+  </data>
+  <data name="Editor_Err_CopyFailed" xml:space="preserve">
+    <value>Sao chép vào khay nhớ tạm thất bại.</value>
+  </data>
+  <data name="Editor_Err_CopyFailedEx" xml:space="preserve">
+    <value>Sao chép thất bại: {0}</value>
+  </data>
+  <data name="Editor_Err_OcrHandoffFailed" xml:space="preserve">
+    <value>Chuyển đến OCR thất bại: {0}</value>
+  </data>
+  <data name="Editor_Err_AiSignInRequired" xml:space="preserve">
+    <value>Cần đăng nhập để dùng phân tích AI (hãy đăng nhập tại màn hình chụp).</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzing" xml:space="preserve">
+    <value>AI đang phân tích ảnh…</value>
+  </data>
+  <data name="Editor_Status_AiAnalyzed" xml:space="preserve">
+    <value>✅ Đã sao chép kết quả phân tích (Markdown) vào khay nhớ tạm</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailed" xml:space="preserve">
+    <value>Phân tích thất bại.</value>
+  </data>
+  <data name="Editor_Err_AiAnalyzeFailedEx" xml:space="preserve">
+    <value>Phân tích AI thất bại: {0}</value>
+  </data>
+  <data name="Editor_Err_LayerAddFailed" xml:space="preserve">
+    <value>Thêm lớp ảnh thất bại: {0}</value>
+  </data>
+  <data name="Editor_Status_ImagePasted" xml:space="preserve">
+    <value>✅ Đã dán ảnh</value>
+  </data>
+  <data name="Editor_Err_LayerCommitFailed" xml:space="preserve">
+    <value>Xác nhận lớp thất bại: {0}</value>
+  </data>
+  <data name="Editor_Web_NoImage_OpenLink" xml:space="preserve">
+    <value>Mở ảnh</value>
+  </data>
+  <data name="Editor_Web_NoImage_After" xml:space="preserve">
+    <value>để chọn tệp, hoặc dán từ khay nhớ tạm.</value>
+  </data>
+  <data name="Admin_LogsTitle" xml:space="preserve">
+    <value>Nhật ký</value>
+  </data>
+  <data name="Admin_LogsDesc" xml:space="preserve">
+    <value>Xem và tải xuống tệp nhật ký máy chủ.</value>
+  </data>
+  <data name="Admin_LogsColFile" xml:space="preserve">
+    <value>Tên tệp</value>
+  </data>
+  <data name="Admin_LogsColSize" xml:space="preserve">
+    <value>Kích thước</value>
+  </data>
+  <data name="Admin_LogsColModified" xml:space="preserve">
+    <value>Sửa đổi lần cuối</value>
+  </data>
+  <data name="Admin_LogsDownload" xml:space="preserve">
+    <value>Tải xuống</value>
+  </data>
+  <data name="Admin_LogsRefresh" xml:space="preserve">
+    <value>Làm mới</value>
+  </data>
+  <data name="Admin_LogsEmpty" xml:space="preserve">
+    <value>Không có tệp nhật ký.</value>
+  </data>
+  <data name="Admin_Err_LogsLoadFailed" xml:space="preserve">
+    <value>Không thể tải nhật ký: {0}</value>
+  </data>
+  <data name="Editor_Text_Font" xml:space="preserve">
+    <value>Phông chữ</value>
+  </data>
+  <data name="Editor_Font_Gothic" xml:space="preserve">
+    <value>Gothic (Sans)</value>
+  </data>
+  <data name="Editor_Font_Mincho" xml:space="preserve">
+    <value>Mincho (Serif)</value>
+  </data>
+  <data name="Editor_Font_Serif" xml:space="preserve">
+    <value>Serif (Latinh)</value>
+  </data>
+  <data name="Editor_Font_Mono" xml:space="preserve">
+    <value>Đơn cách</value>
+  </data>
+  <data name="Editor_Font_Hand" xml:space="preserve">
+    <value>Viết tay</value>
+  </data>
+  <data name="Editor_Font_Impact" xml:space="preserve">
+    <value>Impact</value>
+  </data>
+  <data name="Editor_Text_Bg" xml:space="preserve">
+    <value>Màu nền</value>
+  </data>
+  <data name="Editor_BringToFront" xml:space="preserve">
+    <value>Lên trên cùng</value>
+  </data>
+  <data name="Editor_BringToFront_Title" xml:space="preserve">
+    <value>Đưa đối tượng đã chọn lên trên cùng</value>
+  </data>
+  <data name="Editor_SaveAs" xml:space="preserve">
+    <value>💾 Lưu thành tệp</value>
+  </data>
+  <data name="Editor_SaveAs_Title" xml:space="preserve">
+    <value>Lưu ảnh với tên tệp và vị trí lưu do bạn chỉ định</value>
+  </data>
+  <data name="Editor_SaveAs_Png" xml:space="preserve">
+    <value>Lưu dưới dạng PNG</value>
+  </data>
+  <data name="Editor_SaveAs_Jpeg" xml:space="preserve">
+    <value>Lưu dưới dạng JPEG</value>
+  </data>
+  <data name="Editor_Status_Saved" xml:space="preserve">
+    <value>Đã lưu</value>
+  </data>
+  <data name="Editor_Err_SaveFailed" xml:space="preserve">
+    <value>Lưu thất bại: {0}</value>
+  </data>
+</root>

@@ -1,0 +1,286 @@
+/* 画像エディタ画面のスコープCSS（ツールバー配置A案: 左パレット＋上プロパティ＋下アクション） */
+
+.editor-root {
+    display: flex;
+    flex-direction: column;
+    /* #6: 最上部 About バー(top-row)を撤去したぶん画面を縦に拡大。content の上 padding(1.1rem) と
+       下端の余白(0.75rem)だけ差し引いて、外側の縦スクロールバーが出ないようにする。 */
+    height: calc(100vh - 1.1rem - 0.75rem);
+    min-height: 420px;
+    /* 万一はみ出しても内側で吸収し、ページ全体のスクロールバーを出さない。 */
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+}
+
+.editor-toolbar-top {
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+}
+
+.editor-body {
+    flex: 1 1 auto;
+    display: flex;
+    min-height: 0; /* 子の overflow を効かせる */
+    position: relative; /* 絵文字パネル(.emoji-picker)の絶対配置の基準（要望1） */
+}
+
+/* 左: ツールパレット */
+.editor-palette {
+    flex: 0 0 auto;
+    width: 56px;
+    padding: 0.5rem 0.25rem;
+    border-right: 1px solid #e0e0e0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    background: #fafafa;
+    overflow-y: auto;
+}
+
+.tool-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background .12s, border-color .12s;
+}
+
+.tool-btn:hover:not(:disabled) {
+    background: #eef3ff;
+    border-color: #9db8ff;
+}
+
+.tool-btn.active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+.tool-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* 中央: プロパティバー＋キャンバス */
+.editor-main {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+}
+
+.editor-property-bar {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: #fff;
+}
+
+.editor-property-bar input[type="color"] {
+    width: 32px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* キャンバス領域: base の上に overlay を重ねる。
+   ズームはステージ(.editor-canvas-stage)のレイアウトサイズで表現し、はみ出したら wrap の
+   overflow:auto が縦横スクロールバーを出す。grid + place-content:safe center で、収まる時は中央寄せ、
+   はみ出す時は始端から全域へスクロール可能にする（flex+overflow の中央寄せで水平が不到達になる問題の回避）。 */
+.editor-canvas-wrap {
+    flex: 1 1 auto;
+    position: relative;
+    background: #2b2b2b;
+    display: grid;
+    /* place-content ショートハンドだと `safe` が inline 軸(justify)へ確実に伝播せず、
+       縦はスクロールできるのに横が中央寄せのまま到達不能になるブラウザ差がある。
+       両軸を longhand で明示し、はみ出す時は両方向とも始端から全域スクロール可能にする。 */
+    align-content: safe center;
+    justify-content: safe center;
+    overflow: auto;
+    min-height: 0;
+    min-width: 0;
+}
+
+/* Space パン用にプログラム的フォーカスを当てるが、フォーカス枠線は出さない。 */
+.editor-canvas-wrap:focus,
+.editor-canvas-wrap:focus-visible {
+    outline: none;
+}
+
+/* サイズ可変の内容。width/height は JS(applyStageSize) が px 指定（フィット倍率 × zoom）。
+   grid の単一セルとして place-content で中央寄せされる。 */
+.editor-canvas-stage {
+    position: relative;
+}
+
+.editor-canvas-base,
+.editor-canvas-overlay {
+    /* 内部解像度は画素サイズ。表示はステージに 100% フィット（拡縮はステージ側で行う）。 */
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 0 0 1px rgba(255,255,255,0.15);
+}
+
+.editor-canvas-overlay {
+    cursor: crosshair;
+}
+
+/* テキスト入力オーバーレイ（テキストツール）。
+   font-size は Editor.razor が表示倍率を掛けてインライン指定するため、ここでは固定サイズを置かない
+   （要望2: 文字サイズに比例せず大きすぎる問題の修正）。 */
+.editor-text-input {
+    position: absolute;
+    z-index: 10;
+    min-width: 1.4em;
+    min-height: 1.3em;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px dashed #2563eb;
+    border-radius: 3px;
+    padding: 0 2px;
+    margin: 0;
+    resize: none;
+    overflow: hidden;
+    line-height: 1.3;
+    white-space: pre;
+    font-family: system-ui, sans-serif;
+    box-sizing: content-box;
+}
+
+/* ハイライト色スウォッチ */
+.hl-swatch {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    margin-right: 2px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.hl-swatch.active {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 1px #2563eb;
+}
+
+/* 虹色ペンのスウォッチ（要望2: OneNote 虹色ペン） */
+.hl-rainbow {
+    background: linear-gradient(90deg, #ff0000, #ff9900, #ffee00, #33dd00, #0099ff, #6633ff, #cc00ff);
+    font-size: 0.85rem;
+    line-height: 1;
+}
+
+/* アクションバー（要望1: 上部へ移動。トップツールバーの下に配置） */
+.editor-action-bar {
+    flex: 0 0 auto;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #fafafa;
+    flex-wrap: wrap;
+}
+
+/* 🤖AI プルダウン（要望3/4） */
+.ai-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.ai-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    margin-top: 2px;
+    min-width: 220px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.ai-menu-item {
+    text-align: left;
+    border: none;
+    background: transparent;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ai-menu-item:hover {
+    background: #eef3ff;
+}
+
+/* 画像レイヤー編集バー（要望1/2） */
+.editor-layer-bar {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #fff7e6;
+    flex-wrap: wrap;
+}
+
+/* 絵文字パネル（要望1）: 左パレットの絵文字ボタンにホバーすると、パレットのすぐ右隣に表示する。
+   .editor-body(position:relative) を基準に絶対配置し、パレットの overflow に切り取られないよう body 直下へ置く。 */
+.emoji-picker {
+    position: absolute;
+    left: 60px;   /* パレット幅(56px)の右隣 */
+    /* 絵文字ツール（パレット上から10番目＝index 9）の上端に縦位置を合わせる。
+       top = パレット上padding(0.5rem) + 9 × (ボタン高44px + gap 0.35rem)。 */
+    top: calc(0.5rem + 9 * (44px + 0.35rem));
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, 32px);
+    gap: 2px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    max-height: calc(100% - 16px);
+    overflow-y: auto;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.emoji-cell {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.emoji-cell:hover {
+    background: #eef3ff;
+    border-color: #9db8ff;
+}

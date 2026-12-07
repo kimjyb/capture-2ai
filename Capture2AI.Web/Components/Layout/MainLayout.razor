@@ -1,0 +1,40 @@
+﻿@inherits LayoutComponentBase
+
+@* ログイン前は app shell（サイドバー・ナビ・タブ）を一切描画せず、本文（=ログイン画面）のみを出す。
+   認証済みのときだけ通常のレイアウトを描画する。 *@
+<AuthorizeView>
+    <Authorized>
+        @* #5: 左ナビ折りたたみ用トグル（CSS チェックボックス方式・JS 不要）。.page の直前に置き、~ 結合子で参照する。 *@
+        <input type="checkbox" id="ctc-sidebar-collapse" class="ctc-sidebar-cb" aria-hidden="true" />
+
+        <div class="page">
+            <div class="sidebar">
+                @* レイアウトは静的SSRのため、NavMenu をインタラクティブ島にして認証状態(IsAdmin)の変化で再描画させる。
+                   同一回路の Scoped AuthStateService をページと共有し、管理者なら「管理」タブを表示する。 *@
+                <NavMenu @rendermode="new InteractiveServerRenderMode(prerender: false)" />
+            </div>
+
+            <main>
+                @* #2: 専用の開閉ハンドル(.ctc-collapse-btn)は廃止。サイドメニューのヘッダー(NavMenu の top-row)
+                   クリックで #ctc-sidebar-collapse をトグルする方式へ変更した。 *@
+                <article class="content px-4">
+                    @Body
+                </article>
+            </main>
+        </div>
+    </Authorized>
+    <NotAuthorized>
+        @* 未認証: ナビ・サイドバー等を出さず、ログイン画面だけを表示する。 *@
+        <main class="login-only">
+            <article class="content px-4">
+                @Body
+            </article>
+        </main>
+    </NotAuthorized>
+</AuthorizeView>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>

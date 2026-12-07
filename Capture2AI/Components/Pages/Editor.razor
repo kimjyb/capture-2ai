@@ -1,0 +1,2705 @@
+@page "/editor"
+@implements IAsyncDisposable
+@using Capture2AI.Editor.Core
+@using Capture2AI.Editor.Core.Annotations
+@using Capture2AI.Editor.Core.Commands
+@using Capture2AI.Editor.Core.Geometry
+@inject EditorSessionService Session
+@inject IImageClipboardService ImageClipboard
+@inject IImageFileSaver FileSaver
+@inject CaptureWorkflowService Workflow
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+@inject IStringLocalizer<AppStrings> L
+
+@*
+    画像エディタ画面（項目1 / 決定2-A・ツールバー配置A案）。
+    ツール: 選択(移動)/矩形/楕円/線/矢印/フリーハンド/蛍光ペン(手書き)/テキスト/絵文字/採番ステップ/
+            ハイライト(矩形)/モザイク/トリミング ＋ Undo/Redo ＋ ズーム ＋ コピー/保存/OCRに送る。
+    描画は wwwroot/js/editor.js (window.c2aiEditor) に委譲し、C# 側が EditorDocument で状態を保持する。
+*@
+
+<div class="editor-root" tabindex="0" @onkeydown="OnRootKeyDown">
+    <div class="editor-toolbar-top">
+        <strong class="editor-top-title">@L["Editor_Title"]</strong>
+        <div class="editor-tab-strip" role="tablist" aria-label="@L["Editor_Title"]">
+            @foreach (var tab in Session.Tabs)
+            {
+                var isActive = tab.Id == Session.ActiveTabId;
+                var annCount = tab.Document.Annotations.Count;
+                var isRenaming = renamingTabId == tab.Id;
+                <div class="editor-tab @(isActive ? "active" : "")"
+                     role="tab"
+                     aria-selected="@isActive.ToString().ToLowerInvariant()"
+                     @key="tab.Id"
+                     @onclick="() => SwitchTabAsync(tab.Id)">
+                    <span class="editor-tab-icon">@(tab.HasImage ? "🖼️" : "📄")</span>
+                    @if (isRenaming)
+                    {
+                        <input type="text"
+                               class="editor-tab-rename-input"
+                               @ref="_renameInputRef"
+                               maxlength="@EditorSessionService.MaxTitleLength"
+                               @bind="renamingTabTitle"
+                               @bind:event="oninput"
+                               @onkeydown="OnRenameKeyDown"
+                               @onblur="CommitRenameTab"
+                               @onclick:stopPropagation="true" />
+                    }
+                    else
+                    {
+                        <span class="editor-tab-title"
+                              title="@($"{FormatTabTitle(tab)} ({L["Editor_Tab_RenameHint"]})")"
+                              @ondblclick="() => BeginRenameTab(tab)"
+                              @ondblclick:stopPropagation="true">@FormatTabTitle(tab)</span>
+                    }
+                    @if (annCount > 0)
+                    {
+                        <span class="editor-tab-badge">@annCount</span>
+                    }
+                    <button type="button"
+                            class="editor-tab-close"
+                            title="@L["Editor_Tab_CloseTitle"]"
+                            aria-label="@L["Editor_Tab_CloseTitle"]"
+                            disabled="@layerActive"
+                            @onclick="() => RequestCloseTab(tab.Id)"
+                            @onclick:stopPropagation="true">×</button>
+                </div>
+            }
+            <button type="button"
+                    class="editor-tab-add"
+                    title="@L["Editor_Tab_NewTitle"]"
+                    aria-label="@L["Editor_Tab_NewTitle"]"
+                    disabled="@layerActive"
+                    @onclick="AddNewEmptyTabAsync">＋</button>
+            <button type="button"
+                    class="editor-tab-add-clip"
+                    title="@L["Editor_Tab_NewFromClipboardTitle"]"
+                    disabled="@(layerActive || loadingClipboard)"
+                    @onclick="OpenClipboardInNewTabAsync">@L["Editor_Tab_NewFromClipboard"]</button>
+        </div>
+    </div>
+
+    @if (!hasImage)
+    {
+        <div class="editor-empty-workspace">
+            <div class="editor-empty-card">
+                <div class="editor-empty-icon">🖼️</div>
+                <h2 class="editor-empty-title">@L["Editor_Empty_Title"]</h2>
+                <p class="editor-empty-desc">
+                    @L["Editor_NoImage_Before"]<a href="">@L["Editor_NoImage_CaptureLink"]</a>@L["Editor_NoImage_After"]
+                </p>
+                <div class="editor-empty-actions">
+                    <button class="btn-studio btn-studio-primary" @onclick="EditClipboardImage" disabled="@loadingClipboard"
+                            title="@L["Editor_EditClipboard_Title"]">
+                        @L["Editor_EditClipboard"]
+                    </button>
+                    <a class="btn-studio btn-studio-secondary" href="">
+                        📷 @L["Editor_NoImage_CaptureLink"]
+                    </a>
+                </div>
+                @if (statusMessage is not null)
+                {
+                    <div class="editor-empty-status @(statusIsError ? "is-error" : "is-ok")">@statusMessage</div>
+                }
+                <div class="editor-empty-tips">
+                    <span class="tip-chip">@L["Editor_Empty_Tip_Undo"]</span>
+                    <span class="tip-chip">@L["Editor_Empty_Tip_Pan"]</span>
+                    <span class="tip-chip">@L["Editor_Empty_Tip_Delete"]</span>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        @* 上部アクションバー: 左=編集履歴・レイヤー貼付 / 中央=トースト / 右=AI・保存・コピー・閉じる *@
+        <div class="editor-action-bar">
+            <div class="action-group">
+                <button class="act-btn" @onclick="Undo" disabled="@(!canUndo || layerActive)" title="@L["Editor_Undo_Title"]">
+                    @L["Editor_Undo"]
+                </button>
+                <button class="act-btn" @onclick="Redo" disabled="@(!canRedo || layerActive)" title="@L["Editor_Redo_Title"]">
+                    @L["Editor_Redo"]
+                </button>
+                <button class="act-btn act-btn-danger" @onclick="ClearAll" disabled="@(annotationCount == 0 || layerActive)">
+                    @L["Editor_ClearAll"]
+                </button>
+            </div>
+
+            <span class="action-sep"></span>
+
+            <button class="act-btn" @onclick="AddClipboardImageLayer" disabled="@layerActive"
+                    title="@L["Editor_PasteImage_Title"]">
+                @L["Editor_PasteImage"]
+            </button>
+
+            <div class="action-spacer">
+                @if (statusMessage is not null)
+                {
+                    <span class="status-pill @(statusIsError ? "is-error" : "is-ok")" role="status">@statusMessage</span>
+                }
+            </div>
+
+            <div class="action-group">
+                <div class="ai-dropdown" @onmouseenter="ShowAiMenu" @onmouseleave="HideAiMenuSoon">
+                    <button class="act-btn act-btn-accent" disabled="@(layerActive || aiBusy)">
+                        @L["Editor_Ai_Menu"]
+                    </button>
+                    @if (showAiMenu)
+                    {
+                        <div class="ai-menu ai-menu-right">
+                            <button class="ai-menu-item" @onclick="SendToOcr">@L["Editor_Ai_SendToOcr"]</button>
+                            <button class="ai-menu-item" @onclick="AnalyzeWithAi">@L["Editor_Ai_Analyze"]</button>
+                        </div>
+                    }
+                </div>
+
+                @if (FileSaver.IsSupported)
+                {
+                    <div class="ai-dropdown" @onmouseenter="ShowSaveMenu" @onmouseleave="HideSaveMenuSoon">
+                        <button class="act-btn" disabled="@layerActive" title="@L["Editor_SaveAs_Title"]">
+                            @L["Editor_SaveAs"] <span class="act-caret">▾</span>
+                        </button>
+                        @if (showSaveMenu)
+                        {
+                            <div class="ai-menu ai-menu-right">
+                                <button class="ai-menu-item" @onclick="() => SaveAs(ImageSaveFormat.Png)">@L["Editor_SaveAs_Png"]</button>
+                                <button class="ai-menu-item" @onclick="() => SaveAs(ImageSaveFormat.Jpeg)">@L["Editor_SaveAs_Jpeg"]</button>
+                            </div>
+                        }
+                    </div>
+                }
+
+                <button class="act-btn act-btn-primary" @onclick="CopyToClipboard" disabled="@layerActive">
+                    @L["Editor_Copy"]
+                </button>
+
+                <button class="act-btn act-btn-ghost" @onclick="GoHome" disabled="@layerActive" title="@L["Editor_Close"]">
+                    @L["Editor_Close"]
+                </button>
+            </div>
+        </div>
+
+        @* レイヤー編集バー *@
+        @if (layerActive)
+        {
+            <div class="editor-layer-bar">
+                <span class="layer-badge">@L["Editor_Layer_Editing"]</span>
+                <div class="layer-mode-seg">
+                    <button class="seg-btn @(layerMode == "transform" ? "active" : "")"
+                            @onclick='() => SetLayerMode("transform")'>@L["Editor_Layer_Transform"]</button>
+                    <button class="seg-btn @(layerMode == "erase" ? "active" : "")"
+                            @onclick='() => SetLayerMode("erase")'>@L["Editor_Layer_Erase"]</button>
+                </div>
+                @if (layerMode == "erase")
+                {
+                    <label class="prop-label ms-2">@L["Editor_Layer_EraseSize"]</label>
+                    <input type="range" class="prop-range" min="4" max="80" @bind="eraseRadius" @bind:after="OnEraseRadiusChanged" />
+                    <span class="prop-val">@eraseRadius px</span>
+                }
+                <span class="flex-grow-1"></span>
+                <button class="act-btn act-btn-success" @onclick="CommitLayer">@L["Editor_Layer_Commit"]</button>
+                <button class="act-btn" @onclick="CancelLayer">@L["Editor_Cancel"]</button>
+            </div>
+        }
+
+        <div class="editor-body">
+            @* 左ツールパレット: 5グループに整理＋くっきりした SVG ベクターアイコン *@
+            <div class="editor-palette" role="toolbar" aria-label="@L["Editor_Title"]">
+                @{ var lastGroup = -1; }
+                @foreach (var t in Tools)
+                {
+                    @if (lastGroup != -1 && lastGroup != t.Group)
+                    {
+                        <div class="palette-divider" role="separator"></div>
+                    }
+                    lastGroup = t.Group;
+
+                    @if (t.Tool == EditorTool.Emoji)
+                    {
+                        <button type="button"
+                                class="tool-btn @(!handTool && tool == t.Tool ? "active" : "")"
+                                title="@t.Label" aria-label="@t.Label"
+                                @onclick="() => SetTool(t.Tool)"
+                                @onmouseenter="ShowEmojiPicker" @onmouseleave="HideEmojiPickerSoon">
+                            <span class="tool-emoji-glyph">@selectedEmoji</span>
+                        </button>
+                    }
+                    else
+                    {
+                        <button type="button"
+                                class="tool-btn @(!handTool && tool == t.Tool ? "active" : "")"
+                                title="@t.Label" aria-label="@t.Label"
+                                @onclick="() => SetTool(t.Tool)">
+                            @((MarkupString)GetToolSvg(t.Tool))
+                        </button>
+                    }
+
+                    @if (t.Tool == EditorTool.Select)
+                    {
+                        <button type="button"
+                                class="tool-btn @(handTool ? "active" : "")"
+                                @onclick="ToggleHand"
+                                disabled="@(!canPan || layerActive)"
+                                title="@L["Editor_Hand_Title"]"
+                                aria-label="@L["Editor_Hand"]">
+                            @((MarkupString)HandToolSvg)
+                        </button>
+                    }
+                }
+            </div>
+
+            @* 絵文字パネル *@
+            @if (showEmojiPicker)
+            {
+                <div class="emoji-picker" @onmouseenter="ShowEmojiPicker" @onmouseleave="HideEmojiPickerSoon">
+                    @foreach (var em in EmojiPalette)
+                    {
+                        <button type="button" class="emoji-cell @(selectedEmoji == em ? "selected" : "")"
+                                @onclick="() => SelectEmoji(em)">@em</button>
+                    }
+                </div>
+            }
+
+            <div class="editor-main">
+                @* コンテキストプロパティバー: 現在ツール名バッジ＋専用設定のみをすっきり表示 *@
+                <div class="editor-property-bar">
+                    <span class="active-tool-badge">@ActiveToolLabel</span>
+
+                    @if (handTool)
+                    {
+                        <span class="prop-hint">@L["Editor_Hand_Title"]</span>
+                    }
+                    @if (!handTool && tool == EditorTool.Select)
+                    {
+                        @if (selectedIds.Count > 1)
+                        {
+                            <span class="meta-chip">@string.Format(L["Editor_Select_MultiCount"], selectedIds.Count)</span>
+                            <span class="prop-hint">@L["Editor_Select_Hint_Selected"]</span>
+                        }
+                        else
+                        {
+                            <span class="prop-hint">@L["Editor_Select_Hint"]@(HasSelection ? L["Editor_Select_Hint_Selected"] : "")</span>
+                        }
+                    }
+                    @if (!handTool && tool == EditorTool.Select && HasSelection)
+                    {
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Rotation"]</label>
+                        <input type="range" class="prop-range" min="-180" max="180" step="1"
+                               value="@((int)Math.Round(selectionRotation))"
+                               @oninput="OnRotationInput" @onchange="OnRotationChange" />
+                        <span class="prop-val">@((int)Math.Round(selectionRotation))°</span>
+                        <button class="prop-mini-btn" @onclick="() => ApplyRotationDelta(-90)" title="@L["Editor_Rotate_Left90"]">↺90</button>
+                        <button class="prop-mini-btn" @onclick="() => ApplyRotationDelta(90)" title="@L["Editor_Rotate_Right90"]">90↻</button>
+                        <button class="prop-mini-btn" @onclick="ResetRotation" title="@L["Editor_Rotate_Reset"]">0°</button>
+                        <span class="prop-sep"></span>
+                        <button class="prop-mini-btn" @onclick="BringToFront" title="@L["Editor_BringToFront_Title"]">@L["Editor_BringToFront"]</button>
+                    }
+
+                    @if (!handTool && ShowStrokeProps)
+                    {
+                        <div class="swatch-group" aria-label="@L["Editor_Color"]">
+                            @foreach (var c in QuickStrokeColors)
+                            {
+                                <button type="button"
+                                        class="color-swatch @(string.Equals(strokeColor, c, StringComparison.OrdinalIgnoreCase) ? "active" : "")"
+                                        style="background:@c" title="@c"
+                                        @onclick="() => SetStrokeColor(c)"></button>
+                            }
+                            <input type="color" class="color-picker-input" title="@L["Editor_Color"]" @bind="strokeColor" @bind:after="OnPropertyChanged" />
+                        </div>
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Width"]</label>
+                        <input type="range" class="prop-range" min="1" max="20" @bind="strokeWidth" @bind:after="OnPropertyChanged" />
+                        <span class="prop-val">@strokeWidth px</span>
+                    }
+                    @if (!handTool && ShowFillToggle)
+                    {
+                        <span class="prop-sep"></span>
+                        <label class="prop-check" for="fill-toggle">
+                            <input id="fill-toggle" type="checkbox" class="form-check-input m-0" @bind="useFill" @bind:after="OnPropertyChanged" />
+                            <span>@L["Editor_Fill"]</span>
+                        </label>
+                    }
+                    @if (!handTool && tool == EditorTool.Arrow)
+                    {
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Arrow_Head"]</label>
+                        <select class="prop-select" @bind="arrowHeads" @bind:after="OnPropertyChanged">
+                            <option value="@ArrowHeads.End">@L["Editor_Arrow_EndOnly"]</option>
+                            <option value="@ArrowHeads.Start">@L["Editor_Arrow_StartOnly"]</option>
+                            <option value="@ArrowHeads.Both">@L["Editor_Arrow_Both"]</option>
+                        </select>
+                        <label class="prop-label ms-1">@L["Editor_Arrow_Tip"]</label>
+                        <select class="prop-select" @bind="arrowHeadStyle" @bind:after="OnPropertyChanged">
+                            <option value="@ArrowHeadStyle.Triangle30">@L["Editor_Arrow_Triangle30"]</option>
+                            <option value="@ArrowHeadStyle.Triangle45">@L["Editor_Arrow_Triangle45"]</option>
+                            <option value="@ArrowHeadStyle.FilledCircle">@L["Editor_Arrow_FilledCircle"]</option>
+                            <option value="@ArrowHeadStyle.OpenCircle">@L["Editor_Arrow_OpenCircle"]</option>
+                            <option value="@ArrowHeadStyle.Square">@L["Editor_Arrow_Square"]</option>
+                        </select>
+                    }
+                    @if (!handTool && tool == EditorTool.Text)
+                    {
+                        <div class="swatch-group" aria-label="@L["Editor_Text_Color"]">
+                            @foreach (var c in QuickStrokeColors)
+                            {
+                                <button type="button"
+                                        class="color-swatch @(string.Equals(strokeColor, c, StringComparison.OrdinalIgnoreCase) ? "active" : "")"
+                                        style="background:@c" title="@c"
+                                        @onclick="() => SetStrokeColor(c)"></button>
+                            }
+                            <input type="color" class="color-picker-input" title="@L["Editor_Text_Color"]" @bind="strokeColor" @bind:after="OnPropertyChanged" />
+                        </div>
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Text_Size"]</label>
+                        <input type="range" class="prop-range" min="10" max="96" @bind="fontSize" @bind:after="OnPropertyChanged" />
+                        <span class="prop-val">@fontSize px</span>
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Text_Font"]</label>
+                        <select class="prop-select" @bind="textFont" @bind:after="OnPropertyChanged">
+                            @foreach (var f in TextFonts)
+                            {
+                                <option value="@f.Css" style="font-family:@f.Css">@L[f.LabelKey]</option>
+                            }
+                        </select>
+                        <span class="prop-sep"></span>
+                        <label class="prop-check" for="text-bg-toggle">
+                            <input id="text-bg-toggle" type="checkbox" class="form-check-input m-0" @bind="textBgEnabled" @bind:after="OnPropertyChanged" />
+                            <span>@L["Editor_Text_Bg"]</span>
+                        </label>
+                        @if (textBgEnabled)
+                        {
+                            <input type="color" class="color-picker-input" @bind="textBgColor" @bind:after="OnPropertyChanged" />
+                        }
+                    }
+                    @if (!handTool && tool is EditorTool.Highlight or EditorTool.FreehandHighlight)
+                    {
+                        <div class="swatch-group">
+                            @if (tool == EditorTool.FreehandHighlight)
+                            {
+                                <button type="button" class="hl-swatch hl-rainbow @(highlightRainbow ? "active" : "")"
+                                        title="@L["Editor_Highlight_Rainbow_Title"]" @onclick="ToggleRainbow">🌈</button>
+                            }
+                            @foreach (var hc in HighlightPresets)
+                            {
+                                <button type="button" class="hl-swatch @(!highlightRainbow && highlightColor == hc ? "active" : "")"
+                                        style="background:@hc" title="@hc" @onclick="() => SetHighlight(hc)"></button>
+                            }
+                        </div>
+                        @if (tool == EditorTool.FreehandHighlight)
+                        {
+                            <span class="prop-sep"></span>
+                            <label class="prop-label">@L["Editor_Width"]</label>
+                            <input type="range" class="prop-range" min="6" max="40" @bind="highlightWidth" @bind:after="OnPropertyChanged" />
+                            <span class="prop-val">@highlightWidth px</span>
+                        }
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Opacity"]</label>
+                        <input type="range" class="prop-range" min="5" max="100" step="5" value="@((int)Math.Round(highlightAlpha * 100))"
+                               @oninput="OnAlphaChanged" />
+                        <span class="prop-val">@((int)Math.Round(highlightAlpha * 100))%</span>
+                    }
+                    @if (!handTool && tool == EditorTool.Step)
+                    {
+                        <label class="prop-label">@L["Editor_Step_Size"]</label>
+                        <input type="range" class="prop-range" min="8" max="60" @bind="stepRadius" @bind:after="OnPropertyChanged" />
+                        <span class="prop-val">@(stepRadius * 2)px</span>
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Step_BgColor"]</label>
+                        <input type="color" class="color-picker-input" @bind="stepCircleColor" @bind:after="OnPropertyChanged" />
+                        <label class="prop-label ms-1">@L["Editor_Text_Color"]</label>
+                        <input type="color" class="color-picker-input" @bind="stepTextColor" @bind:after="OnPropertyChanged" />
+                    }
+                    @if (!handTool && tool == EditorTool.Mosaic)
+                    {
+                        <label class="prop-label">@L["Editor_Mosaic_Granularity"]</label>
+                        <input type="range" class="prop-range" min="2" max="32" step="2" @bind="mosaicPixel" @bind:after="OnPropertyChanged" />
+                        <span class="prop-val">@mosaicPixel px</span>
+                    }
+                    @if (!handTool && tool == EditorTool.Emoji)
+                    {
+                        <button type="button" class="prop-mini-btn" @onclick="() => showEmojiPicker = !showEmojiPicker">
+                            @selectedEmoji @L["Editor_Emoji_Pick"]
+                        </button>
+                        <span class="prop-sep"></span>
+                        <label class="prop-label">@L["Editor_Emoji_Size"]</label>
+                        <input type="range" class="prop-range" min="16" max="160" @bind="emojiSize" @bind:after="OnPropertyChanged" />
+                        <span class="prop-val">@emojiSize px</span>
+                    }
+                    @if (!handTool && tool == EditorTool.Crop)
+                    {
+                        @if (pendingCrop is not null)
+                        {
+                            <button class="act-btn act-btn-success" @onclick="ConfirmCrop">@L["Editor_Crop_Apply"]</button>
+                            <button class="act-btn" @onclick="CancelCrop">@L["Editor_Cancel"]</button>
+                        }
+                        else
+                        {
+                            <span class="prop-hint">@L["Editor_Crop_Hint"]</span>
+                        }
+                    }
+                </div>
+
+                <div class="editor-canvas-wrap">
+                    <div class="editor-canvas-stage">
+                        <canvas id="@BaseCanvasId" class="editor-canvas-base"></canvas>
+                        <canvas id="@OverlayCanvasId" class="editor-canvas-overlay"></canvas>
+                        @if (textEditing)
+                        {
+                            <textarea class="editor-text-input" @ref="_textInputRef"
+                                      rows="1" cols="1" wrap="off"
+                                      style="@TextInputStyle"
+                                      @bind="textInput" @bind:event="oninput" @bind:after="UpdateTextInputMeasureAsync"
+                                      @onkeydown="OnTextKeyDown"
+                                      @onblur="CommitText"></textarea>
+                        }
+                    </div>
+                </div>
+
+                @* 下部ステータス＆ズームバー: 画像解像度・注釈件数・ズーム操作をすっきり集約 *@
+                <div class="editor-status-bar">
+                    <div class="status-meta">
+                        @if (_doc.ImageWidth > 0 && _doc.ImageHeight > 0)
+                        {
+                            <span class="meta-chip">@_doc.ImageWidth × @_doc.ImageHeight px</span>
+                        }
+                        <span class="meta-chip">@string.Format(L["Editor_Status_Annotations"], annotationCount)</span>
+                        <span class="meta-hint">@L["Editor_Status_PanHint"]</span>
+                    </div>
+                    <div class="zoom-controls">
+                        <div class="zoom-pill">
+                            <button type="button" class="zoom-btn" @onclick="ZoomOut" title="@L["Editor_ZoomOut"]">−</button>
+                            <button type="button" class="zoom-val-btn" @onclick="ZoomReset" title="@L["Editor_ZoomFit"]">
+                                @($"{(int)Math.Round(zoom * 100)}%")
+                            </button>
+                            <button type="button" class="zoom-btn" @onclick="ZoomIn" title="@L["Editor_ZoomIn"]">＋</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (PendingCloseTab is { } closingTab)
+    {
+        var closingAnnCount = closingTab.Document.Annotations.Count;
+        <div class="editor-modal-backdrop" @onclick="CancelCloseTab">
+            <div class="editor-modal-card" role="dialog" aria-modal="true" aria-labelledby="editor-close-tab-title"
+                 @onclick:stopPropagation="true">
+                <h3 id="editor-close-tab-title" class="editor-modal-title">@L["Editor_Tab_CloseConfirm_Title"]</h3>
+                <p class="editor-modal-body">
+                    @if (closingTab.HasImage && closingAnnCount > 0)
+                    {
+                        @string.Format(L["Editor_Tab_CloseConfirm_WithAnnotations"], FormatTabTitle(closingTab), closingAnnCount)
+                    }
+                    else if (closingTab.HasImage)
+                    {
+                        @string.Format(L["Editor_Tab_CloseConfirm_Message"], FormatTabTitle(closingTab))
+                    }
+                    else
+                    {
+                        @string.Format(L["Editor_Tab_CloseConfirm_Empty"], FormatTabTitle(closingTab))
+                    }
+                </p>
+                <div class="editor-modal-actions">
+                    <button type="button" class="act-btn" @onclick="CancelCloseTab">@L["Editor_Cancel"]</button>
+                    <button type="button" class="act-btn act-btn-danger-solid" @onclick="ConfirmCloseTabAsync">@L["Editor_Tab_CloseConfirm_Ok"]</button>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    private const string BaseCanvasId = "c2t-editor-base";
+    private const string OverlayCanvasId = "c2t-editor-overlay";
+
+    private enum EditorTool { Select, Rectangle, Ellipse, Line, Arrow, Freehand, FreehandHighlight, Text, Emoji, Step, Highlight, Mosaic, Crop }
+
+    private record ToolDef(EditorTool Tool, int Group, string Label);
+
+    private ToolDef[] Tools =>
+    [
+        new(EditorTool.Select, 0, L["Editor_Tool_Select"]),
+        new(EditorTool.Rectangle, 1, L["Editor_Tool_Rectangle"]),
+        new(EditorTool.Ellipse, 1, L["Editor_Tool_Ellipse"]),
+        new(EditorTool.Arrow, 1, L["Editor_Tool_Arrow"]),
+        new(EditorTool.Line, 1, L["Editor_Tool_Line"]),
+        new(EditorTool.Freehand, 2, L["Editor_Tool_Freehand"]),
+        new(EditorTool.FreehandHighlight, 2, L["Editor_Tool_FreehandHighlight"]),
+        new(EditorTool.Highlight, 2, L["Editor_Tool_Highlight"]),
+        new(EditorTool.Text, 3, L["Editor_Tool_Text"]),
+        new(EditorTool.Emoji, 3, L["Editor_Tool_Emoji"]),
+        new(EditorTool.Step, 3, L["Editor_Tool_Step"]),
+        new(EditorTool.Mosaic, 4, L["Editor_Tool_Mosaic"]),
+        new(EditorTool.Crop, 4, L["Editor_Tool_Crop"]),
+    ];
+
+    private string ActiveToolLabel => handTool
+        ? L["Editor_Hand"]
+        : (Tools.FirstOrDefault(t => t.Tool == tool)?.Label ?? "");
+
+    private const string HandToolSvg = """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 10.5V5.2a1 1 0 0 1 2 0V10"/><path d="M8.5 10V3.8a1 1 0 0 1 2 0V10"/><path d="M10.5 10V4.5a1 1 0 0 1 2 0V10.5"/><path d="M12.5 10.5V6.2a1 1 0 0 1 2 0V12a5 5 0 0 1-5 5H8.3a4.6 4.6 0 0 1-3.8-2L3.2 12.2a1.1 1.1 0 0 1 1.7-1.4L6.5 12"/></svg>""";
+
+    private static readonly string[] QuickStrokeColors = { "#E53935", "#2563EB", "#16A34A", "#F59E0B", "#111827", "#FFFFFF" };
+    private static readonly string[] HighlightPresets = { "#FFEB3B", "#76FF03", "#FF5252", "#40C4FF" };
+
+    private static string GetToolSvg(EditorTool t) => t switch
+    {
+        EditorTool.Select => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5L15.5 9.5L10.5 11.2L8.8 16.2L4.5 3.5Z"/></svg>""",
+        EditorTool.Rectangle => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="11" rx="1.5"/></svg>""",
+        EditorTool.Ellipse => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="10" cy="10" rx="6.8" ry="5.4"/></svg>""",
+        EditorTool.Arrow => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 15.5L15.5 4.5M9.5 4.5H15.5V10.5"/></svg>""",
+        EditorTool.Line => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4.5 15.5L15.5 4.5"/></svg>""",
+        EditorTool.Freehand => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 3.5L16.5 6.5L7.5 15.5L3.8 16.2L4.5 12.5L13.5 3.5Z"/></svg>""",
+        EditorTool.FreehandHighlight => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 3.5L16.5 7.5L9.5 14.5H5.5V10.5L12.5 3.5Z"/><path d="M4 17H16"/></svg>""",
+        EditorTool.Highlight => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="13" height="9" rx="1.5" fill="currentColor" fill-opacity="0.25"/></svg>""",
+        EditorTool.Text => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5H15.5M10 5V15.5M7.5 15.5H12.5"/></svg>""",
+        EditorTool.Step => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6.8"/><path d="M9.2 7.5L10.4 6.5V13.5M8.8 13.5H12" stroke-linecap="round" stroke-linejoin="round"/></svg>""",
+        EditorTool.Mosaic => """<svg viewBox="0 0 20 20" width="18" height="18" fill="currentColor"><rect x="3.5" y="3.5" width="4" height="4" rx="0.6"/><rect x="12.5" y="3.5" width="4" height="4" rx="0.6"/><rect x="8" y="8" width="4" height="4" rx="0.6"/><rect x="3.5" y="12.5" width="4" height="4" rx="0.6"/><rect x="12.5" y="12.5" width="4" height="4" rx="0.6"/></svg>""",
+        EditorTool.Crop => """<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5V13.5H16.5"/><path d="M3.5 6.5H13.5V16.5"/></svg>""",
+        _ => "",
+    };
+
+    private void SetStrokeColor(string c)
+    {
+        strokeColor = c;
+        OnPropertyChanged();
+    }
+
+    // 要望5: テキストのフォント候補（CSS フォントスタック。Windows/macOS/Web で近い見た目になるよう複数指定）。
+    private record FontDef(string Css, string LabelKey);
+
+    private static readonly FontDef[] TextFonts =
+    {
+        new("system-ui, sans-serif", "Editor_Font_Gothic"),
+        new("'Hiragino Mincho ProN', 'Yu Mincho', 'MS PMincho', serif", "Editor_Font_Mincho"),
+        new("Georgia, 'Times New Roman', serif", "Editor_Font_Serif"),
+        new("ui-monospace, 'SF Mono', Consolas, 'Courier New', monospace", "Editor_Font_Mono"),
+        new("'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive", "Editor_Font_Hand"),
+        new("Impact, 'Arial Black', sans-serif", "Editor_Font_Impact"),
+    };
+
+    private static readonly string[] EmojiPalette =
+    {
+        "😀","😁","😂","🤣","😊","😍","😎","🤔","😐","😴",
+        "👍","👎","👌","🙏","👏","💪","🙌","✌️","👋","🤝",
+        "❤️","🔥","⭐","✨","💯","✅","❌","❓","❗","⚠️",
+        "🎯","📌","📍","🔴","🟢","🔵","🟡","➡️","⬅️","⬆️","⬇️",
+    };
+
+    private readonly EditorDocument _emptyDoc = new();
+    private readonly CommandHistory _emptyHistory = new();
+    private EditorDocument _doc => Session.ActiveTab?.Document ?? _emptyDoc;
+    private CommandHistory _history => Session.ActiveTab?.History ?? _emptyHistory;
+    private DotNetObjectReference<Editor>? _selfRef;
+
+    private bool hasImage;
+    private bool initialized;
+    private bool _needsCanvasSync;
+    private bool loadingClipboard;          // #3: クリップボード画像読み込み中
+    private EditorTool tool = EditorTool.Rectangle;
+    private string strokeColor = "#E53935";
+    private int strokeWidth = 3;
+    private bool useFill;
+    private int fontSize = 24;
+    private string textFont = "system-ui, sans-serif"; // 要望5: 選択中フォント（TextFonts の Css 値）
+    private bool textBgEnabled;                        // 要望4: テキスト背景色の有効/無効
+    private string textBgColor = "#FFFF88";            // 要望4: テキスト背景色
+    private string highlightColor = "#FFEB3B";
+    private int highlightWidth = 16;
+    private double highlightAlpha = 0.4;   // 要望1: 蛍光ペンの透明度
+    private bool highlightRainbow;          // 要望2: 虹色ペン（手書き蛍光ペンのみ）
+    private int mosaicPixel = 8;
+    private int emojiSize = 48;
+    private string selectedEmoji = "😀";
+    private bool showEmojiPicker;
+    private CancellationTokenSource? _emojiHideCts; // 絵文字パネルの遅延クローズ用（要望1）
+    private CancellationTokenSource? _aiHideCts; // 🤖AI メニューの遅延クローズ用（要望3）
+    private CancellationTokenSource? _saveHideCts; // 「名前を付けて保存」メニューの遅延クローズ用
+
+    // 矢印オプション（要望5: 矢じり位置=終点/始点/両端、末端タイプ=三角30/45・黒丸/白丸/四角）
+    private ArrowHeads arrowHeads = ArrowHeads.End;
+    private ArrowHeadStyle arrowHeadStyle = ArrowHeadStyle.Triangle30;
+
+    // 選択オブジェクトの回転（要望2）。スライダ操作中は _rotateBeforeList に開始前状態を控え、確定時に1回だけ履歴へ積む。
+    private double selectionRotation;
+    private double _rotateBaseDeg;
+    private List<Annotation>? _rotateBeforeList;
+
+    // 採番ステップのプロパティ（要望1: 大きさ・背景色・文字色を調整可能に）
+    private int stepRadius = 15;
+    private string stepCircleColor = "#8B0000";
+    private string stepTextColor = "#FFFFFF";
+
+    private double zoom = 1.0;
+    private bool handTool;   // ハンドツール選択中（拡大時の移動）
+    private bool canPan;     // 拡大でスクロール可能（Hand ボタン有効化条件）
+
+    // 画像レイヤー（要望1/2）
+    private bool layerActive;
+    private string layerMode = "transform";  // "transform" | "erase"
+    private int eraseRadius = 16;
+
+    // 🤖AI プルダウン（要望3/4）
+    private bool showAiMenu;
+    private bool aiBusy;
+    private CancellationTokenSource? _aiAnalysisCts;
+
+    // 「名前を付けて保存」プルダウン（PNG / JPEG）
+    private bool showSaveMenu;
+
+    private bool canUndo;
+    private bool canRedo;
+    private int annotationCount;
+    private string? statusMessage;
+    private bool statusIsError;
+
+    // ドラッグ状態
+    private double _dragStartX, _dragStartY;
+    private bool _dragging;
+    private Annotation? _previewAnn;
+    private FreehandAnnotation? _freehand;
+    private FreehandHighlightAnnotation? _freehandHl;
+
+    // 選択・移動状態（単一・複数選択対応）
+    private readonly List<Guid> selectedIds = [];
+    private bool HasSelection => selectedIds.Count > 0;
+    private Guid? SingleSelectedId => selectedIds.Count == 1 ? selectedIds[0] : null;
+    private List<Annotation>? _moveBeforeList;   // 移動前スナップショット（複数選択時は全選択要素分）
+    private Guid? _pendingNarrowSelectId;        // 複数選択中の要素を Shift なしでクリック後、ドラッグせず離した場合に単一選択へ絞る用
+    private bool _movingSelection;
+    private double _lastX, _lastY;
+    private bool _moveArmed;           // ドラッグ移動のデッドゾーン通過済みか（ダブルクリックの数px ジッタで動かさない）
+    private const double MoveDeadZonePx = 4.0; // 移動開始のデッドゾーン（画像画素）
+    private int _pointerSeq;           // pointerup ごとに増分。SelectAt の JS await 中に up が先行処理された事を検出する。
+
+    // リサイズ状態（要望2: 選択中の矩形/楕円などを四隅ハンドルでサイズ変更）
+    private bool _resizingSelection;
+    private int _resizeHandle = -1;              // 0=左上 1=右上 2=左下 3=右下
+    private Annotation? _resizeBefore;           // リサイズ前スナップショット
+    private BoundingBox _resizeStartBounds;      // ドラッグ開始時の Bounds（対角の角の固定に使う）
+
+    // テキスト編集オーバーレイ
+    private bool textEditing;
+    private string textInput = "";
+    private double _textPxX, _textPxY;
+    private double _textDispX, _textDispY;
+    private double _textMeasuredPxWidth;
+    private string? _textMeasuredText;
+    private int _textMeasuredFontSize;
+    private string? _textMeasuredFontFamily;
+    private Guid? _editingTextId;   // 要望1: 再編集中の確定済みテキスト注釈 ID（新規入力は null）
+    private ElementReference _textInputRef;
+    private bool _textFocusPending; // 表示直後の textarea へフォーカスを移す（blur 確定を機能させるため必須）
+
+    // トリミング選択
+    private BoundingBox? pendingCrop;
+
+    // タブ閉じる確認モーダル / タブ名インライン編集
+    private Guid? pendingCloseTabId;
+    private EditorTabState? PendingCloseTab => pendingCloseTabId is { } id
+        ? Session.Tabs.FirstOrDefault(t => t.Id == id)
+        : null;
+    private Guid? renamingTabId;
+    private string renamingTabTitle = "";
+    private ElementReference _renameInputRef;
+    private bool _renameFocusPending;
+
+    private bool ShowStrokeProps => tool is EditorTool.Rectangle or EditorTool.Ellipse
+        or EditorTool.Line or EditorTool.Arrow or EditorTool.Freehand;
+    private bool ShowFillToggle => tool is EditorTool.Rectangle or EditorTool.Ellipse;
+
+    // テキスト入力ボックスのサイズを文字サイズ・入力内容・表示スケールに厳密一致させる。
+    // HTML <textarea> の既定サイズ(cols=20, rows=2)による過剰表示を防ぎ、1行・実幅基準で伸縮する。
+    private string TextInputStyle
+    {
+        get
+        {
+            var inv = System.Globalization.CultureInfo.InvariantCulture;
+            var cssFont = Math.Max(6.0, fontSize * _displayScale);
+            var lineHeight = cssFont * 1.3; // editor.js の drawText (fontPx * 1.3) と一致
+            var lines = string.IsNullOrEmpty(textInput) ? 1 : textInput.Split('\n').Length;
+            var heightPx = Math.Max(lineHeight, lines * lineHeight);
+
+            var hasExactMeasure = !string.IsNullOrEmpty(textInput)
+                && _textMeasuredPxWidth > 0
+                && _textMeasuredText == textInput
+                && _textMeasuredFontSize == fontSize
+                && _textMeasuredFontFamily == textFont;
+            var textCssWidth = hasExactMeasure
+                ? _textMeasuredPxWidth * _displayScale
+                : EstimateTextCssWidth(textInput, cssFont);
+            var caretPad = Math.Max(4.0, cssFont * 0.35);
+            var widthPx = string.IsNullOrEmpty(textInput)
+                ? Math.Max(cssFont * 1.4, 16.0)
+                : Math.Max(cssFont * 1.4, textCssWidth + caretPad);
+
+            return $"left:{_textDispX.ToString("0.##", inv)}px;" +
+                   $"top:{_textDispY.ToString("0.##", inv)}px;" +
+                   $"width:{widthPx.ToString("0.##", inv)}px;" +
+                   $"height:{heightPx.ToString("0.##", inv)}px;" +
+                   $"font-size:{cssFont.ToString("0.##", inv)}px;" +
+                   $"line-height:{lineHeight.ToString("0.##", inv)}px;" +
+                   $"color:{strokeColor};" +
+                   $"font-family:{textFont};" +
+                   (textBgEnabled ? $"background:{textBgColor};" : "");
+        }
+    }
+
+    private static double EstimateTextCssWidth(string? text, double cssFont)
+    {
+        if (string.IsNullOrEmpty(text))
+            return 0;
+        var maxW = 0.0;
+        foreach (var line in text.Split('\n'))
+        {
+            var w = 0.0;
+            foreach (var ch in line)
+                w += ch > 0x7F ? cssFont : cssFont * 0.6;
+            if (w > maxW)
+                maxW = w;
+        }
+        return maxW;
+    }
+
+    private async Task UpdateTextInputMeasureAsync()
+    {
+        var currentText = textInput;
+        var currentSize = fontSize;
+        var currentFont = textFont;
+        if (string.IsNullOrEmpty(currentText))
+        {
+            _textMeasuredPxWidth = 0;
+            _textMeasuredText = "";
+            _textMeasuredFontSize = currentSize;
+            _textMeasuredFontFamily = currentFont;
+            return;
+        }
+        var measured = await MeasureTextWidthAsync(currentText, currentSize, currentFont);
+        if (textInput == currentText && fontSize == currentSize && textFont == currentFont)
+        {
+            _textMeasuredPxWidth = measured;
+            _textMeasuredText = currentText;
+            _textMeasuredFontSize = currentSize;
+            _textMeasuredFontFamily = currentFont;
+        }
+    }
+
+    // 表示倍率（画素1あたりCSS px）。toDisplay 取得時に JS から受け取る。
+    private double _displayScale = 1.0;
+
+    protected override void OnInitialized()
+    {
+        var active = Session.ConsumePendingIntoTab();
+        if (active is null && Session.Tabs.Count == 0)
+            active = Session.AddEmptyTab();
+
+        hasImage = active?.HasImage == true;
+        zoom = active?.Zoom ?? 1.0;
+        if (hasImage)
+            _needsCanvasSync = true;
+        canUndo = _history.CanUndo;
+        canRedo = _history.CanRedo;
+        annotationCount = _doc.Annotations.Count;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (renamingTabId is not null && _renameFocusPending)
+        {
+            _renameFocusPending = false;
+            try { await _renameInputRef.FocusAsync(); } catch { }
+        }
+
+        // テキスト入力オーバーレイの自動フォーカス。フォーカスが無いと @onblur=CommitText が発火せず、
+        // 再編集中にコピー/OCR等を押すと未確定テキストが出力から欠落するため必須（レビュー指摘B）。
+        if (textEditing && _textFocusPending)
+        {
+            _textFocusPending = false;
+            try { await _textInputRef.FocusAsync(); } catch { }
+        }
+
+        // 初回または空タブ→画像タブ切替でキャンバス DOM が新規マウントされた直後に editor.js を初期化する。
+        if (_needsCanvasSync && hasImage && !initialized)
+        {
+            _needsCanvasSync = false;
+            await InitCanvasForActiveTabAsync();
+        }
+    }
+
+    private string FormatTabTitle(EditorTabState tab)
+    {
+        if (string.IsNullOrWhiteSpace(tab.Title))
+            return tab.HasImage ? L["Editor_Tab_DefaultPrefix"] : L["Editor_Tab_NewTab"];
+        return tab.Title.StartsWith('#') ? $"{L["Editor_Tab_DefaultPrefix"]} {tab.Title}" : tab.Title;
+    }
+
+    private void BeginRenameTab(EditorTabState tab)
+    {
+        if (layerActive)
+            return;
+        renamingTabId = tab.Id;
+        renamingTabTitle = FormatTabTitle(tab);
+        _renameFocusPending = true;
+    }
+
+    private void OnRenameKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter")
+            CommitRenameTab();
+        else if (e.Key == "Escape")
+            CancelRenameTab();
+    }
+
+    private void CommitRenameTab()
+    {
+        if (renamingTabId is not { } id)
+            return;
+        Session.RenameTab(id, renamingTabTitle, isCustom: true);
+        renamingTabId = null;
+        renamingTabTitle = "";
+    }
+
+    private void CancelRenameTab()
+    {
+        renamingTabId = null;
+        renamingTabTitle = "";
+    }
+
+    // アクティブタブの画像・注釈・ズーム・スクロール位置で新規キャンバスを初期化する。
+    private async Task InitCanvasForActiveTabAsync()
+    {
+        var tab = Session.ActiveTab;
+        if (tab?.Document.BackgroundPng is not { Length: > 0 } png)
+        {
+            hasImage = false;
+            StateHasChanged();
+            return;
+        }
+
+        initialized = true;
+        _selfRef ??= DotNetObjectReference.Create(this);
+        try
+        {
+            var pngBase64 = Convert.ToBase64String(png);
+            var size = await JS.InvokeAsync<CanvasSize>(
+                "window.c2aiEditor.init", BaseCanvasId, OverlayCanvasId, pngBase64, _selfRef);
+            tab.Document.ImageWidth = size.Width;
+            tab.Document.ImageHeight = size.Height;
+
+            zoom = await JS.InvokeAsync<double>("window.c2aiEditor.setZoom", tab.Zoom);
+            tab.Zoom = zoom;
+            if (tab.ScrollXRatio is { } sx && tab.ScrollYRatio is { } sy)
+                await JS.InvokeVoidAsync("window.c2aiEditor.setScrollRatio", sx, sy);
+
+            await RenderAllAsync();
+            UpdateState();
+        }
+        catch (Exception ex)
+        {
+            initialized = false;
+            SetStatus(string.Format(L["Editor_Err_InitFailed"], ex.Message), isError: true);
+        }
+    }
+
+    // 既存キャンバスを破棄する（画像タブ→空タブへ遷移し canvas DOM が消える前に必ず呼ぶ）。
+    private async Task DisposeCanvasAsync()
+    {
+        if (!initialized)
+            return;
+        initialized = false;
+        try
+        {
+            await JS.InvokeVoidAsync("window.c2aiEditor.dispose");
+        }
+        catch { }
+    }
+
+    // タブ切替前の共通後始末（編集中テキスト確定・現在ズーム/スクロール保存・一時選択解除）。
+    private async Task<bool> PrepareLeaveActiveTabAsync()
+    {
+        if (layerActive)
+        {
+            SetStatus(L["Editor_Tab_FinishLayerFirst"], isError: true);
+            return false;
+        }
+        if (renamingTabId is not null)
+            CommitRenameTab();
+        if (textEditing)
+            await CommitText();
+        if (Session.ActiveTab is { } current)
+        {
+            current.Zoom = zoom;
+            if (initialized && current.HasImage)
+            {
+                try
+                {
+                    var sr = await JS.InvokeAsync<ScrollRatio>("window.c2aiEditor.getScrollRatio");
+                    current.ScrollXRatio = sr.X;
+                    current.ScrollYRatio = sr.Y;
+                }
+                catch { }
+            }
+        }
+        if (initialized)
+            await ClearSelectionAsync();
+        pendingCrop = null;
+        _dragging = false;
+        _previewAnn = null;
+        _freehand = null;
+        _freehandHl = null;
+        if (handTool)
+        {
+            handTool = false;
+            if (initialized)
+                try { await JS.InvokeVoidAsync("window.c2aiEditor.setHandMode", false); } catch { }
+        }
+        ClearStatus();
+        return true;
+    }
+
+    // 現在の Session.ActiveTab に合わせてキャンバス表示を同期する。
+    private async Task SyncActiveTabViewAsync()
+    {
+        var tab = Session.ActiveTab;
+        if (tab is null || !tab.HasImage)
+        {
+            await DisposeCanvasAsync();
+            hasImage = false;
+            zoom = 1.0;
+            canPan = false;
+            UpdateState();
+            return;
+        }
+
+        if (initialized)
+        {
+            try
+            {
+                var base64 = Convert.ToBase64String(tab.Document.BackgroundPng!);
+                var size = await JS.InvokeAsync<CanvasSize>(
+                    "window.c2aiEditor.replaceBackground", base64, tab.Document.ImageWidth, tab.Document.ImageHeight);
+                tab.Document.ImageWidth = size.Width;
+                tab.Document.ImageHeight = size.Height;
+
+                zoom = await JS.InvokeAsync<double>("window.c2aiEditor.setZoom", tab.Zoom);
+                tab.Zoom = zoom;
+                if (tab.ScrollXRatio is { } sx && tab.ScrollYRatio is { } sy)
+                    await JS.InvokeVoidAsync("window.c2aiEditor.setScrollRatio", sx, sy);
+
+                await RenderAllAsync();
+                hasImage = true;
+                UpdateState();
+            }
+            catch (Exception ex)
+            {
+                SetStatus(string.Format(L["Editor_Err_InitFailed"], ex.Message), isError: true);
+            }
+        }
+        else
+        {
+            hasImage = true;
+            zoom = tab.Zoom;
+            _needsCanvasSync = true;
+            UpdateState();
+        }
+    }
+
+    private async Task SwitchTabAsync(Guid tabId)
+    {
+        if (Session.ActiveTabId == tabId)
+            return;
+        if (!await PrepareLeaveActiveTabAsync())
+            return;
+        if (!Session.SelectTab(tabId))
+            return;
+        await SyncActiveTabViewAsync();
+    }
+
+    private async Task AddNewEmptyTabAsync()
+    {
+        if (!await PrepareLeaveActiveTabAsync())
+            return;
+        try
+        {
+            Session.AddEmptyTab();
+            await SyncActiveTabViewAsync();
+        }
+        catch (InvalidOperationException)
+        {
+            SetStatus(string.Format(L["Editor_Tab_LimitReached"], EditorSessionService.MaxTabs), isError: true);
+        }
+    }
+
+    private void RequestCloseTab(Guid tabId)
+    {
+        if (layerActive)
+        {
+            SetStatus(L["Editor_Tab_FinishLayerFirst"], isError: true);
+            return;
+        }
+        if (renamingTabId is not null)
+            CommitRenameTab();
+        pendingCloseTabId = tabId;
+    }
+
+    private void CancelCloseTab()
+    {
+        pendingCloseTabId = null;
+    }
+
+    private async Task ConfirmCloseTabAsync()
+    {
+        if (pendingCloseTabId is not { } tabId)
+            return;
+        pendingCloseTabId = null;
+        await CloseTabAsync(tabId);
+    }
+
+    private async Task CloseTabAsync(Guid tabId)
+    {
+        if (layerActive)
+        {
+            SetStatus(L["Editor_Tab_FinishLayerFirst"], isError: true);
+            return;
+        }
+        var closingActive = Session.ActiveTabId == tabId;
+        if (closingActive && !await PrepareLeaveActiveTabAsync())
+            return;
+
+        if (!Session.CloseTab(tabId))
+            return;
+
+        if (closingActive)
+            await SyncActiveTabViewAsync();
+        else
+            StateHasChanged();
+    }
+
+    private async Task OpenClipboardInNewTabAsync()
+    {
+        if (loadingClipboard)
+            return;
+        if (!await PrepareLeaveActiveTabAsync())
+            return;
+
+        loadingClipboard = true;
+        ClearStatus();
+        try
+        {
+            var png = await ImageClipboard.GetImageAsync();
+            if (png is null || png.Length == 0)
+            {
+                SetStatus(L["Editor_Err_NoClipboardImage"], isError: true);
+                return;
+            }
+            var clipTitle = string.Format(L["Editor_Tab_SourceClipboard"], DateTime.Now.ToString("HH:mm:ss"));
+            Session.OpenImageInNewTab(png, clipTitle);
+            await SyncActiveTabViewAsync();
+        }
+        catch (InvalidOperationException)
+        {
+            SetStatus(string.Format(L["Editor_Tab_LimitReached"], EditorSessionService.MaxTabs), isError: true);
+        }
+        catch (Exception ex)
+        {
+            SetStatus(string.Format(L["Editor_Err_ClipboardLoadFailed"], ex.Message), isError: true);
+        }
+        finally
+        {
+            loadingClipboard = false;
+            StateHasChanged();
+        }
+    }
+
+    // #3(Windows): 空状態からクリップボードの画像を現在のタブ（または新規タブ）で開く。
+    private async Task EditClipboardImage()
+    {
+        if (loadingClipboard || hasImage)
+            return;
+        await OpenClipboardInNewTabAsync();
+    }
+
+    private void SetTool(EditorTool t)
+    {
+        if (textEditing)
+            _ = CommitText();
+        // 描画ツールを選んだらハンドモードを解除する（パンが描画を奪わないように）。
+        if (handTool)
+        {
+            handTool = false;
+            _ = JS.InvokeVoidAsync("window.c2aiEditor.setHandMode", false);
+        }
+        tool = t;
+        if (t != EditorTool.Crop)
+            pendingCrop = null;
+        // 絵文字ツール以外を選んだら絵文字パネルを閉じる（絵文字ツールはパレットボタンのホバーで開く・要望1）。
+        if (t != EditorTool.Emoji)
+        {
+            _emojiHideCts?.Cancel();
+            showEmojiPicker = false;
+        }
+        if (t != EditorTool.Select)
+            _ = ClearSelectionAsync();
+        ClearStatus();
+    }
+
+    private void OnPropertyChanged() => ClearStatus();
+
+    private void SetHighlight(string c)
+    {
+        highlightColor = c;
+        highlightRainbow = false; // 単色を選んだら虹色を解除
+        ClearStatus();
+    }
+
+    // 要望2: 虹色ペンのトグル（手書き蛍光ペンのみ）。
+    private void ToggleRainbow()
+    {
+        highlightRainbow = !highlightRainbow;
+        ClearStatus();
+    }
+
+    // 要望1: 透明度スライダー（5〜100% → 0.05〜1.0）。
+    private void OnAlphaChanged(ChangeEventArgs e)
+    {
+        if (int.TryParse(e.Value?.ToString(), out var pct))
+            highlightAlpha = Math.Clamp(pct, 5, 100) / 100.0;
+        ClearStatus();
+    }
+
+    // 要望1: 左パレットの絵文字ボタン（とパネル）へのホバーで開き、外れたら少し遅延して閉じる。
+    private void ShowEmojiPicker()
+    {
+        _emojiHideCts?.Cancel();
+        _emojiHideCts = null;
+        showEmojiPicker = true;
+    }
+
+    // ボタンとパネルの間（パレット右端の数px）を横切る間に閉じないよう、わずかに遅延させて閉じる。
+    private void HideEmojiPickerSoon()
+    {
+        _emojiHideCts?.Cancel();
+        var cts = new CancellationTokenSource();
+        _emojiHideCts = cts;
+        _ = HideEmojiPickerAfterDelayAsync(cts.Token);
+    }
+
+    private async Task HideEmojiPickerAfterDelayAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(350, token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        if (!token.IsCancellationRequested)
+        {
+            showEmojiPicker = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private void SelectEmoji(string em)
+    {
+        // 選んでもパネルは閉じない（ホバーが外れた時点で閉じる）。続けて別の絵文字も選べる。
+        selectedEmoji = em;
+    }
+
+    // ---- ズーム（要望6） ----
+    private async Task ZoomIn()
+    {
+        zoom = await JS.InvokeAsync<double>("window.c2aiEditor.zoomBy", 1.2);
+        if (Session.ActiveTab is { } t) t.Zoom = zoom;
+    }
+
+    private async Task ZoomOut()
+    {
+        zoom = await JS.InvokeAsync<double>("window.c2aiEditor.zoomBy", 1 / 1.2);
+        if (Session.ActiveTab is { } t) t.Zoom = zoom;
+    }
+
+    private async Task ZoomReset()
+    {
+        zoom = await JS.InvokeAsync<double>("window.c2aiEditor.resetZoom");
+        if (Session.ActiveTab is { } t)
+        {
+            t.Zoom = zoom;
+            t.ScrollXRatio = null;
+            t.ScrollYRatio = null;
+        }
+    }
+
+    [JSInvokable]
+    public Task OnZoomChanged(double z)
+    {
+        zoom = z;
+        if (Session.ActiveTab is { } t) t.Zoom = z;
+        return InvokeAsync(StateHasChanged);
+    }
+
+    // ---- ハンドツール / パン（要望: 拡大時に画面内を移動）----
+    private async Task ToggleHand()
+    {
+        handTool = !handTool;
+        await JS.InvokeVoidAsync("window.c2aiEditor.setHandMode", handTool);
+    }
+
+    // JS から「スクロール可能（=拡大ではみ出している）」状態の変化を受け取り、Hand ボタンの有効/無効を更新する。
+    [JSInvokable]
+    public Task OnScrollableChanged(bool scrollable)
+    {
+        canPan = scrollable;
+        if (!canPan && handTool)
+        {
+            handTool = false;
+            _ = JS.InvokeVoidAsync("window.c2aiEditor.setHandMode", false);
+        }
+        return InvokeAsync(StateHasChanged);
+    }
+
+    // ---- JS からの pointer 通知（画素座標で受領） ----
+
+    [JSInvokable]
+    public async Task OnRightClick(double px, double py, bool shift)
+    {
+        if (layerActive)
+            return;
+        if (textEditing)
+            await CommitText();
+
+        var hit = _doc.HitTest(px, py);
+        if (hit is null)
+        {
+            if (!shift && tool == EditorTool.Select && HasSelection)
+            {
+                await ClearSelectionAsync();
+                StateHasChanged();
+            }
+            return;
+        }
+
+        // 描画ツールやハンドツール使用中でも、注釈上を右クリックしたら選択ツールへ切り替えて選択する。
+        if (handTool)
+        {
+            handTool = false;
+            try { await JS.InvokeVoidAsync("window.c2aiEditor.setHandMode", false); } catch { }
+        }
+        if (tool != EditorTool.Select)
+        {
+            tool = EditorTool.Select;
+            pendingCrop = null;
+            _emojiHideCts?.Cancel();
+            showEmojiPicker = false;
+            ClearStatus();
+        }
+
+        _resizingSelection = false;
+        _resizeHandle = -1;
+        _resizeBefore = null;
+        _movingSelection = false;
+        _moveBeforeList = null;
+        _pendingNarrowSelectId = null;
+
+        if (shift)
+        {
+            if (!selectedIds.Remove(hit.Id))
+                selectedIds.Add(hit.Id);
+        }
+        else
+        {
+            selectedIds.Clear();
+            selectedIds.Add(hit.Id);
+        }
+
+        SyncSelectionRotationFromPrimary();
+        await RenderSelectionBoxesAsync();
+        StateHasChanged();
+    }
+
+    [JSInvokable]
+    public async Task OnPointerDown(double px, double py, bool shift)
+    {
+        if (textEditing)
+            return;
+
+        switch (tool)
+        {
+            case EditorTool.Select:
+                await SelectAt(px, py, shift);
+                return;
+
+            case EditorTool.Step:
+                // 既存テキストの上をクリックしたら、スタンプではなく再編集を開く（レビュー指摘F）。
+                if (_doc.HitTest(px, py) is TextAnnotation stepHitText)
+                {
+                    await BeginTextReEdit(stepHitText);
+                    return;
+                }
+                var step = new StepAnnotation
+                {
+                    Center = new Point(px, py),
+                    Radius = stepRadius,
+                    CircleColor = stepCircleColor,
+                    TextColor = stepTextColor,
+                    StrokeColor = stepCircleColor,
+                    StrokeWidth = 0,
+                };
+                _history.Push(new AddStepCommand(step), _doc);
+                await RenderAllAsync();
+                UpdateState();
+                return;
+
+            case EditorTool.Text:
+                // 既存テキストの上をクリックしたら、新規入力ではなく再編集を開く（レビュー指摘D）。
+                if (_doc.HitTest(px, py) is TextAnnotation textHitText)
+                {
+                    await BeginTextReEdit(textHitText);
+                    return;
+                }
+                await BeginTextInput(px, py);
+                return;
+
+            case EditorTool.Emoji:
+                // 既存テキストの上をクリックしたら、スタンプではなく再編集を開く（レビュー指摘F）。
+                if (_doc.HitTest(px, py) is TextAnnotation emojiHitText)
+                {
+                    await BeginTextReEdit(emojiHitText);
+                    return;
+                }
+                var emoji = new EmojiAnnotation
+                {
+                    Emoji = selectedEmoji,
+                    Center = new Point(px, py),
+                    SizePx = emojiSize,
+                };
+                _history.Push(new AddAnnotationCommand(emoji), _doc);
+                await RenderAllAsync();
+                UpdateState();
+                return;
+
+            default:
+                _dragging = true;
+                _dragStartX = px;
+                _dragStartY = py;
+                _previewAnn = CreateAnnotation(px, py, px, py);
+                if (tool == EditorTool.Freehand)
+                {
+                    _freehand = (FreehandAnnotation)_previewAnn!;
+                    _freehand.Points.Add(new Point(px, py));
+                }
+                else if (tool == EditorTool.FreehandHighlight)
+                {
+                    _freehandHl = (FreehandHighlightAnnotation)_previewAnn!;
+                    _freehandHl.Points.Add(new Point(px, py));
+                }
+                return;
+        }
+    }
+
+    [JSInvokable]
+    public async Task OnPointerMove(double px, double py, bool shift)
+    {
+        // 四隅ハンドルのドラッグで全注釈オブジェクトをリサイズ（対角の角を固定。単一選択時のみ）。
+        // 毎回 _resizeBefore スナップショットから再計算し、0 幅/高さ通過時の潰れや誤差蓄積を防ぐ。
+        if (tool == EditorTool.Select && _resizingSelection && SingleSelectedId is { } resizeId)
+        {
+            var resizeTarget = _doc.FindById(resizeId);
+            if (resizeTarget is not null && _resizeBefore?.Id == resizeTarget.Id)
+            {
+                var updated = ResizeHelper.ResizeFromSnapshot(_resizeBefore, _resizeStartBounds, _resizeHandle, px, py);
+                if (updated is TextAnnotation textAnn)
+                {
+                    var measured = await MeasureTextWidthAsync(textAnn.Text, textAnn.FontSizePx, textAnn.FontFamily);
+                    if (!_resizingSelection || _resizeBefore?.Id != resizeId)
+                        return;
+                    textAnn.MeasuredWidth = measured;
+                    ResizeHelper.AlignTextOriginToAnchor(textAnn, _resizeStartBounds, _resizeHandle, px, py);
+                }
+
+                var current = _doc.FindById(resizeId);
+                if (current is not null)
+                {
+                    var idx = _doc.Annotations.IndexOf(current);
+                    if (idx >= 0)
+                        _doc.Annotations[idx] = updated;
+                }
+                await RenderAllAsync();
+                await RenderSelectionBoxesAsync();
+            }
+            return;
+        }
+
+        // 選択ツールでの移動（単一・複数選択どちらもまとめて移動）。
+        if (tool == EditorTool.Select && _movingSelection && HasSelection)
+        {
+            // ダブルクリック時の数px のジッタで意図せず移動しないよう、開始にデッドゾーンを設ける（レビュー指摘E）。
+            if (!_moveArmed)
+            {
+                if (Math.Abs(px - _lastX) < MoveDeadZonePx && Math.Abs(py - _lastY) < MoveDeadZonePx)
+                    return;
+                _moveArmed = true;
+                _pendingNarrowSelectId = null;
+            }
+            var dx = px - _lastX;
+            var dy = py - _lastY;
+            var movedAny = false;
+            foreach (var id in selectedIds)
+            {
+                if (_doc.FindById(id) is { } target)
+                {
+                    target.Translate(dx, dy);
+                    movedAny = true;
+                }
+            }
+            if (movedAny)
+            {
+                _lastX = px;
+                _lastY = py;
+                await RenderAllAsync();
+                await RenderSelectionBoxesAsync();
+            }
+            return;
+        }
+
+        if (!_dragging || _previewAnn is null)
+            return;
+
+        if (tool == EditorTool.Freehand && _freehand is not null)
+        {
+            var last = _freehand.Points[^1];
+            if ((px - last.X) * (px - last.X) + (py - last.Y) * (py - last.Y) >= 4)
+                _freehand.Points.Add(new Point(px, py));
+        }
+        else if (tool == EditorTool.FreehandHighlight && _freehandHl is not null)
+        {
+            var last = _freehandHl.Points[^1];
+            if ((px - last.X) * (px - last.X) + (py - last.Y) * (py - last.Y) >= 4)
+                _freehandHl.Points.Add(new Point(px, py));
+        }
+        else if (tool == EditorTool.Crop)
+        {
+            pendingCrop = new BoundingBox(_dragStartX, _dragStartY, px - _dragStartX, py - _dragStartY);
+            await JS.InvokeVoidAsync("window.c2aiEditor.renderCropPreview", ToBox(pendingCrop.Value));
+            return;
+        }
+        else
+        {
+            UpdatePreviewGeometry(px, py, shift);
+        }
+        await RenderOverlayAsync(_previewAnn);
+    }
+
+    [JSInvokable]
+    public async Task OnPointerUp(double px, double py, bool shift)
+    {
+        // SelectAt の JS await 中に本メソッドが先行処理された事を検出するための世代カウンタ（レビュー指摘A）。
+        _pointerSeq++;
+
+        // 選択ツールの移動確定。
+        if (tool == EditorTool.Select)
+        {
+            // 要望2: リサイズ確定（1 コマンドとして履歴へ積み、Undo 可能に）。
+            if (_resizingSelection)
+            {
+                if (SingleSelectedId is { } resizeId && _resizeBefore is not null)
+                {
+                    var resized = _doc.FindById(resizeId);
+                    if (resized is not null && resized.Id == _resizeBefore.Id)
+                    {
+                        if (!SameBounds(_resizeBefore, resized))
+                        {
+                            _history.Push(new ModifyAnnotationCommand(_resizeBefore, resized.Clone()), _doc);
+                            UpdateState();
+                        }
+                        await RenderSelectionBoxesAsync();
+                    }
+                }
+                _resizingSelection = false;
+                _resizeHandle = -1;
+                _resizeBefore = null;
+                return;
+            }
+
+            if (_movingSelection && HasSelection && _moveBeforeList is { Count: > 0 })
+            {
+                if (_moveArmed)
+                {
+                    var cmds = new List<IEditorCommand>();
+                    foreach (var before in _moveBeforeList)
+                    {
+                        var current = _doc.FindById(before.Id);
+                        if (current is not null && !SamePosition(before, current))
+                            cmds.Add(new ModifyAnnotationCommand(before, current.Clone()));
+                    }
+                    if (cmds.Count == 1)
+                    {
+                        _history.Push(cmds[0], _doc);
+                        UpdateState();
+                    }
+                    else if (cmds.Count > 1)
+                    {
+                        _history.Push(new CompositeCommand(cmds, "複数移動"), _doc);
+                        UpdateState();
+                    }
+                }
+                else if (_pendingNarrowSelectId is { } narrowId && selectedIds.Contains(narrowId))
+                {
+                    selectedIds.Clear();
+                    selectedIds.Add(narrowId);
+                    SyncSelectionRotationFromPrimary();
+                    StateHasChanged();
+                }
+
+                await RenderSelectionBoxesAsync();
+            }
+            _movingSelection = false;
+            _moveBeforeList = null;
+            _pendingNarrowSelectId = null;
+            return;
+        }
+
+        if (!_dragging || _previewAnn is null)
+            return;
+
+        _dragging = false;
+
+        if (tool == EditorTool.Crop)
+        {
+            _previewAnn = null;
+            UpdateState();
+            return;
+        }
+
+        var ann = _previewAnn;
+        _previewAnn = null;
+        _freehand = null;
+        _freehandHl = null;
+
+        if (!IsAnnotationValid(ann))
+        {
+            await ClearOverlayAsync();
+            return;
+        }
+
+        _history.Push(new AddAnnotationCommand(ann), _doc);
+        await RenderAllAsync();
+        UpdateState();
+    }
+
+    // ---- 選択・移動（単一・複数選択対応） ----
+
+    private List<Annotation> GetSelectedAnnotations()
+    {
+        var list = new List<Annotation>(selectedIds.Count);
+        for (var i = selectedIds.Count - 1; i >= 0; i--)
+        {
+            if (_doc.FindById(selectedIds[i]) is null)
+                selectedIds.RemoveAt(i);
+        }
+        foreach (var id in selectedIds)
+        {
+            if (_doc.FindById(id) is { } ann)
+                list.Add(ann);
+        }
+        return list;
+    }
+
+    private void SyncSelectionRotationFromPrimary()
+    {
+        var anns = GetSelectedAnnotations();
+        selectionRotation = anns.Count > 0 ? anns[^1].Rotation : 0;
+    }
+
+    private async Task RenderSelectionBoxesAsync()
+    {
+        var anns = GetSelectedAnnotations();
+        if (anns.Count == 0)
+        {
+            await ClearOverlayAsync();
+            return;
+        }
+        var boxes = anns.Select(a => ToBox(a.Bounds)).ToArray();
+        await JS.InvokeVoidAsync("window.c2aiEditor.renderSelections", (object)boxes);
+    }
+
+    private async Task SelectAt(double px, double py, bool shift)
+    {
+        // 新しいジェスチャの開始: 前回の stale なリサイズ状態を必ず掃除する（レビュー指摘A）。
+        _resizingSelection = false;
+        _resizeHandle = -1;
+        _resizeBefore = null;
+        _pendingNarrowSelectId = null;
+
+        // 単一選択中の全注釈オブジェクトに対して、四隅リサイズハンドルの当たり判定を行う（枠の外側でも掴めるよう先に見る）。
+        if (!shift && SingleSelectedId is { } singleId && _doc.FindById(singleId) is { } sel)
+        {
+            var seq = _pointerSeq;
+            var handle = await HitResizeHandleAsync(sel.Bounds, px, py);
+            // JS await 中に pointerup が先行処理されていたら、このジェスチャは既に終了している
+            // （素早いタップ）。リサイズ状態を立てると「押していないのにリサイズ中」が残るため中断する。
+            if (seq != _pointerSeq)
+                return;
+            if (handle >= 0)
+            {
+                _resizingSelection = true;
+                _resizeHandle = handle;
+                _resizeBefore = sel.Clone();
+                _resizeStartBounds = sel.Bounds;
+                return;
+            }
+        }
+
+        var hit = _doc.HitTest(px, py);
+        if (hit is null)
+        {
+            if (!shift)
+            {
+                await ClearSelectionAsync();
+                StateHasChanged();
+            }
+            return;
+        }
+
+        if (shift)
+        {
+            if (selectedIds.Remove(hit.Id))
+            {
+                _movingSelection = false;
+                _moveBeforeList = null;
+            }
+            else
+            {
+                selectedIds.Add(hit.Id);
+                _moveBeforeList = GetSelectedAnnotations().Select(a => a.Clone()).ToList();
+                _movingSelection = true;
+                _moveArmed = false;
+                _lastX = px;
+                _lastY = py;
+            }
+        }
+        else
+        {
+            if (selectedIds.Count > 1 && selectedIds.Contains(hit.Id))
+            {
+                // 複数選択済みの要素をドラッグする場合はグループ移動、クリックのみで離した場合は単一選択へ絞る。
+                _pendingNarrowSelectId = hit.Id;
+            }
+            else
+            {
+                selectedIds.Clear();
+                selectedIds.Add(hit.Id);
+            }
+            _moveBeforeList = GetSelectedAnnotations().Select(a => a.Clone()).ToList();
+            _movingSelection = true;
+            _moveArmed = false;
+            _lastX = px;
+            _lastY = py;
+        }
+
+        SyncSelectionRotationFromPrimary();
+        await RenderSelectionBoxesAsync();
+        StateHasChanged();
+    }
+
+    private async Task ClearSelectionAsync()
+    {
+        selectedIds.Clear();
+        _moveBeforeList = null;
+        _pendingNarrowSelectId = null;
+        _movingSelection = false;
+        _rotateBeforeList = null;
+        _resizingSelection = false;
+        _resizeHandle = -1;
+        _resizeBefore = null;
+        await ClearOverlayAsync();
+    }
+
+    // ---- リサイズ（選択中の全注釈オブジェクトを四隅ハンドルでサイズ変更）----
+
+    // (px,py) が選択枠の四隅ハンドル上にあるか（0=左上 1=右上 2=左下 3=右下、-1=非ヒット）。
+    // 表示倍率に合わせ、CSS 約 12px 相当の許容量で判定する（縮小表示でも掴みやすく）。
+    private async Task<int> HitResizeHandleAsync(BoundingBox bounds, double px, double py)
+    {
+        var scale = 1.0;
+        try
+        {
+            var disp = await JS.InvokeAsync<DisplayPoint>("window.c2aiEditor.toDisplay", 0d, 0d);
+            if (disp.Scale > 0)
+                scale = disp.Scale;
+        }
+        catch { }
+        return ResizeHelper.HitCornerHandle(bounds, px, py, scale);
+    }
+
+    // ---- 回転（要望2: 選択オブジェクトを回転。単一・複数対応）----
+
+    private static double NormalizeAngle(double deg)
+    {
+        deg %= 360;
+        if (deg > 180) deg -= 360;
+        if (deg < -180) deg += 360;
+        return deg;
+    }
+
+    // スライダのドラッグ中: 開始前状態を控えてからライブで回転＋再描画（履歴は積まない）。
+    private async Task OnRotationInput(ChangeEventArgs e)
+    {
+        if (!HasSelection || !double.TryParse(e.Value?.ToString(), out var deg))
+            return;
+        var targets = GetSelectedAnnotations();
+        if (targets.Count == 0)
+            return;
+
+        if (_rotateBeforeList is null)
+        {
+            _rotateBeforeList = targets.Select(a => a.Clone()).ToList();
+            _rotateBaseDeg = selectionRotation;
+        }
+
+        if (targets.Count == 1)
+        {
+            targets[0].Rotation = deg;
+        }
+        else
+        {
+            var delta = deg - _rotateBaseDeg;
+            foreach (var before in _rotateBeforeList)
+            {
+                if (_doc.FindById(before.Id) is { } t)
+                    t.Rotation = NormalizeAngle(before.Rotation + delta);
+            }
+        }
+        selectionRotation = deg;
+        await RenderAllAsync();
+        await RenderSelectionBoxesAsync();
+    }
+
+    // スライダ確定（release）: 1 回だけ履歴へ積む（Undo 単位）。
+    private void OnRotationChange(ChangeEventArgs e)
+    {
+        if (_rotateBeforeList is null || !HasSelection)
+            return;
+        var cmds = new List<IEditorCommand>();
+        foreach (var before in _rotateBeforeList)
+        {
+            var current = _doc.FindById(before.Id);
+            if (current is not null && Math.Abs(current.Rotation - before.Rotation) >= 0.01)
+                cmds.Add(new ModifyAnnotationCommand(before, current.Clone()));
+        }
+        if (cmds.Count == 1)
+        {
+            _history.Push(cmds[0], _doc);
+            UpdateState();
+        }
+        else if (cmds.Count > 1)
+        {
+            _history.Push(new CompositeCommand(cmds, "複数回転"), _doc);
+            UpdateState();
+        }
+        _rotateBeforeList = null;
+    }
+
+    // 90°ボタン/0°ボタン: 1 操作 = 1 履歴。
+    private Task ApplyRotationDelta(double delta) => ApplyRotationOneShot(delta, reset: false);
+
+    private Task ResetRotation() => ApplyRotationOneShot(0, reset: true);
+
+    private async Task ApplyRotationOneShot(double deltaOrZero, bool reset)
+    {
+        var targets = GetSelectedAnnotations();
+        if (targets.Count == 0)
+            return;
+
+        var cmds = new List<IEditorCommand>();
+        foreach (var target in targets)
+        {
+            var before = target.Clone();
+            var nextDeg = reset ? 0 : NormalizeAngle(target.Rotation + deltaOrZero);
+            target.Rotation = nextDeg;
+            if (Math.Abs(target.Rotation - before.Rotation) >= 0.01)
+                cmds.Add(new ModifyAnnotationCommand(before, target.Clone()));
+        }
+        selectionRotation = reset ? 0 : NormalizeAngle(selectionRotation + deltaOrZero);
+
+        await RenderAllAsync();
+        await RenderSelectionBoxesAsync();
+        if (cmds.Count == 1)
+        {
+            _history.Push(cmds[0], _doc);
+            UpdateState();
+        }
+        else if (cmds.Count > 1)
+        {
+            _history.Push(new CompositeCommand(cmds, "複数回転"), _doc);
+            UpdateState();
+        }
+    }
+
+    private async Task DeleteSelected()
+    {
+        var targets = GetSelectedAnnotations();
+        if (targets.Count == 0)
+            return;
+
+        // 逆順または元順で削除コマンドを構築し、1 回の Undo で全復元できるようにする。
+        var cmds = targets.Select(t => (IEditorCommand)new RemoveAnnotationCommand(t)).ToList();
+        if (cmds.Count == 1)
+            _history.Push(cmds[0], _doc);
+        else
+            _history.Push(new CompositeCommand(cmds, "複数削除"), _doc);
+
+        await ClearSelectionAsync();
+        await RenderAllAsync();
+        UpdateState();
+    }
+
+    // ルート要素のキー操作: Undo/Redo ショートカット、Delete/Backspace で選択注釈削除（テキスト編集中は無効）。
+    private async Task OnRootKeyDown(KeyboardEventArgs e)
+    {
+        if (pendingCloseTabId is not null)
+        {
+            if (e.Key == "Escape")
+                CancelCloseTab();
+            return;
+        }
+        if (renamingTabId is not null || textEditing)
+            return;
+
+        // 要望1: ⌘Z/Ctrl+Z = 元に戻す、⌘Y/Ctrl+Y（および ⌘⇧Z）= やり直す。レイヤー編集中は無効。
+        if ((e.MetaKey || e.CtrlKey) && !layerActive)
+        {
+            var k = e.Key.ToLowerInvariant();
+            if (k == "z" && !e.ShiftKey)
+            {
+                if (canUndo)
+                    await Undo();
+                return;
+            }
+            if (k == "y" || (k == "z" && e.ShiftKey))
+            {
+                if (canRedo)
+                    await Redo();
+                return;
+            }
+        }
+
+        if (tool == EditorTool.Select && HasSelection
+            && (e.Key == "Delete" || e.Key == "Backspace"))
+        {
+            await DeleteSelected();
+        }
+    }
+
+    private static bool SamePosition(Annotation a, Annotation b)
+    {
+        var ba = a.Bounds;
+        var bb = b.Bounds;
+        return Math.Abs(ba.X - bb.X) < 0.5 && Math.Abs(ba.Y - bb.Y) < 0.5;
+    }
+
+    // 位置に加えサイズも比較する（要望2: リサイズの無変更判定）。
+    private static bool SameBounds(Annotation a, Annotation b)
+    {
+        var ba = a.Bounds;
+        var bb = b.Bounds;
+        return Math.Abs(ba.X - bb.X) < 0.5 && Math.Abs(ba.Y - bb.Y) < 0.5
+            && Math.Abs(ba.W - bb.W) < 0.5 && Math.Abs(ba.H - bb.H) < 0.5;
+    }
+
+    // 要望3: 選択中の注釈を最前面（描画順の末尾）へ移動する（複数選択時は元の相対順を維持・Undo 可）。
+    private async Task BringToFront()
+    {
+        if (!HasSelection || _doc.Annotations.Count == 0)
+            return;
+        var ordered = _doc.Annotations.Where(a => selectedIds.Contains(a.Id)).ToList();
+        if (ordered.Count == 0)
+            return;
+        if (ordered.Count == 1 && _doc.Annotations[^1].Id == ordered[0].Id)
+            return; // 既に最前面。
+
+        var cmds = ordered.Select(a => (IEditorCommand)new BringToFrontCommand(a)).ToList();
+        if (cmds.Count == 1)
+            _history.Push(cmds[0], _doc);
+        else
+            _history.Push(new CompositeCommand(cmds, "複数を最前面へ移動"), _doc);
+
+        await RenderAllAsync();
+        await RenderSelectionBoxesAsync();
+        UpdateState();
+    }
+
+    private Annotation CreateAnnotation(double x0, double y0, double x1, double y1)
+    {
+        switch (tool)
+        {
+            case EditorTool.Rectangle:
+                return new RectangleAnnotation { Box = new BoundingBox(x0, y0, x1 - x0, y1 - y0), StrokeColor = strokeColor, StrokeWidth = strokeWidth, FillColor = useFill ? strokeColor : null };
+            case EditorTool.Ellipse:
+                return new EllipseAnnotation { Box = new BoundingBox(x0, y0, x1 - x0, y1 - y0), StrokeColor = strokeColor, StrokeWidth = strokeWidth, FillColor = useFill ? strokeColor : null };
+            case EditorTool.Line:
+                return new LineAnnotation { Start = new Point(x0, y0), End = new Point(x1, y1), StrokeColor = strokeColor, StrokeWidth = strokeWidth };
+            case EditorTool.Arrow:
+                return new ArrowAnnotation { Start = new Point(x0, y0), End = new Point(x1, y1), StrokeColor = strokeColor, StrokeWidth = strokeWidth, Heads = arrowHeads, HeadStyle = arrowHeadStyle };
+            case EditorTool.Freehand:
+                return new FreehandAnnotation { StrokeColor = strokeColor, StrokeWidth = strokeWidth };
+            case EditorTool.FreehandHighlight:
+                return new FreehandHighlightAnnotation { HighlightColor = highlightColor, StrokeWidth = highlightWidth, Alpha = highlightAlpha, Rainbow = highlightRainbow };
+            case EditorTool.Highlight:
+                return new HighlightAnnotation { Box = new BoundingBox(x0, y0, x1 - x0, y1 - y0), HighlightColor = highlightColor, Alpha = highlightAlpha };
+            case EditorTool.Mosaic:
+                return new MosaicAnnotation { Box = new BoundingBox(x0, y0, x1 - x0, y1 - y0), PixelSize = mosaicPixel };
+            case EditorTool.Crop:
+                return new RectangleAnnotation { Box = new BoundingBox(x0, y0, x1 - x0, y1 - y0) };
+            default:
+                return new RectangleAnnotation { Box = new BoundingBox(x0, y0, x1 - x0, y1 - y0), StrokeColor = strokeColor, StrokeWidth = strokeWidth };
+        }
+    }
+
+    private void UpdatePreviewGeometry(double px, double py, bool shift)
+    {
+        switch (_previewAnn)
+        {
+            // Shift: 矩形/楕円は正方形/真円に。
+            case RectangleAnnotation r:
+                r.Box = DragBox(px, py, square: shift);
+                break;
+            case EllipseAnnotation e:
+                e.Box = DragBox(px, py, square: shift);
+                break;
+            // Shift: 線/矢印は水平・垂直にスナップ。
+            case ArrowAnnotation a:
+                a.End = ConstrainLineEnd(px, py, straight: shift);
+                break;
+            case LineAnnotation l:
+                l.End = ConstrainLineEnd(px, py, straight: shift);
+                break;
+            case HighlightAnnotation h:
+                h.Box = new BoundingBox(_dragStartX, _dragStartY, px - _dragStartX, py - _dragStartY);
+                break;
+            case MosaicAnnotation m:
+                m.Box = new BoundingBox(_dragStartX, _dragStartY, px - _dragStartX, py - _dragStartY);
+                break;
+        }
+    }
+
+    // ドラッグ開始点から (px,py) までの矩形。square=true で正方形/真円（長辺に合わせる）。
+    private BoundingBox DragBox(double px, double py, bool square)
+    {
+        var dx = px - _dragStartX;
+        var dy = py - _dragStartY;
+        if (square)
+        {
+            var side = Math.Max(Math.Abs(dx), Math.Abs(dy));
+            dx = side * (dx < 0 ? -1 : 1);
+            dy = side * (dy < 0 ? -1 : 1);
+        }
+        return new BoundingBox(_dragStartX, _dragStartY, dx, dy);
+    }
+
+    // straight=true で、開始点から見て水平・垂直のうち変位が大きい方向へスナップする。
+    private Point ConstrainLineEnd(double px, double py, bool straight)
+    {
+        if (!straight)
+            return new Point(px, py);
+        return Math.Abs(px - _dragStartX) >= Math.Abs(py - _dragStartY)
+            ? new Point(px, _dragStartY)   // 水平
+            : new Point(_dragStartX, py);  // 垂直
+    }
+
+    private static bool IsAnnotationValid(Annotation ann)
+    {
+        var b = ann.Bounds;
+        return ann switch
+        {
+            LineAnnotation => b.W >= 3 || b.H >= 3,
+            FreehandAnnotation f => f.Points.Count >= 2,
+            FreehandHighlightAnnotation fh => fh.Points.Count >= 2,
+            _ => b.W >= 3 && b.H >= 3,
+        };
+    }
+
+    // ---- テキスト入力オーバーレイ ----
+
+    // 要望1: ダブルクリックで確定済みテキスト注釈を再編集する（どのツールからでも可）。
+    [JSInvokable]
+    public async Task OnCanvasDoubleClick(double px, double py)
+    {
+        if (textEditing || layerActive)
+            return;
+        if (_doc.HitTest(px, py) is not TextAnnotation t)
+            return;
+        await BeginTextReEdit(t);
+    }
+
+    private async Task BeginTextReEdit(TextAnnotation t)
+    {
+        await ClearSelectionAsync();
+        // 対象のスタイルをツール状態へ読み込み、テキストツールへ切替（編集中もプロパティバーで変更できる）。
+        tool = EditorTool.Text;
+        pendingCrop = null;
+        strokeColor = t.StrokeColor;
+        fontSize = Math.Clamp((int)Math.Round(t.FontSizePx), 10, 96);
+        textFont = t.FontFamily;
+        textBgEnabled = t.FillColor is not null;
+        if (t.FillColor is not null)
+            textBgColor = t.FillColor;
+
+        _editingTextId = t.Id;
+        _textPxX = t.Origin.X;
+        _textPxY = t.Origin.Y;
+        textInput = t.Text;
+        _textMeasuredPxWidth = t.MeasuredWidth;
+        _textMeasuredText = t.Text;
+        _textMeasuredFontSize = fontSize;
+        _textMeasuredFontFamily = textFont;
+        _textFocusPending = true;
+        // 編集中は元の描画を隠す（textarea と二重表示になるため）。
+        await RenderAllAsync();
+        try
+        {
+            var disp = await JS.InvokeAsync<DisplayPoint>("window.c2aiEditor.toDisplay", t.Origin.X, t.Origin.Y);
+            _textDispX = disp.X;
+            _textDispY = disp.Y;
+            _displayScale = disp.Scale > 0 ? disp.Scale : 1.0;
+        }
+        catch
+        {
+            _textDispX = t.Origin.X;
+            _textDispY = t.Origin.Y;
+            _displayScale = 1.0;
+        }
+        textEditing = true;
+        ClearStatus();
+        StateHasChanged();
+    }
+
+    private async Task BeginTextInput(double px, double py)
+    {
+        _textPxX = px;
+        _textPxY = py;
+        textInput = "";
+        _textMeasuredPxWidth = 0;
+        _textMeasuredText = "";
+        _textMeasuredFontSize = fontSize;
+        _textMeasuredFontFamily = textFont;
+        _textFocusPending = true;
+        try
+        {
+            var disp = await JS.InvokeAsync<DisplayPoint>("window.c2aiEditor.toDisplay", px, py);
+            _textDispX = disp.X;
+            _textDispY = disp.Y;
+            _displayScale = disp.Scale > 0 ? disp.Scale : 1.0;
+        }
+        catch
+        {
+            _textDispX = px;
+            _textDispY = py;
+            _displayScale = 1.0;
+        }
+        textEditing = true;
+        StateHasChanged();
+    }
+
+    private async Task OnTextKeyDown(KeyboardEventArgs e)
+    {
+        if (e.Key == "Escape")
+        {
+            textEditing = false;
+            textInput = "";
+            var wasReEditing = _editingTextId is not null;
+            _editingTextId = null;
+            if (wasReEditing)
+                await RenderAllAsync(); // 再編集の取消: 隠していた元テキストを再表示する（要望1）。
+            StateHasChanged();
+        }
+        else if (e.Key == "Enter" && (e.CtrlKey || e.MetaKey))
+        {
+            await CommitText();
+        }
+    }
+
+    private async Task CommitText()
+    {
+        if (!textEditing)
+            return;
+        textEditing = false;
+        var text = textInput;
+        textInput = "";
+        var editingId = _editingTextId;
+        _editingTextId = null;
+
+        // 要望1: 確定済みテキストの再編集。空で確定したら削除（いずれも Undo 可）。
+        if (editingId is { } id)
+        {
+            if (_doc.FindById(id) is not TextAnnotation existing)
+            {
+                StateHasChanged();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                _history.Push(new RemoveAnnotationCommand(existing), _doc);
+            }
+            else if (existing.Text == text
+                && existing.StrokeColor == strokeColor
+                && Math.Abs(existing.FontSizePx - fontSize) < 0.01
+                && existing.FontFamily == textFont
+                && existing.FillColor == (textBgEnabled ? textBgColor : null))
+            {
+                // 無変更なら no-op コマンドを履歴に積まない（Undo が空振りしないように・レビュー指摘F）。
+            }
+            else
+            {
+                var before = existing.Clone();
+                existing.Text = text;
+                existing.StrokeColor = strokeColor;
+                existing.FontSizePx = fontSize;
+                existing.FontFamily = textFont;
+                existing.FillColor = textBgEnabled ? textBgColor : null;
+                existing.MeasuredWidth = await MeasureTextWidthAsync(text);
+                _history.Push(new ModifyAnnotationCommand(before, existing.Clone()), _doc);
+            }
+            await RenderAllAsync();
+            UpdateState();
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            StateHasChanged();
+            return;
+        }
+
+        var ann = new TextAnnotation
+        {
+            Origin = new Point(_textPxX, _textPxY),
+            Text = text,
+            FontSizePx = fontSize,
+            StrokeColor = strokeColor,
+            FontFamily = textFont,                          // 要望5: フォント
+            FillColor = textBgEnabled ? textBgColor : null, // 要望4: 背景色
+        };
+        ann.MeasuredWidth = await MeasureTextWidthAsync(text);
+
+        _history.Push(new AddAnnotationCommand(ann), _doc);
+        await RenderAllAsync();
+        UpdateState();
+    }
+
+    // テキスト幅を JS の measureText で計測する（失敗時は 0 = コア側の概算にフォールバック）。
+    private Task<double> MeasureTextWidthAsync(string text)
+        => MeasureTextWidthAsync(text, fontSize, textFont);
+
+    private async Task<double> MeasureTextWidthAsync(string text, double sizePx, string family)
+    {
+        try
+        {
+            return await JS.InvokeAsync<double>(
+                "window.c2aiEditor.measureText", text, sizePx, family);
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+
+    // ---- トリミング ----
+
+    private async Task ConfirmCrop()
+    {
+        if (pendingCrop is null)
+            return;
+        var box = pendingCrop.Value.Normalized();
+        if (box.W < 5 || box.H < 5)
+        {
+            SetStatus(L["Editor_Err_CropTooSmall"], isError: true);
+            return;
+        }
+        try
+        {
+            await RenderAllAsync();
+            var result = await JS.InvokeAsync<CropResult>("window.c2aiEditor.cropExport", ToBox(box));
+            await JS.InvokeVoidAsync("window.c2aiEditor.replaceBackground", result.Base64, result.Width, result.Height);
+
+            _doc.Annotations.Clear();
+            _doc.BackgroundPng = Convert.FromBase64String(result.Base64);
+            _doc.ImageWidth = result.Width;
+            _doc.ImageHeight = result.Height;
+            _history.Clear();
+            pendingCrop = null;
+            zoom = 1.0;
+            if (Session.ActiveTab is { } croppedTab)
+            {
+                croppedTab.Zoom = 1.0;
+                croppedTab.ScrollXRatio = null;
+                croppedTab.ScrollYRatio = null;
+            }
+            await JS.InvokeVoidAsync("window.c2aiEditor.renderAll", new { annotations = Array.Empty<object>() });
+            UpdateState();
+            SetStatus(L["Editor_Status_Cropped"], isError: false);
+        }
+        catch (Exception ex)
+        {
+            SetStatus(string.Format(L["Editor_Err_CropFailed"], ex.Message), isError: true);
+        }
+    }
+
+    private async Task CancelCrop()
+    {
+        pendingCrop = null;
+        await ClearOverlayAsync();
+        ClearStatus();
+    }
+
+    // ---- アクション ----
+
+    private async Task Undo()
+    {
+        await ClearSelectionAsync();
+        var prevBg = _doc.BackgroundPng;
+        _history.Undo(_doc);
+        if (!ReferenceEquals(prevBg, _doc.BackgroundPng) && _doc.BackgroundPng is { Length: > 0 } bg)
+        {
+            await JS.InvokeVoidAsync("window.c2aiEditor.replaceBackground", Convert.ToBase64String(bg), _doc.ImageWidth, _doc.ImageHeight);
+            zoom = 1.0;
+            if (Session.ActiveTab is { } t)
+            {
+                t.Zoom = 1.0;
+                t.ScrollXRatio = null;
+                t.ScrollYRatio = null;
+            }
+        }
+        await RenderAllAsync();
+        UpdateState();
+    }
+
+    private async Task Redo()
+    {
+        await ClearSelectionAsync();
+        var prevBg = _doc.BackgroundPng;
+        _history.Redo(_doc);
+        if (!ReferenceEquals(prevBg, _doc.BackgroundPng) && _doc.BackgroundPng is { Length: > 0 } bg)
+        {
+            await JS.InvokeVoidAsync("window.c2aiEditor.replaceBackground", Convert.ToBase64String(bg), _doc.ImageWidth, _doc.ImageHeight);
+            zoom = 1.0;
+            if (Session.ActiveTab is { } t)
+            {
+                t.Zoom = 1.0;
+                t.ScrollXRatio = null;
+                t.ScrollYRatio = null;
+            }
+        }
+        await RenderAllAsync();
+        UpdateState();
+    }
+
+    private async Task ClearAll()
+    {
+        await ClearSelectionAsync();
+        var snapshot = _doc.Annotations.ToList();
+        foreach (var ann in snapshot)
+            _history.Push(new RemoveAnnotationCommand(ann), _doc);
+        await RenderAllAsync();
+        UpdateState();
+    }
+
+    private async Task CopyToClipboard()
+    {
+        try
+        {
+            var png = await ExportPngAsync();
+            if (png is null)
+            {
+                SetStatus(L["Editor_Err_ExportFailed"], isError: true);
+                return;
+            }
+            var ok = await ImageClipboard.SetImageAsync(png);
+            SetStatus(ok ? L["Editor_Status_Copied"] : L["Editor_Err_CopyFailed"], isError: !ok);
+        }
+        catch (Exception ex)
+        {
+            SetStatus(string.Format(L["Editor_Err_CopyFailedEx"], ex.Message), isError: true);
+        }
+    }
+
+    // 「名前を付けて保存」ホバーで開く（🤖AI メニューと同じ方式）。
+    private void ShowSaveMenu()
+    {
+        if (layerActive)
+            return;
+        _saveHideCts?.Cancel();
+        _saveHideCts = null;
+        showSaveMenu = true;
+    }
+
+    // ボタンとメニューの境界を横切る間に閉じないよう、わずかに遅延させて閉じる。
+    private void HideSaveMenuSoon()
+    {
+        _saveHideCts?.Cancel();
+        var cts = new CancellationTokenSource();
+        _saveHideCts = cts;
+        _ = HideSaveMenuAfterDelayAsync(cts.Token);
+    }
+
+    private async Task HideSaveMenuAfterDelayAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(300, token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        if (!token.IsCancellationRequested)
+        {
+            showSaveMenu = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    // 「名前を付けて保存」: 編集結果を画像ファイルへ保存する。
+    // 書き出しは必ず ExportPngAsync() を通す（未確定テキストの確定・選択枠の除去がここに入っているため、
+    // window.c2aiEditor.exportPngBase64 を直接呼ぶと編集中テキストが欠落する）。
+    // 形式(PNG/JPEG)の選択はアプリ側のこのプルダウンで行い、実装へは defaultFormat として渡す。
+    // OS の保存パネルは形式ポップアップを必ずしも出せないため（macOS の NSSavePanel は showsContentTypes が
+    // macOS 15 以降・既定 OFF なので事実上出せない／Windows の FileSavePicker だけが FileTypeChoices で出せる）、
+    // OS 任せにすると Mac で JPEG を選べないという OS 差が出る。実際の変換は IImageFileSaver 実装の責務のまま。
+    // 多重クリック防止フラグは新設していない: OS の保存ダイアログはモーダルで WebView への入力を止めるため、
+    // 二重に開き得るのは「ダイアログが出るまでの数百 ms の連打」だけで、実害（上書き事故等）が無いと判断した。
+    private async Task SaveAs(ImageSaveFormat format)
+    {
+        showSaveMenu = false;
+        try
+        {
+            var png = await ExportPngAsync();
+            if (png is null || png.Length == 0)
+            {
+                SetStatus(L["Editor_Err_ExportFailed"], isError: true);
+                return;
+            }
+            // 拡張子は実装側が defaultFormat から補うため既定ファイル名には付けない（Web 版のダウンロード名と同じ命名規則）。
+            var name = $"capture-{DateTime.Now:yyyyMMdd-HHmmss}";
+            var path = await FileSaver.SaveImageAsync(png, name, format);
+            if (path is null)
+            {
+                // null はユーザーのキャンセル。エラーではないので何も出さず、直前のメッセージだけ消す。
+                ClearStatus();
+                return;
+            }
+            var savedName = Path.GetFileName(path);
+            if (Session.ActiveTab is { } savedTab && !string.IsNullOrWhiteSpace(savedName))
+                Session.RenameTab(savedTab.Id, savedName, isCustom: false);
+            SetStatus(L["Editor_Status_Saved"], isError: false);
+        }
+        catch (Exception ex)
+        {
+            // IImageFileSaver は失敗を例外で通知する契約。握り潰すと「保存したつもり」事故になるため必ず表示する。
+            SetStatus(string.Format(L["Editor_Err_SaveFailed"], ex.Message), isError: true);
+        }
+    }
+
+    // 要望3: 🤖AI ボタンにカーソルが乗ったら即プルダウンを開く（絵文字パネルと同じホバー方式）。
+    private void ShowAiMenu()
+    {
+        if (layerActive || aiBusy)
+            return;
+        _aiHideCts?.Cancel();
+        _aiHideCts = null;
+        showAiMenu = true;
+    }
+
+    // ボタンとメニューの境界を横切る間に閉じないよう、わずかに遅延させて閉じる。
+    private void HideAiMenuSoon()
+    {
+        _aiHideCts?.Cancel();
+        var cts = new CancellationTokenSource();
+        _aiHideCts = cts;
+        _ = HideAiMenuAfterDelayAsync(cts.Token);
+    }
+
+    private async Task HideAiMenuAfterDelayAsync(CancellationToken token)
+    {
+        try
+        {
+            await Task.Delay(300, token);
+        }
+        catch (TaskCanceledException)
+        {
+            return;
+        }
+        if (!token.IsCancellationRequested)
+        {
+            showAiMenu = false;
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+
+    private async Task SendToOcr()
+    {
+        showAiMenu = false;
+        try
+        {
+            var png = await ExportPngAsync();
+            if (png is null)
+            {
+                SetStatus(L["Editor_Err_ExportFailed"], isError: true);
+                return;
+            }
+            Session.LoadForOcr(png);
+            Nav.NavigateTo("/");
+        }
+        catch (Exception ex)
+        {
+            SetStatus(string.Format(L["Editor_Err_OcrHandoffFailed"], ex.Message), isError: true);
+        }
+    }
+
+    // 要望4: AIに詳しく分析し、Markdown をクリップボードへコピーする。
+    private async Task AnalyzeWithAi()
+    {
+        showAiMenu = false;
+        if (aiBusy)
+            return;
+        aiBusy = true;
+        using var cancellation = new CancellationTokenSource();
+        _aiAnalysisCts = cancellation;
+        try
+        {
+            var png = await ExportPngAsync();
+            if (png is null)
+            {
+                SetStatus(L["Editor_Err_ExportFailed"], isError: true);
+                return;
+            }
+            SetStatus(L["Editor_Status_AiAnalyzing"], isError: false);
+            var outcome = await Workflow.AnalyzeImageToClipboardAsync(png, OnAiStatus, cancellation.Token);
+            SetStatus(
+                outcome.Success ? L["Editor_Status_AiAnalyzed"] : outcome.ErrorMessage ?? L["Editor_Err_AiAnalyzeFailed"],
+                isError: !outcome.Success);
+        }
+        catch (OperationCanceledException) when (cancellation.IsCancellationRequested)
+        {
+        }
+        catch (Exception ex)
+        {
+            SetStatus(string.Format(L["Editor_Err_AiAnalyzeFailedEx"], ex.Message), isError: true);
+        }
+        finally
+        {
+            _aiAnalysisCts = null;
+            aiBusy = false;
+        }
+    }
+
+    private void OnAiStatus(string message) => InvokeAsync(() => SetStatus(message, isError: false));
+
+    // ---- 画像レイヤー（要望1/2） ----
+
+    // クリップボードの画像をレイヤーとして追加する。
+    private async Task AddClipboardImageLayer()
+    {
+        if (layerActive)
+            return;
+        // 入力/再編集中のテキストを確定してから開始（レイヤー焼き込みからの欠落防止・レビュー指摘B）。
+        if (textEditing)
+            await CommitText();
+        try
+        {
+            var png = await ImageClipboard.GetImageAsync();
+            if (png is null || png.Length == 0)
+            {
+                SetStatus(L["Editor_Err_NoClipboardImage"], isError: true);
+                return;
+            }
+            // 選択枠などを消してから開始。
+            await ClearSelectionAsync();
+            var base64 = Convert.ToBase64String(png);
+            await JS.InvokeVoidAsync("window.c2aiEditor.beginImageLayer", base64, eraseRadius);
+            layerActive = true;
+            layerMode = "transform";
+            ClearStatus();
+        }
+        catch (Exception ex)
+        {
+            SetStatus(string.Format(L["Editor_Err_LayerAddFailed"], ex.Message), isError: true);
+        }
+    }
+
+    private async Task SetLayerMode(string mode)
+    {
+        layerMode = mode;
+        await JS.InvokeVoidAsync("window.c2aiEditor.setLayerMode", mode, eraseRadius);
+    }
+
+    private async Task OnEraseRadiusChanged()
+        => await JS.InvokeVoidAsync("window.c2aiEditor.setLayerMode", layerMode, eraseRadius);
+
+    // レイヤーを背景へ焼き込み、ReplaceBackgroundCommand で確定（Undo 可）。
+    private async Task CommitLayer()
+    {
+        try
+        {
+            // 確定前に、現在の確定注釈を base に描いておく（背景＋注釈＋レイヤーをまとめて焼き込む）。
+            await RenderAllAsync();
+            var result = await JS.InvokeAsync<CropResult?>("window.c2aiEditor.commitImageLayer");
+            if (result is null)
+            {
+                layerActive = false;
+                return;
+            }
+            var newPng = Convert.FromBase64String(result.Base64);
+            // 背景＋注釈＋レイヤーを 1 枚に焼き込んだので、注釈はクリアして新背景へ統合する
+            // （clearAnnotations: true。Undo すれば背景も注釈も元へ戻る）。
+            _history.Push(new ReplaceBackgroundCommand(newPng, result.Width, result.Height, clearAnnotations: true), _doc);
+            // JS の背景画像を更新し、注釈なしで再描画（注釈は新背景に焼き込み済み）。
+            await JS.InvokeVoidAsync("window.c2aiEditor.replaceBackground", result.Base64, result.Width, result.Height);
+            if (Session.ActiveTab is { } layerTab)
+            {
+                zoom = await JS.InvokeAsync<double>("window.c2aiEditor.setZoom", layerTab.Zoom);
+                layerTab.Zoom = zoom;
+            }
+            await RenderAllAsync();
+            layerActive = false;
+            UpdateState();
+            SetStatus(L["Editor_Status_ImagePasted"], isError: false);
+        }
+        catch (Exception ex)
+        {
+            layerActive = false;
+            SetStatus(string.Format(L["Editor_Err_LayerCommitFailed"], ex.Message), isError: true);
+        }
+    }
+
+    private async Task CancelLayer()
+    {
+        try
+        {
+            await JS.InvokeVoidAsync("window.c2aiEditor.cancelImageLayer");
+        }
+        catch { }
+        layerActive = false;
+        ClearStatus();
+    }
+
+    private void GoHome() => Nav.NavigateTo("/");
+
+    // ---- JS 描画ブリッジ ----
+
+    private async Task RenderAllAsync()
+    {
+        // 再編集中のテキストは textarea と二重表示になるため描画から除外する（要望1）。
+        var model = new
+        {
+            annotations = _doc.Annotations
+                .Where(a => _editingTextId is null || a.Id != _editingTextId.Value)
+                .Select(ToJsAnnotation).ToArray()
+        };
+        await JS.InvokeVoidAsync("window.c2aiEditor.renderAll", model);
+    }
+
+    private async Task RenderOverlayAsync(Annotation ann)
+        => await JS.InvokeVoidAsync("window.c2aiEditor.renderOverlay", ToJsAnnotation(ann));
+
+    private async Task ClearOverlayAsync()
+        => await JS.InvokeVoidAsync("window.c2aiEditor.clearOverlay");
+
+    private async Task<byte[]?> ExportPngAsync()
+    {
+        // 再編集/入力中のテキストを確定してから書き出す。確定しないと _editingTextId の除外描画により
+        // 確定済みテキストが出力 PNG から欠落する（レビュー指摘B。SetTool と同じ扱い）。
+        if (textEditing)
+            await CommitText();
+        await ClearSelectionAsync(); // 選択枠を書き出しに含めない
+        await RenderAllAsync();
+        var base64 = await JS.InvokeAsync<string>("window.c2aiEditor.exportPngBase64");
+        return string.IsNullOrEmpty(base64) ? null : Convert.FromBase64String(base64);
+    }
+
+    private static object ToBox(BoundingBox b) => new { x = b.X, y = b.Y, w = b.W, h = b.H };
+
+    private static object ToJsAnnotation(Annotation ann)
+    {
+        switch (ann)
+        {
+            case RectangleAnnotation r:
+                return new { kind = "Rectangle", box = ToJsBox(r.Bounds), strokeColor = r.StrokeColor, strokeWidth = r.StrokeWidth, fillColor = r.FillColor, shadow = r.Shadow, rotation = r.Rotation };
+            case EllipseAnnotation e:
+                return new { kind = "Ellipse", box = ToJsBox(e.Bounds), strokeColor = e.StrokeColor, strokeWidth = e.StrokeWidth, fillColor = e.FillColor, shadow = e.Shadow, rotation = e.Rotation };
+            case ArrowAnnotation a:
+                return new { kind = "Arrow", start = ToJsPoint(a.Start), end = ToJsPoint(a.End), heads = a.Heads.ToString(), headStyle = a.HeadStyle.ToString(), strokeColor = a.StrokeColor, strokeWidth = a.StrokeWidth, shadow = a.Shadow, rotation = a.Rotation };
+            case LineAnnotation l:
+                return new { kind = "Line", start = ToJsPoint(l.Start), end = ToJsPoint(l.End), strokeColor = l.StrokeColor, strokeWidth = l.StrokeWidth, shadow = l.Shadow, rotation = l.Rotation };
+            case FreehandHighlightAnnotation fh:
+                return new { kind = "FreehandHighlight", points = fh.Points.Select(ToJsPoint).ToArray(), highlightColor = fh.HighlightColor, strokeWidth = fh.StrokeWidth, alpha = fh.Alpha, rainbow = fh.Rainbow, rotation = fh.Rotation };
+            case FreehandAnnotation f:
+                return new { kind = "Freehand", points = f.Points.Select(ToJsPoint).ToArray(), strokeColor = f.StrokeColor, strokeWidth = f.StrokeWidth, shadow = f.Shadow, rotation = f.Rotation };
+            case TextAnnotation t:
+                return new { kind = "Text", origin = ToJsPoint(t.Origin), text = t.Text, fontFamily = t.FontFamily, fontSizePx = t.FontSizePx, fillColor = t.FillColor, strokeColor = t.StrokeColor, shadow = t.Shadow, rotation = t.Rotation };
+            case EmojiAnnotation em:
+                return new { kind = "Emoji", emoji = em.Emoji, center = ToJsPoint(em.Center), sizePx = em.SizePx, shadow = em.Shadow, rotation = em.Rotation };
+            case StepAnnotation s:
+                return new { kind = "Step", center = ToJsPoint(s.Center), radius = s.Radius, number = s.Number, circleColor = s.CircleColor, textColor = s.TextColor, strokeColor = s.StrokeColor, strokeWidth = s.StrokeWidth, shadow = s.Shadow, rotation = s.Rotation };
+            case HighlightAnnotation h:
+                return new { kind = "Highlight", box = ToJsBox(h.Bounds), highlightColor = h.HighlightColor, alpha = h.Alpha, rotation = h.Rotation };
+            case MosaicAnnotation m:
+                return new { kind = "Mosaic", box = ToJsBox(m.Bounds), pixelSize = m.PixelSize, rotation = m.Rotation };
+            default:
+                return new { kind = ann.Kind.ToString(), box = ToJsBox(ann.Bounds), strokeColor = ann.StrokeColor, strokeWidth = ann.StrokeWidth, rotation = ann.Rotation };
+        }
+    }
+
+    private static object ToJsBox(BoundingBox b) => new { x = b.X, y = b.Y, w = b.W, h = b.H };
+    private static object ToJsPoint(Point p) => new { x = p.X, y = p.Y };
+
+    private void UpdateState()
+    {
+        canUndo = _history.CanUndo;
+        canRedo = _history.CanRedo;
+        annotationCount = _doc.Annotations.Count;
+        StateHasChanged();
+    }
+
+    private void SetStatus(string message, bool isError)
+    {
+        statusMessage = message;
+        statusIsError = isError;
+        StateHasChanged();
+    }
+
+    private void ClearStatus()
+    {
+        statusMessage = null;
+        statusIsError = false;
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (Session.ActiveTab is { } t)
+            t.Zoom = zoom;
+        _aiAnalysisCts?.Cancel();
+        _emojiHideCts?.Cancel();
+        _emojiHideCts?.Dispose();
+        _aiHideCts?.Cancel();
+        _aiHideCts?.Dispose();
+        _saveHideCts?.Cancel();
+        _saveHideCts?.Dispose();
+        try
+        {
+            await JS.InvokeVoidAsync("window.c2aiEditor.dispose");
+        }
+        catch { }
+        _selfRef?.Dispose();
+    }
+
+    private sealed record CanvasSize(int Width, int Height);
+    private sealed record CropResult(string Base64, int Width, int Height);
+    private sealed record DisplayPoint(double X, double Y, double Scale);
+    private sealed record ScrollRatio(double X, double Y);
+}
