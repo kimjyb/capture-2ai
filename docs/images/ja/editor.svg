@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740">
+  <defs>
+    <linearGradient id="sidebarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13152a"/>
+      <stop offset="100%" stop-color="#1b1840"/>
+    </linearGradient>
+    <linearGradient id="primaryGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="desktopBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="imgShadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="floatBarShadow" x="-6%" y="-12%" width="112%" height="136%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity="0.42"/>
+    </filter>
+    <pattern id="dotGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.15" fill="#cbd5e1"/>
+    </pattern>
+    <clipPath id="winClip">
+      <rect x="0" y="0" width="1200" height="740" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Microsoft YaHei', 'Malgun Gothic', sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+  </style>
+  <g clip-path="url(#winClip)">
+    <!-- Workspace background -->
+    <rect x="0" y="0" width="1200" height="740" fill="#f8fafc"/>
+    <!-- Left Sidebar -->
+    <rect x="0" y="0" width="220" height="740" fill="url(#sidebarGrad)"/>
+    <!-- Sidebar Header -->
+    <rect x="0" y="0" width="220" height="58" fill="#000000" fill-opacity="0.22"/>
+    <line x1="0" y1="58" x2="220" y2="58" stroke="#ffffff" stroke-opacity="0.08"/>
+    <g transform="translate(18, 20)" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+      <line x1="2" y1="4" x2="16" y2="4"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="14" x2="16" y2="14"/>
+    </g>
+    <text x="48" y="34" class="sans" font-size="16" font-weight="700" fill="#ffffff" letter-spacing="-0.2">Capture2AI</text>
+    <!-- Nav Items -->
+    
+    
+    <g transform="translate(26, 85) scale(0.75)" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1.5"/></g>
+    <text x="54" y="99" class="sans" font-size="13.5" font-weight="500" fill="#cbd5e1">キャプチャ</text>
+    
+    <g transform="translate(26, 133) scale(0.75)" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></g>
+    <text x="54" y="147" class="sans" font-size="13.5" font-weight="500" fill="#cbd5e1">履歴</text>
+    <rect x="12" y="170" width="196" height="40" rx="10" fill="#4f46e5"/>
+    <g transform="translate(26, 181) scale(0.75)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></g>
+    <text x="54" y="195" class="sans" font-size="13.5" font-weight="600" fill="#ffffff">画像編集</text>
+    
+    <g transform="translate(26, 229) scale(0.75)" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 14l4-4 3 3 5-6"/></g>
+    <text x="54" y="243" class="sans" font-size="13.5" font-weight="500" fill="#cbd5e1">随時分析</text>
+    
+    <g transform="translate(26, 277) scale(0.75)" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></g>
+    <text x="54" y="291" class="sans" font-size="13.5" font-weight="500" fill="#cbd5e1">設定</text>
+    
+    <g transform="translate(26, 325) scale(0.75)" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></g>
+    <text x="54" y="339" class="sans" font-size="13.5" font-weight="500" fill="#cbd5e1">ヘルプ</text>
+    <!-- Sidebar Footer -->
+    <line x1="14" y1="692" x2="206" y2="692" stroke="#ffffff" stroke-opacity="0.1"/>
+    <circle cx="26" cy="716" r="4.5" fill="#14b8a6"/>
+    <text x="38" y="720" class="sans" font-size="11.5" fill="#cbd5e1">Codex CLI 接続済み</text>
+    <text x="204" y="720" class="mono" font-size="10.5" fill="#94a3b8" text-anchor="end">v1.5</text>
+  </g>
+  <!-- Outer subtle border -->
+  <rect x="0.5" y="0.5" width="1199" height="739" rx="14" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+
+  <!-- Top Tab Strip -->
+  <rect x="220" y="0" width="980" height="48" fill="#ffffff"/>
+  <line x1="220" y1="48" x2="1200" y2="48" stroke="#e2e8f0"/>
+  <text x="240" y="30" class="sans" font-size="15" font-weight="700" fill="#0f172a">画像エディタ</text>
+
+  <!-- Tab 1 (Active) -->
+  <rect x="356" y="8" width="174" height="32" rx="8" fill="#eef2ff" stroke="#c7d2fe"/>
+  <circle cx="372" cy="24" r="4" fill="#4f46e5"/>
+  <text x="384" y="28" class="sans" font-size="12" font-weight="600" fill="#3730a3">キャプチャ 22:48</text>
+  <rect x="488" y="15" width="18" height="18" rx="9" fill="#4f46e5"/>
+  <text x="497" y="28" class="mono" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+  <text x="518" y="28" class="sans" font-size="13" fill="#6366f1" text-anchor="middle">×</text>
+
+  <!-- Tab 2 -->
+  <rect x="538" y="8" width="154" height="32" rx="8" fill="#f1f5f9"/>
+  <text x="554" y="28" class="sans" font-size="12" fill="#475569">クリップボード画像</text>
+  <text x="678" y="28" class="sans" font-size="13" fill="#94a3b8" text-anchor="middle">×</text>
+
+  <!-- Add Tab Button -->
+  <rect x="700" y="10" width="28" height="28" rx="7" fill="#f1f5f9" stroke="#e2e8f0"/>
+  <text x="714" y="29" class="sans" font-size="15" fill="#475569" text-anchor="middle">+</text>
+
+  <!-- New from Clipboard -->
+  <rect x="986" y="9" width="194" height="30" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="1083" y="28" class="sans" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">クリップボードから新規タブ</text>
+
+  <!-- Action Toolbar -->
+  <rect x="220" y="48" width="980" height="48" fill="#ffffff"/>
+  <line x1="220" y1="96" x2="1200" y2="96" stroke="#e2e8f0"/>
+  <g transform="translate(234, 57)">
+    <rect x="0" y="0" width="82" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="41" y="19" class="sans" font-size="11.5" fill="#334155" text-anchor="middle">↶ 元に戻す</text>
+    <rect x="88" y="0" width="82" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="129" y="19" class="sans" font-size="11.5" fill="#94a3b8" text-anchor="middle">↷ やり直す</text>
+    <rect x="176" y="0" width="78" height="30" rx="7" fill="#fef2f2" stroke="#fecaca"/>
+    <text x="215" y="19" class="sans" font-size="11.5" font-weight="500" fill="#b91c1c" text-anchor="middle">全消去</text>
+    <rect x="262" y="0" width="104" height="30" rx="7" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="314" y="19" class="sans" font-size="11.5" fill="#334155" text-anchor="middle">画像を貼り付け</text>
+
+    <!-- Toast Pill -->
+    <rect x="376" y="2" width="144" height="26" rx="13" fill="#ecfdf5" stroke="#bbf7d0"/>
+    <text x="448" y="19" class="sans" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">✓ 矢印を追加しました</text>
+
+    <!-- Right Action Buttons -->
+    <rect x="530" y="0" width="96" height="30" rx="7" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="578" y="19" class="sans" font-size="11.5" font-weight="600" fill="#0f766e" text-anchor="middle">AI に送る ▾</text>
+
+    <rect x="634" y="0" width="132" height="30" rx="7" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="700" y="19" class="sans" font-size="11.5" font-weight="500" fill="#334155" text-anchor="middle">名前を付けて保存 ▾</text>
+
+    <rect x="774" y="0" width="96" height="30" rx="7" fill="#4f46e5"/>
+    <text x="822" y="19" class="sans" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">コピー</text>
+
+    <rect x="878" y="0" width="68" height="30" rx="7" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="912" y="19" class="sans" font-size="11.5" fill="#475569" text-anchor="middle">閉じる</text>
+  </g>
+
+  <!-- Tool Option Strip -->
+  <rect x="220" y="96" width="980" height="44" fill="#f8fafc"/>
+  <line x1="220" y1="140" x2="1200" y2="140" stroke="#e2e8f0"/>
+  <g transform="translate(288, 106)">
+    <rect x="0" y="0" width="76" height="24" rx="6" fill="#eef2ff" stroke="#c7d2fe"/>
+    <text x="38" y="16" class="sans" font-size="11.5" font-weight="600" fill="#4f46e5" text-anchor="middle">↗ 矢印</text>
+    <text x="96" y="16" class="sans" font-size="11.5" fill="#64748b">色</text>
+    <circle cx="132" cy="12" r="8" fill="#ef4444" stroke="#4f46e5" stroke-width="2"/>
+    <circle cx="154" cy="12" r="7" fill="#3b82f6"/>
+    <circle cx="174" cy="12" r="7" fill="#f59e0b"/>
+    <circle cx="194" cy="12" r="7" fill="#10b981"/>
+    <circle cx="214" cy="12" r="7" fill="#0f172a"/>
+
+    <line x1="236" y1="2" x2="236" y2="22" stroke="#cbd5e1"/>
+    <text x="252" y="16" class="sans" font-size="11.5" fill="#64748b">太さ</text>
+    <rect x="292" y="9" width="94" height="6" rx="3" fill="#e2e8f0"/>
+    <rect x="292" y="9" width="46" height="6" rx="3" fill="#4f46e5"/>
+    <circle cx="338" cy="12" r="6.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
+    <text x="398" y="16" class="mono" font-size="11.5" fill="#334155">4 px</text>
+
+    <text x="892" y="16" class="sans" font-size="11" fill="#64748b" text-anchor="end">全注釈オブジェクトを四隅ドラッグでリサイズ可能</text>
+  </g>
+
+  <!-- Left Vertical Tool Palette -->
+  <rect x="220" y="140" width="54" height="560" fill="#ffffff"/>
+  <line x1="274" y1="140" x2="274" y2="700" stroke="#e2e8f0"/>
+  <text x="247" y="188" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">↖</text><text x="247" y="230" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">✋</text><text x="247" y="272" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">□</text><text x="247" y="314" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">○</text><text x="247" y="356" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">／</text><rect x="229" y="376" width="36" height="34" rx="8" fill="#eef2ff" stroke="#6366f1" stroke-width="1.5"/><text x="247" y="398" class="sans" font-size="15" font-weight="600" fill="#4f46e5" text-anchor="middle">↗</text><text x="247" y="440" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">✎</text><text x="247" y="482" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">🖍</text><text x="247" y="524" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">T</text><text x="247" y="566" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">①</text><text x="247" y="608" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">▦</text><text x="247" y="650" class="sans" font-size="15" font-weight="600" fill="#475569" text-anchor="middle">✂</text>
+
+  <!-- Dot-Grid Canvas Area -->
+  <rect x="274" y="140" width="926" height="560" fill="#f8fafc"/>
+  <rect x="274" y="140" width="926" height="560" fill="url(#dotGrid)"/>
+
+  <!-- Canvas Artwork (Captured UI with Rich Annotations) -->
+  <g filter="url(#imgShadow)" transform="translate(358, 206)">
+    <rect x="0" y="0" width="756" height="410" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <!-- Window bar -->
+    <rect x="0" y="0" width="756" height="42" rx="12" fill="#f8fafc"/>
+    <rect x="0" y="28" width="756" height="14" fill="#f8fafc"/>
+    <line x1="0" y1="42" x2="756" y2="42" stroke="#e2e8f0"/>
+    <circle cx="22" cy="21" r="5" fill="#cbd5e1"/>
+    <circle cx="38" cy="21" r="5" fill="#cbd5e1"/>
+    <circle cx="54" cy="21" r="5" fill="#cbd5e1"/>
+    <text x="74" y="26" class="sans" font-size="13" font-weight="600" fill="#1e293b">API Gateway — OCR エンドポイント設定</text>
+    <rect x="652" y="10" width="84" height="22" rx="11" fill="#f0fdfa" stroke="#99f6e4"/>
+    <text x="694" y="25" class="sans" font-size="11" font-weight="600" fill="#0f766e" text-anchor="middle">本番環境</text>
+
+    <!-- Left sub-card inside image -->
+    <rect x="24" y="64" width="322" height="318" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="42" y="94" class="sans" font-size="13" font-weight="700" fill="#0f172a">エンドポイント構成</text>
+    <rect x="42" y="116" width="286" height="40" rx="8" fill="#0f172a"/>
+    <text x="58" y="140" class="mono" font-size="12" fill="#38bdf8">POST  /api/v1/ocr/extract</text>
+    <text x="272" y="140" class="mono" font-size="10.5" fill="#94a3b8">TLS 1.3</text>
+    <text x="42" y="358" class="mono" font-size="11.5" fill="#64748b">timeout: 5000ms</text>
+
+    <!-- Right sub-card inside image -->
+    <rect x="366" y="64" width="366" height="318" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+    <text x="386" y="94" class="sans" font-size="13" font-weight="700" fill="#0f172a">レスポンス例 (200 OK)</text>
+    <text x="712" y="94" class="mono" font-size="10.5" fill="#94a3b8" text-anchor="end">application/json</text>
+    <rect x="386" y="114" width="326" height="248" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="404" y="144" class="mono" font-size="11.5" fill="#334155">{</text>
+    <text x="416" y="168" class="mono" font-size="11.5" fill="#334155">"status": "success",</text>
+    <text x="416" y="192" class="mono" font-size="11.5" fill="#334155">"provider": "openai-compatible",</text>
+    <text x="416" y="216" class="mono" font-size="11.5" fill="#334155">"confidence": 0.994,</text>
+    <text x="416" y="240" class="mono" font-size="11.5" fill="#334155">"text": "Capture2AI OCR Output",</text>
+    <text x="416" y="264" class="mono" font-size="11.5" fill="#334155">"elapsed_ms": 142</text>
+    <text x="404" y="288" class="mono" font-size="11.5" fill="#334155">}</text>
+
+    <!-- Annotation 1: Red Arrow + Numbered Step ① -->
+    <line x1="126" y1="262" x2="210" y2="178" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="222,166 200,173 215,188" fill="#ef4444"/>
+    <circle cx="110" cy="278" r="16" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="110" y="283" class="sans" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+
+    <!-- Annotation 2: Callout Text Box -->
+    <rect x="140" y="302" width="184" height="30" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <text x="232" y="321" class="sans" font-size="11.5" font-weight="600" fill="#92400e" text-anchor="middle">要確認: タイムアウト設定</text>
+
+    <!-- Annotation 3: Selected Dashed Highlight Box with 4-Corner Resize Handles -->
+    <rect x="396" y="150" width="304" height="126" rx="8" fill="#4f46e5" fill-opacity="0.09" stroke="#4f46e5" stroke-width="2" stroke-dasharray="6,4"/>
+    <rect x="392" y="146" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="696" y="146" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="392" y="272" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="696" y="272" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <circle cx="688" cy="162" r="14" fill="#4f46e5" stroke="#ffffff" stroke-width="2"/>
+    <text x="688" y="167" class="sans" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+  </g>
+
+  <!-- Bottom Status Bar -->
+  <rect x="220" y="700" width="980" height="40" fill="#ffffff"/>
+  <line x1="220" y1="700" x2="1200" y2="700" stroke="#e2e8f0"/>
+  <text x="242" y="724" class="mono" font-size="11.5" fill="#64748b">840 × 420 px   |   注釈 4 件   |   レイヤー: 背景</text>
+  <g transform="translate(972, 708)">
+    <text x="12" y="16" class="mono" font-size="14" fill="#475569" text-anchor="middle">-</text>
+    <text x="50" y="16" class="mono" font-size="12" font-weight="600" fill="#0f172a" text-anchor="middle">100%</text>
+    <text x="88" y="16" class="mono" font-size="14" fill="#475569" text-anchor="middle">+</text>
+    <rect x="108" y="0" width="102" height="24" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+    <text x="159" y="16" class="sans" font-size="11" font-weight="500" fill="#334155" text-anchor="middle">画面に合わせる</text>
+  </g>
+
+</svg>

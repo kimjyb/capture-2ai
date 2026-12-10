@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680">
+  <defs>
+    <linearGradient id="sidebarGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#13152a"/>
+      <stop offset="100%" stop-color="#1b1840"/>
+    </linearGradient>
+    <linearGradient id="primaryGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4f46e5"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+    <linearGradient id="desktopBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="50%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-4%" y="-4%" width="108%" height="114%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+    <filter id="imgShadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="floatBarShadow" x="-6%" y="-12%" width="112%" height="136%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#020617" flood-opacity="0.42"/>
+    </filter>
+    <pattern id="dotGrid" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.15" fill="#cbd5e1"/>
+    </pattern>
+    <clipPath id="winClip">
+      <rect x="0" y="0" width="1200" height="740" rx="14"/>
+    </clipPath>
+  </defs>
+  <style>
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', 'Yu Gothic UI', 'Microsoft YaHei', 'Malgun Gothic', sans-serif; }
+    .mono { font-family: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace; }
+  </style>
+  <defs>
+    <clipPath id="ovWinClip"><rect x="0" y="0" width="1200" height="680" rx="14"/></clipPath>
+    <mask id="cutoutMask">
+      <rect x="0" y="0" width="1200" height="680" fill="white"/>
+      <rect x="175" y="92" width="850" height="396" fill="black"/>
+    </mask>
+  </defs>
+
+  <g clip-path="url(#ovWinClip)">
+    <!-- Simulated Windows desktop + browser window behind overlay -->
+    <rect x="0" y="0" width="1200" height="680" fill="url(#desktopBg)"/>
+    <!-- Browser window on desktop -->
+    <rect x="90" y="34" width="1020" height="580" rx="12" fill="#ffffff"/>
+    <rect x="90" y="34" width="1020" height="38" rx="12" fill="#e2e8f0"/>
+    <rect x="90" y="58" width="1020" height="14" fill="#e2e8f0"/>
+    <circle cx="114" cy="53" r="5" fill="#f87171"/>
+    <circle cx="132" cy="53" r="5" fill="#fbbf24"/>
+    <circle cx="150" cy="53" r="5" fill="#4ade80"/>
+    <rect x="210" y="42" width="520" height="22" rx="6" fill="#ffffff"/>
+    <text x="226" y="57" class="mono" font-size="11" fill="#64748b">https://console.example.cloud/deployments/release-2026</text>
+
+    <!-- Crisp content inside desktop window (bright inside selection, dimmed outside) -->
+    <g transform="translate(175, 92)">
+      <!-- Left sidebar inside browser app -->
+      <rect x="0" y="0" width="180" height="440" fill="#f8fafc"/>
+      <line x1="180" y1="0" x2="180" y2="440" stroke="#e2e8f0"/>
+      <text x="20" y="32" class="sans" font-size="13" font-weight="700" fill="#0f172a">Release Console</text>
+      <rect x="14" y="48" width="152" height="30" rx="6" fill="#eef2ff"/>
+      <text x="26" y="67" class="sans" font-size="12" font-weight="600" fill="#4f46e5">Deploy Pipeline</text>
+      <text x="26" y="102" class="sans" font-size="12" fill="#64748b">Build Artifacts</text>
+      <text x="26" y="132" class="sans" font-size="12" fill="#64748b">Environment Vars</text>
+      <text x="26" y="162" class="sans" font-size="12" fill="#64748b">Audit Logs</text>
+
+      <!-- Main content inside browser app -->
+      <text x="210" y="36" class="sans" font-size="18" font-weight="700" fill="#0f172a">Production Deployment #418</text>
+      <rect x="490" y="18" width="88" height="24" rx="12" fill="#ecfdf5" stroke="#86efac"/>
+      <text x="534" y="34" class="sans" font-size="11.5" font-weight="600" fill="#15803d" text-anchor="middle">Healthy</text>
+
+      <!-- Metric Cards -->
+      <rect x="210" y="58" width="190" height="82" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="226" y="82" class="sans" font-size="11" fill="#64748b">Latency (p95)</text>
+      <text x="226" y="114" class="mono" font-size="22" font-weight="700" fill="#0f172a">142 ms</text>
+      <text x="328" y="114" class="sans" font-size="11.5" font-weight="600" fill="#16a34a">-18%</text>
+
+      <rect x="416" y="58" width="190" height="82" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="432" y="82" class="sans" font-size="11" fill="#64748b">OCR Throughput</text>
+      <text x="432" y="114" class="mono" font-size="22" font-weight="700" fill="#0f172a">99.4%</text>
+
+      <rect x="622" y="58" width="204" height="82" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+      <text x="638" y="82" class="sans" font-size="11" fill="#64748b">API Token (Masked)</text>
+      <text x="638" y="112" class="mono" font-size="13" fill="#334155">sk-proj-94f8a2c1e0...</text>
+
+      <!-- Terminal / Log card -->
+      <rect x="210" y="158" width="616" height="206" rx="10" fill="#0f172a"/>
+      <text x="228" y="186" class="mono" font-size="11.5" fill="#94a3b8">$ dotnet publish -c Release --self-contained</text>
+      <text x="228" y="210" class="mono" font-size="11.5" fill="#38bdf8">[1/3] Restoring Capture2AI.csproj (net10.0-windows)...</text>
+      <text x="228" y="234" class="mono" font-size="11.5" fill="#4ade80">[2/3] Build succeeded — 0 Warning(s), 0 Error(s)</text>
+      <text x="228" y="258" class="mono" font-size="11.5" fill="#fbbf24">[3/3] Packaging single-file executable: Capture2AI.exe</text>
+      <text x="228" y="286" class="mono" font-size="11.5" fill="#e2e8f0">Output: release/windows/Capture2AI.exe (ready)</text>
+      <text x="228" y="314" class="mono" font-size="11.5" fill="#34d399">✓ Smoke tests passed: 158 / 158</text>
+    </g>
+
+    <!-- Dimmed Overlay Outside Selection Cutout -->
+    <rect x="0" y="0" width="1200" height="680" fill="#0f172a" fill-opacity="0.58" mask="url(#cutoutMask)"/>
+
+    <!-- Top Instruction Hint Bar -->
+    <rect x="160" y="18" width="880" height="32" rx="16" fill="#0f172a" fill-opacity="0.86" stroke="#334155"/>
+    <text x="600" y="38" class="sans" font-size="11.5" fill="#e2e8f0" text-anchor="middle">드래그 이동 / 8방향 크기 조절  |  F5 짧게: 새로고침  /  길게: 실시간 투과  |  Enter: 확정  /  Esc: 취소</text>
+
+    <!-- Direct Annotations Drawn INSIDE the Selection Overlay -->
+    <!-- 1. Yellow Rectangle Highlight over Latency card -->
+    <rect x="380" y="146" width="200" height="90" rx="8" fill="#facc15" fill-opacity="0.28" stroke="#eab308" stroke-width="2.5"/>
+    <!-- 2. Mosaic Patch over API Token -->
+    <g transform="translate(806, 186)">
+      <rect x="0" y="0" width="16" height="16" fill="#94a3b8"/><rect x="16" y="0" width="16" height="16" fill="#cbd5e1"/>
+      <rect x="32" y="0" width="16" height="16" fill="#64748b"/><rect x="48" y="0" width="16" height="16" fill="#e2e8f0"/>
+      <rect x="64" y="0" width="16" height="16" fill="#94a3b8"/><rect x="80" y="0" width="16" height="16" fill="#475569"/>
+      <rect x="96" y="0" width="16" height="16" fill="#cbd5e1"/><rect x="112" y="0" width="16" height="16" fill="#94a3b8"/>
+      <rect x="128" y="0" width="16" height="16" fill="#64748b"/><rect x="144" y="0" width="16" height="16" fill="#cbd5e1"/>
+      <rect x="0" y="16" width="16" height="16" fill="#cbd5e1"/><rect x="16" y="16" width="16" height="16" fill="#64748b"/>
+      <rect x="32" y="16" width="16" height="16" fill="#e2e8f0"/><rect x="48" y="16" width="16" height="16" fill="#94a3b8"/>
+      <rect x="64" y="16" width="16" height="16" fill="#475569"/><rect x="80" y="16" width="16" height="16" fill="#cbd5e1"/>
+      <rect x="96" y="16" width="16" height="16" fill="#94a3b8"/><rect x="112" y="16" width="16" height="16" fill="#64748b"/>
+      <rect x="128" y="16" width="16" height="16" fill="#e2e8f0"/><rect x="144" y="16" width="16" height="16" fill="#94a3b8"/>
+    </g>
+    <!-- 3. Red Arrow + Step Badge ① pointing to Smoke tests passed -->
+    <line x1="870" y1="316" x2="732" y2="394" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="722,400 742,398 733,383" fill="#ef4444"/>
+    <circle cx="888" cy="306" r="15" fill="#ef4444" stroke="#ffffff" stroke-width="2.5"/>
+    <text x="888" y="311" class="sans" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+
+    <!-- Selection Rectangle Border + 8 Resize Handles -->
+    <rect x="175" y="92" width="850" height="396" fill="none" stroke="#6366f1" stroke-width="2.5"/>
+    <!-- Size badge top-left of selection -->
+    <rect x="175" y="66" width="96" height="22" rx="5" fill="#4f46e5"/>
+    <text x="223" y="81" class="mono" font-size="11" font-weight="600" fill="#ffffff" text-anchor="middle">850 × 396</text>
+    <!-- 8 handles -->
+    <rect x="171" y="88" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="596" y="88" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="1021" y="88" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="1021" y="286" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="1021" y="484" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="596" y="484" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="171" y="484" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+    <rect x="171" y="286" width="8" height="8" rx="1.5" fill="#ffffff" stroke="#4f46e5" stroke-width="2"/>
+
+    <!-- Floating Direct Annotation & Action Bar (Below Selection) -->
+    <g filter="url(#floatBarShadow)" transform="translate(150, 502)">
+      <rect x="0" y="0" width="900" height="44" rx="10" fill="#1e293b" stroke="#475569"/>
+      <!-- 11 Annotation Tools + Select -->
+      <!-- Tool buttons: Select, Rect, Ellipse, Arrow(active), Line, Freehand, HiPen, HiBox, Text, Emoji, Step, Mosaic -->
+      <text x="20" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">↖</text>
+      <text x="50" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">□</text>
+      <text x="80" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">○</text>
+      <!-- Active Tool: Arrow -->
+      <rect x="96" y="6" width="32" height="32" rx="7" fill="#4f46e5"/>
+      <text x="112" y="27" class="sans" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">↗</text>
+      <text x="144" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">／</text>
+      <text x="174" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">✎</text>
+      <rect x="192" y="9" width="42" height="26" rx="5" fill="#334155"/>
+      <text x="213" y="26" class="sans" font-size="10.5" fill="#fde047" text-anchor="middle">형광펜</text>
+      <rect x="240" y="9" width="42" height="26" rx="5" fill="#334155"/>
+      <text x="261" y="26" class="sans" font-size="10.5" fill="#fef08a" text-anchor="middle">형광틀</text>
+      <text x="300" y="27" class="sans" font-size="14" font-weight="700" fill="#cbd5e1" text-anchor="middle">T</text>
+      <text x="330" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">☺</text>
+      <text x="360" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">①</text>
+      <text x="390" y="27" class="sans" font-size="14" fill="#cbd5e1" text-anchor="middle">▦</text>
+
+      <!-- Divider -->
+      <line x1="414" y1="9" x2="414" y2="35" stroke="#475569"/>
+      <!-- Undo & Clear All -->
+      <text x="434" y="27" class="sans" font-size="15" fill="#cbd5e1" text-anchor="middle">↶</text>
+      <rect x="452" y="8" width="60" height="28" rx="6" fill="#334155"/>
+      <text x="482" y="26" class="sans" font-size="11" fill="#fca5a5" text-anchor="middle">모두 삭제</text>
+
+      <!-- Divider -->
+      <line x1="524" y1="9" x2="524" y2="35" stroke="#475569"/>
+
+      <!-- Action Buttons: F5 Refresh, Edit, Confirm, Cancel -->
+      <rect x="536" y="7" width="110" height="30" rx="7" fill="#0f766e" stroke="#14b8a6"/>
+      <text x="591" y="26" class="sans" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">↻ F5 새로고침</text>
+
+      <rect x="656" y="7" width="90" height="30" rx="7" fill="#334155" stroke="#64748b"/>
+      <text x="701" y="26" class="sans" font-size="12" font-weight="600" fill="#f8fafc" text-anchor="middle">✎ 편집</text>
+
+      <rect x="756" y="7" width="92" height="30" rx="7" fill="#4f46e5"/>
+      <text x="802" y="26" class="sans" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">✓ 확정</text>
+
+      <rect x="858" y="7" width="32" height="30" rx="7" fill="#334155"/>
+      <text x="874" y="26" class="sans" font-size="13" fill="#cbd5e1" text-anchor="middle">✕</text>
+    </g>
+
+    <!-- Tool Option Sub-Bar (Expanded Below Main Bar) -->
+    <g filter="url(#floatBarShadow)" transform="translate(150, 554)">
+      <rect x="0" y="0" width="566" height="38" rx="9" fill="#0f172a" stroke="#334155"/>
+      <rect x="10" y="7" width="66" height="24" rx="5" fill="#312e81"/>
+      <text x="43" y="23" class="sans" font-size="11.5" font-weight="600" fill="#c7d2fe" text-anchor="middle">↗ 화살표</text>
+
+      <text x="92" y="23" class="sans" font-size="11" fill="#94a3b8">색상</text>
+      <circle cx="132" cy="19" r="7.5" fill="#ef4444" stroke="#ffffff" stroke-width="2"/>
+      <circle cx="154" cy="19" r="6.5" fill="#3b82f6"/>
+      <circle cx="174" cy="19" r="6.5" fill="#f59e0b"/>
+      <circle cx="194" cy="19" r="6.5" fill="#22c55e"/>
+      <circle cx="214" cy="19" r="6.5" fill="#ffffff"/>
+
+      <line x1="234" y1="8" x2="234" y2="30" stroke="#334155"/>
+      <text x="248" y="23" class="sans" font-size="11" fill="#94a3b8">굵기</text>
+      <rect x="286" y="8" width="22" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="297" y="23" class="mono" font-size="12" fill="#e2e8f0" text-anchor="middle">-</text>
+      <text x="326" y="23" class="mono" font-size="11.5" fill="#ffffff" text-anchor="middle">4px</text>
+      <rect x="344" y="8" width="22" height="22" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="355" y="23" class="mono" font-size="12" fill="#e2e8f0" text-anchor="middle">+</text>
+
+      <line x1="378" y1="8" x2="378" y2="30" stroke="#334155"/>
+      <rect x="388" y="7" width="80" height="24" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="428" y="23" class="sans" font-size="10.5" fill="#e2e8f0" text-anchor="middle">화살촉: 끝점</text>
+      <rect x="474" y="7" width="82" height="24" rx="5" fill="#1e293b" stroke="#475569"/>
+      <text x="515" y="23" class="sans" font-size="10.5" fill="#e2e8f0" text-anchor="middle">모양: 삼각</text>
+    </g>
+
+    <!-- Feature Callout Pills at Bottom Right -->
+    <g transform="translate(728, 558)">
+      <rect x="0" y="0" width="322" height="28" rx="14" fill="#134e4a" fill-opacity="0.92" stroke="#14b8a6"/>
+      <text x="161" y="18" class="sans" font-size="11" font-weight="500" fill="#ccfbf1" text-anchor="middle">길게 눌러 배경 화면을 실시간 확인 → 손을 떼면 즉시 재캡처</text>
+      <rect x="36" y="36" width="286" height="26" rx="13" fill="#312e81" fill-opacity="0.92" stroke="#818cf8"/>
+      <text x="179" y="53" class="sans" font-size="11" font-weight="500" fill="#e0e7ff" text-anchor="middle">편집 가능한 주석 객체 그대로 편집기로 이동</text>
+    </g>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="679" rx="14" fill="none" stroke="#475569" stroke-width="1"/>
+
+</svg>
